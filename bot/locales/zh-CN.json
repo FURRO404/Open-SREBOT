@@ -1,0 +1,757 @@
+{
+  "common": {
+    "error_title": "错误",
+    "access_denied_desc": "此服务器已被加入黑名单。",
+    "no_players_selected": "未选择玩家。请至少选择一名玩家。",
+    "could_not_resolve_channel": "无法识别所选频道。",
+    "configuration_not_found": "未找到配置。",
+    "no_selection_received": "未收到选择。",
+    "database_error": "❌ 数据库错误：{error}",
+    "game_api_unavailable": "此机器人实例无法获取 War Thunder 实时数据。",
+    "enabled": "已启用",
+    "disabled": "已禁用",
+    "not_configured": "未配置",
+    "unknown": "未知",
+    "rating_field": "评分",
+    "battles_field": "战斗",
+    "wins_field": "胜场",
+    "losses_field": "负场",
+    "win_rate_field": "胜率",
+    "kills_field": "击杀",
+    "deaths_field": "死亡",
+    "kd_field": "K/D",
+    "members_field": "成员",
+    "placement_field": "排名",
+    "points_field": "点数",
+    "ground_kills_field": "地面击杀",
+    "air_kills_field": "空中击杀",
+    "total_kills_field": "总击杀",
+    "none_option": "无",
+    "footer_page": "第 {page}/{total} 页"
+  },
+  "buttons": {
+    "previous": "上一页",
+    "next": "下一页",
+    "prev": "上一页",
+    "prev_arrow": "◀ 上一页",
+    "next_arrow": "下一页 ▶",
+    "prev_arrow_only": "◀",
+    "next_arrow_only": "▶",
+    "generate_chart": "📊 生成图表",
+    "show_graph": "显示图表",
+    "view_player_stats": "📊 查看玩家统计",
+    "compare_nearby": "📈 对比附近中队",
+    "confirm_swap": "是，替换",
+    "cancel_swap": "否，保留原设置",
+    "enable": "启用",
+    "disable": "禁用",
+    "view_replay": "查看回放",
+    "view_website": "在网站查看",
+    "view_log": "查看战斗日志",
+    "view_chat": "查看聊天",
+    "cancel": "取消",
+    "yes_disband": "是，解散",
+    "ping_members": "提醒成员",
+    "disband_stack": "解散车队",
+    "join_stack": "加入",
+    "leave_stack": "离开"
+  },
+  "events": {
+    "guild_join_title": "感谢添加我！",
+    "guild_join_desc": "该项目的详细说明。"
+  },
+  "comp": {
+    "not_found_title": "未找到阵容",
+    "not_found_desc": "没有 **{squadron}** 的数据，请稍后再试。",
+    "error_loading_title": "加载阵容时出错",
+    "error_loading_desc": "加载阵容数据失败：{error}",
+    "title": "{squadron} 的阵容",
+    "desc": "最近 {minutes} 分钟内出现过的阵容",
+    "no_recent_title": "没有近期阵容",
+    "no_recent_desc": "最近 {minutes} 分钟内没有阵容记录。",
+    "last_seen_label": "**最后出现**：{timestamp}{warning}",
+    "comp_label": "**阵容**：{notation}",
+    "no_players_recorded": "没有记录到玩家。",
+    "stats_wl": "本场次：**{wins}胜 - {losses}负**",
+    "stats_top": "**最高分玩家**：{nick}（{points} - {place}）"
+  },
+  "quick_log": {
+    "invalid_type": "类型只能是 日志、积分、成员加入/退出、排行榜、每周 BR 或 两者。",
+    "squadron_required": "日志、积分、成员加入/退出或两者提醒必须提供联队名称。",
+    "wildcard_logs_only": "通配符只适用于日志通知。",
+    "squadron_not_resolved": "无法识别中队 `{squadron}`。",
+    "save_failed": "保存通知设置失败。",
+    "leaderboard_set": "排行榜通知已设置。",
+    "both_set": "已为 **{squadron}** 设置日志和点数通知。",
+    "alarm_set": "已为 **{squadron}** 设置 {alarm_type} 通知。",
+    "weekly_br_wildcard_set": "周BR报告(前20中队)已设置到该频道。在每次BR轮换结束时发送。",
+    "weekly_br_squadron_set": "{squadron} 的周BR报告(前15玩家)已设置到该频道。在每次BR轮换结束时发送。"
+  },
+  "autolog": {
+    "wl_line": "战绩：**{wins}胜 / {losses}负**，中队：**{squadron}**",
+    "placement_rose": "\n**{squadron}** 从 **{old_place}** 上升到 **{new_place}**",
+    "placement_fell": "\n**{squadron}** 从 **{old_place}** 下降到 **{new_place}**",
+    "points_update_title": "**{squadron} {region} 点数更新**",
+    "points_update_desc": "# {old_total} -> {new_total} {chart}{wl_line}{placement_line}\n\n**玩家变化：**",
+    "leave_title": "⚠️ 玩家离开 {squadron}",
+    "leave_desc": "**{nick}**（{uid}）已离开中队。\n\n最后记录点数：**{points}**",
+    "replay_not_found": "未找到回放：{session_id}",
+    "no_chat_log": "此回放没有可用聊天记录：{session_id}",
+    "chat_log_title": "**比赛 [{session_id}]({url}) 的聊天记录**",
+    "chat_log_part_title": "**比赛 [{session_id}]({url}) 的聊天记录（第 {part}/{total} 段）**",
+    "chat_log_part_only": "**聊天记录（第 {part}/{total} 段）**",
+    "chat_log_error": "读取聊天记录失败：{error}",
+    "no_battle_log": "此回放没有可用战斗日志：{session_id}",
+    "battle_log_title": "**比赛 [{session_id}]({url}) 的战斗日志**",
+    "battle_log_part_title": "**比赛 [{session_id}]({url}) 的战斗日志（第 {part}/{total} 段）**",
+    "battle_log_part_only": "**战斗日志（第 {part}/{total} 段）**",
+    "battle_log_error": "读取战斗日志失败：{error}",
+    "select_notif_type": "选择the notification type to manage:",
+    "select_notif_placeholder": "选择通知类型",
+    "logs_option": "日志",
+    "logs_option_desc": "该项目的详细说明。",
+    "points_option": "点数",
+    "points_option_desc": "该项目的详细说明。",
+    "leaderboard_option": "排行榜",
+    "leaderboard_option_desc": "该项目的详细说明。",
+    "selected_type": "已选择 **{type}**。现在请选择要管理的中队：",
+    "select_squadron_placeholder": "选择中队",
+    "select_squadron_page_placeholder": "选择中队（第 {page} 页）",
+    "no_squadrons_available": "没有squadron available for this notification type.",
+    "managing_global": "正在管理频道 **{channel}** 中的 **{type}**（全局）。",
+    "managing_squadron": "正在管理频道 **{channel}** 中 **{squadron}** 的 **{type}**。",
+    "select_channel_placeholder": "选择频道",
+    "global_toggled": "{type}（全局）现在为 {state}。",
+    "squadron_toggled": "**{squadron}** 的 {type} 现在为 {state}。",
+    "channel_updated_global": "已将 {type}（全局）更新到 {channel}",
+    "channel_updated_squadron": "已将 **{squadron}** 的 {type} 更新到 {channel}",
+    "no_squadrons_desc": "未配置中队",
+    "reports_option": "报告",
+    "reports_option_desc": "管理排行榜和每周 BR 报告的发送频道。",
+    "channel_parse_error": "⚠️ 无法读取已保存的频道 ID。",
+    "join_title": "✅ 玩家加入了 {squadron}",
+    "join_desc": "**{nick}** ({uid}) 加入了联队。",
+    "join_history_field": "以前的联队（记录到的最高积分）",
+    "join_no_history": "没有以前联队的记录。",
+    "report_count_line": "\n\n⚠️ 该玩家共有 **{count}** 条举报，请使用 `/report-search {uid}` 查看。"
+  },
+  "language": {
+    "prompt": "选择此服务器的机器人显示语言。",
+    "select_placeholder": "选择语言",
+    "language_set": "语言已设置为 {language}。",
+    "translate_prompt": "在下方选择目标语言 👇",
+    "translate_placeholder": "选择目标语言…"
+  },
+  "diagnostics": {
+    "title": "诊断",
+    "channel_permissions_header": "频道权限：{channel_id}",
+    "perms_needed": "需要权限：发送消息、嵌入链接、附加文件。",
+    "server_squadron_header": "服务器中队",
+    "server_squadron_short": "简称：{short}",
+    "server_squadron_long": "全称：{long}",
+    "server_squadron_not_set": "未设置服务器中队。",
+    "autolog_prefs_header": "自动日志设置",
+    "autolog_none_configured": "尚未配置自动日志。",
+    "autolog_setup_hint": "使用 `/quick-log` 或 `/setup` 开始配置。",
+    "channel_not_found": "找不到频道",
+    "invalid_channel_id": "无效频道 ID",
+    "selected_channel_tag": "（当前选择）",
+    "autolog_no_logs_channels": "未配置日志频道。",
+    "autolog_enable_hint": "启用日志通知后，这里会显示频道。"
+  },
+  "sq_info": {
+    "title": "中队信息：{squadron}",
+    "placement_field": "排名",
+    "total_points_field": "总点数",
+    "total_members_field": "成员数",
+    "members_field": "成员",
+    "fetch_failed": "无法获取中队信息。"
+  },
+  "sq_info_graph": {
+    "title": "{squadron} — SQ-INFO（赛季 {season}）",
+    "embed_title": "{squadron} — 阵容构成",
+    "embed_desc": "赛季 **{season}** · 中位场次：**{median}** · 核心：**{core}** · 活跃：**{active}** · 边缘：**{weak}**\n按场次降序排列；高度 = 胜率。核心 = 场次 ≥ 中位 且 胜率 ≥ 中队胜率。活跃 = 场次 ≥ 中位 且 胜率 < 中队胜率。边缘 = 场次低于中位。",
+    "y_label": "胜率",
+    "core_header": "核心 — {count} · 胜率 {avg}%",
+    "active_header": "活跃 — {count} · 胜率 {avg}%",
+    "weak_header": "边缘 — {count} · 胜率 {avg}%",
+    "no_active_season": "未找到进行中的赛季，请在下一个赛季开始后再试。",
+    "no_members": "未找到 {squadron} 的当前成员。"
+  },
+  "recap_card": {
+    "unknown_season": "未知赛季：{season}",
+    "no_clan_id": "找不到 **{squadron}** 的中队 ID。",
+    "render_failed": "回顾卡渲染失败。"
+  },
+  "leaderboard_alarm": {
+    "title": "中队排行榜更新",
+    "top15_desc": "含统计数据的前 15 名中队，将在时段结束 35 分钟后发送。\n本条发送于 <t:{timestamp}:R>。",
+    "top30_desc": "前 30 名中队"
+  },
+  "misc": {
+    "schedule_title": "赛季日程",
+    "schedule_timeslot_label": "{region} 时段",
+    "schedule_not_found_title": "未找到日程",
+    "schedule_not_found_desc": "目前还没有可用的日程数据。",
+    "credits_title": "鸣谢",
+    "news_no_news_title": "暂无公告",
+    "news_no_news_desc": "目前没有公告，请稍后再查看！",
+    "news_footer": "感谢你的支持！ᕙᘘᗢ",
+    "help_title": "机器人指南",
+    "donate_title": "支持 SRE Bot",
+    "donate_desc": "该项目的详细说明。",
+    "status_title": "机器人状态",
+    "status_last_received": "最近接收的对局",
+    "status_avg_ttl": "平均 TTL (最近 30 局)",
+    "status_no_data": "暂无数据",
+    "status_gaijin_slow": "⚠️ Gaijin 服务器较慢",
+    "help_links": "详细信息请阅读[文档]({docs})，或在[支持服务器]({support})获取帮助。",
+    "help_terms": "[服务条款]({terms}) • [隐私政策]({terms})",
+    "help_group_admin": "入门与管理",
+    "help_group_squadron": "战队信息",
+    "help_group_rankings": "排行与工具",
+    "help_group_players": "玩家",
+    "help_group_meta": "Meta",
+    "help_group_stacks": "组队",
+    "help_group_settings": "设置与信息",
+    "help_translate_hint": "右键点击消息 → 应用 进行翻译",
+    "credits_section_dev": "开发团队",
+    "credits_section_translators": "翻译者",
+    "credits_body_dev": "",
+    "credits_body_translators": "",
+    "credits_footnote": "Special thanks to WTApi/Spectra (**Lux_**)\n\n[Feel like joining us?](https://discord.gg/BCvkK8JhPe)"
+  },
+  "sq_stats": {
+    "no_data_title": "没有数据",
+    "no_data_desc": "未找到中队 {squadron} 的历史数据。",
+    "title": "{squadron} // 中队",
+    "desc": "总分趋势（最近 {count} 个数据点）",
+    "previous_score_field": "上次分数",
+    "current_score_field": "当前分数",
+    "change_field": "变化",
+    "player_title": "{squadron} // 玩家",
+    "player_desc": "单个玩家点数趋势",
+    "comparison_title": "{squadron} // 排行榜对比",
+    "comparison_desc": "正在与排名 {range} 的中队对比",
+    "current_position_field": "当前排名",
+    "squadrons_shown_field": "显示的中队",
+    "squadron_not_found_error": "排行榜中找不到该中队",
+    "no_nearby_error": "未找到附近排名的中队",
+    "no_historical_error": "未找到附近中队的历史数据",
+    "comparison_chart_failed": "生成对比图表失败",
+    "select_players_placeholder": "选择玩家（第 {page} 页）"
+  },
+  "loss_calc": {
+    "title": "点数损失 — {squadron}",
+    "players_leaving_field": "离队玩家",
+    "share_of_total_field": "占总数比例",
+    "points_lost_real_field": "损失点数（实际）",
+    "points_lost_raw_field": "损失点数（原始）",
+    "squadron_rating_field": "中队评分",
+    "squadron_position_field": "中队排名",
+    "positions_lost_field": "下降名次",
+    "not_found_footer": "未在中队中找到：{players}",
+    "fetch_failed": "获取中队数据失败：{error}",
+    "no_point_data": "此中队没有可用点数数据。",
+    "no_matching_players": "在 **{squadron}** 中未找到匹配玩家。"
+  },
+  "points_calc": {
+    "route": "{current} → {target}",
+    "win_rate_value": ">{target_rate}",
+    "title": "SRE 积分增长计算器",
+    "wins_field": "连胜场数",
+    "wins_value": "约 {wins} 场胜利",
+    "wins_value_one": "1 场胜利",
+    "win_gain_field": "每胜积分",
+    "loss_field": "每败积分",
+    "win_rate_field": "达到 {target} 分后继续涨分所需胜率",
+    "invalid_range": "请输入 0 至 2200 分。",
+    "no_linked_player": "请输入 current_points，或使用 /set-player 绑定账号。",
+    "no_live_rating": "无法获取已绑定玩家的当前 SRE 积分，请手动输入 current_points。",
+    "target_below_current": "目标必须高于当前的 {current} 分。",
+    "already_at_target": "你已经达到 {current} 分。",
+    "estimate_note": "以上均为估算值"
+  },
+  "player": {
+    "select_player_placeholder": "选择玩家",
+    "no_stats_found": "❌ 未找到 UID {uid} 的统计数据。",
+    "no_vehicle_stats": "❌ 未找到此玩家的载具统计。",
+    "vehicle_select_placeholder": "选择载具（第 {page}/{total} 页）",
+    "combat_stats_header": "**__战斗统计__**",
+    "ground_kills_label": "**地面击杀：** {value}",
+    "air_kills_label": "**空中击杀：** {value}",
+    "total_kills_label": "**总击杀：** {value}",
+    "assists_label": "**助攻：** {value}",
+    "deaths_label": "**死亡：** {value}",
+    "kd_label": "**K/D：** {value}",
+    "captures_label": "**占点：** {value}",
+    "battle_record_header": "**__战绩记录__**",
+    "total_battles_label": "**总战斗：** {value}",
+    "wins_label": "**胜场：** {value}",
+    "losses_label": "**负场：** {value}",
+    "win_rate_label": "**胜率：** {value}%",
+    "overview_title": "概览",
+    "overview_squadron_history": "联队历史",
+    "overview_highest_points": "最高积分",
+    "overview_points_value": "**{points}**，{season}（{date}）",
+    "overview_active_timeslot": "最活跃时段",
+    "overview_timeslot_value": "**{region}**（{pct}% 的对局）",
+    "overview_battles": "战斗",
+    "overview_win_rate": "胜率",
+    "overview_kd": "K/D",
+    "overview_days": "{count}天",
+    "overview_no_data": "暂无数据",
+    "overview_data_start": "数据始于 2026/1/1",
+    "stats_desc": "**{nick}**（**{squadron}**）的统计\nUID：`{uid}`",
+    "not_found_title": "未找到玩家",
+    "not_found_desc": "未找到 `{player}` 的比赛历史。",
+    "no_players_found": "未找到匹配 **{username}** 的玩家\n可尝试使用 `/website` 在网站搜索。",
+    "multiple_matches": "找到多个匹配项，请在下方选择正确的玩家：",
+    "must_provide_input": "你必须至少提供 UID 或用户名。",
+    "must_provide_or_link": "你必须提供 UID 或用户名，或先使用 `/set-player` 关联你的账号。",
+    "link_select": "匹配到多个玩家 — 请选择要关联到你 Discord 的账号：",
+    "link_success": "✅ 已将你的 Discord 账号关联到 **{nick}**（UID `{uid}`）。\n`/player-stats` 等命令现在将默认使用此账号。"
+  },
+  "player_games": {
+    "no_recent_title": "没有近期比赛",
+    "no_recent_desc": "最近 8 小时内未找到 **{player}** 的比赛。",
+    "squadron_label": "**中队：** {squadron}",
+    "record_label": "**胜：** {wins}  **负：** {losses}  **胜率：** {wr}%",
+    "comps_played_header": "\n\n**使用过的阵容**"
+  },
+  "match": {
+    "missing_input_title": "缺少输入",
+    "missing_input_desc": "该项目的详细说明。",
+    "not_found_title": "未找到比赛",
+    "not_found_desc": "找不到 ID 为 `{match_id}` 的比赛。",
+    "invalid_data_title": "比赛数据无效",
+    "invalid_data_desc": "无法解析回放数据。",
+    "scoreboard_error_title": "计分板错误",
+    "scoreboard_error_desc": "生成计分板图片失败。",
+    "no_games_title": "未找到比赛",
+    "no_games_desc": "未找到 **{player}** 的比赛历史。",
+    "recent_matches_title": "{player} 的近期比赛",
+    "recent_matches_desc": "最多显示 {count} 场近期比赛。选择一场查看完整计分板。",
+    "select_match_placeholder": "选择要查看的比赛...",
+    "game_label": "对局：",
+    "unknown_map": "未知地图",
+    "unknown_time": "未知时间"
+  },
+  "compare": {
+    "no_players_found": "未找到匹配 **{name}** 的玩家。",
+    "multiple_matches": "**{name}** 有多个匹配项：{matches}\n请使用更具体的名称（自动补全建议为精确匹配）。",
+    "could_not_resolve": "无法识别玩家。",
+    "could_not_fetch": "❌ 无法获取 **{name}** 的统计。",
+    "no_graph_data": "最近 90 天没有可用数据。",
+    "no_squadron_points_data": "{names} 没有中队点数数据（在已追踪的中队历史中找不到该玩家）。",
+    "graph_title": "玩家点数 — 最近 90 天",
+    "battles_label": "战斗",
+    "wins_label": "胜场",
+    "losses_label": "负场",
+    "win_rate_label": "胜率",
+    "ground_kills_label": "地面击杀",
+    "air_kills_label": "空中击杀",
+    "total_kills_label": "总击杀",
+    "assists_label": "助攻",
+    "deaths_label": "死亡",
+    "kd_label": "K/D",
+    "captures_label": "占点"
+  },
+  "squadron": {
+    "not_found_desc": "未找到中队 `{squadron}`。",
+    "not_set_desc": "此服务器尚未设置中队。请先使用 `/set-squadron`。",
+    "set_title": "✅ 中队已设置",
+    "set_desc": "此服务器的中队已设置为 **{squadron}**。",
+    "short_name_field": "简称",
+    "long_name_field": "全称",
+    "swap_title": "✅ 中队已替换",
+    "swap_desc": "已将此服务器的 **{old}** 替换为 **{new}**。",
+    "already_set_title": "⚠️ 中队已设置",
+    "already_set_desc": "此服务器当前设置为 **{old}**。\n是否替换为 **{new}**？",
+    "swap_cancelled": "❌ 中队更改已取消。",
+    "change_needs_admin": "本服务器已设置中队。只有管理员可以更改。"
+  },
+  "meta": {
+    "no_results": "❌ 没有players in your squadron roster have **{vehicle}**.",
+    "search_title": "🔍 搜索结果 - {vehicle}",
+    "matches_found": "**比赛es 已找到:** {count} player(s)",
+    "points_label": "点数",
+    "kdr_label": "战损比",
+    "games_label": "场次",
+    "no_points": "—"
+  },
+  "top": {
+    "title": "**Top 20 中队s**",
+    "rating_label": "**评分:** {value}",
+    "air_kills_label": "**空战 击杀:** {value}",
+    "ground_kills_label": "**陆战 击杀:** {value}",
+    "deaths_label": "**死亡:** {value}",
+    "kd_label": "**K/D：** {value}",
+    "win_rate_label": "**胜率:** {value}",
+    "playtime_label": "**游玩时间：** {value}",
+    "fetch_failed": "无法获取中队数据。"
+  },
+  "analytics": {
+    "no_data_title": "没有数据",
+    "no_matches_desc": "未找到比赛。",
+    "no_comp_desc": "未找到阵容数据。",
+    "no_consistency_desc": "玩家数据不足（至少需要 50 场比赛）。",
+    "no_time_desc": "该项目的详细说明。",
+    "unknown_view": "未知视图。",
+    "map_title": "地图胜率：{squadron}",
+    "comp_title": "队伍阵容：{squadron}",
+    "consistency_title": "玩家稳定性：{squadron}",
+    "consistency_desc": "按 K/D 排序",
+    "time_title": "分时段表现：{squadron}",
+    "eu_timeslot": "\n**EU 时段**",
+    "na_timeslot": "\n**NA 时段**",
+    "off_peak": "\n**非高峰时段**",
+    "matchups_title": "📜 {squadron} — 对战历史",
+    "matchups_won_field": "🏆 胜场最多的对手",
+    "matchups_lost_field": "💀 负场最多的对手",
+    "no_matchups_desc": "该项目的详细说明。",
+    "footer_maps": "第 {page}/{total} 页 • {count} 张地图",
+    "footer_players": "第 {page}/{total} 页 • {count} 名玩家",
+    "footer_opponents": "{count} 个不同对手"
+  },
+  "recent": {
+    "title": "近期比赛：{squadron}",
+    "no_matches_desc": "该项目的详细说明。"
+  },
+  "h2h": {
+    "two_required_title": "需要两个中队",
+    "two_required_desc": "请至少提供一个中队，或先使用 `/set-squadron` 后再提供对手。",
+    "provide_a_desc": "请提供 `squadron_a`，或先使用 `/set-squadron`。",
+    "provide_b_desc": "请提供 `squadron_b`，或先使用 `/set-squadron`。",
+    "squadron_not_found_title": "未找到中队",
+    "same_squadron_title": "同一个中队",
+    "same_squadron_desc": "不能和自己进行交手记录查询。",
+    "record_desc": "**战绩：** {a_wins}胜 - {b_wins}负（{total} 场）",
+    "no_matches_desc": "**{a}** 和 **{b}** 之间没有已记录比赛。"
+  },
+  "track": {
+    "fetch_failed": "无法获取中队信息。"
+  },
+  "dev": {
+    "restricted_bot_owner": "❌ 此命令仅限机器人所有者使用。",
+    "invalid_server_id": "❌ Invalid 服务器 ID. Must be a 17-19 digit Discord 服务器 ID.",
+    "query_failed": "查询失败：{error}",
+    "health_title": "机器人健康仪表盘",
+    "health_uptime": "运行时间",
+    "health_guilds": "服务器",
+    "health_games_processed": "已处理比赛",
+    "health_tasks": "任务",
+    "health_websocket": "WebSocket",
+    "health_never": "从未",
+    "health_errors": "（{count} 个错误）",
+    "health_last_msg": "上一条消息 {ago}（共 {count} 条）",
+    "health_avg_ttl": "平均 TTL (最近 30 局)",
+    "query_prefix": "查询：{name}"
+  },
+  "stacks": {
+    "stack_title": "{leader} 的车队",
+    "no_members": "暂无成员。",
+    "members_field": "成员 ({count}/{max})",
+    "disbanded_title": "车队 [已解散]",
+    "disbanded_desc": "此车队已被队长解散。",
+    "expired_title": "车队 [已过期]",
+    "expired_desc": "此车队已过期。",
+    "join_modal_title": "加入车队",
+    "join_vehicle_label": "你要使用什么载具？",
+    "join_vehicle_placeholder": "e.g. F-16C, WZ305...",
+    "no_longer_exists": "❌ 此车队已不存在。",
+    "already_member": "❌ 你已经是此车队成员。",
+    "stack_disbanded": "✅ 车队已解散。",
+    "cancelled": "已取消。",
+    "stack_full": "❌ 车队已满（{max}/{max} 名成员）。",
+    "no_one_to_ping": "❌ 没有one to ping.",
+    "ping_footer": "{leader} 为 {stack} 发起提醒。",
+    "pinged": "✅ 已提醒！",
+    "left_stack": "✅ 你已离开车队。",
+    "leader_only_manage": "❌ 只有车队队长可以管理此车队。",
+    "leader_only_disband": "❌ 只有车队队长可以解散此车队。",
+    "confirm_disband": "确定要解散此车队吗？此操作无法撤销。",
+    "joined": "✅ 你已加入车队。",
+    "not_member": "❌ 你不是该车队的成员。",
+    "leader_cannot_leave": "❌ 你是该车队的队长。请使用 **解散车队** 结束它。"
+  },
+  "commands": {
+    "common": {
+      "season": "要生成卡片的赛季",
+      "theme": "卡片配色主题",
+      "squadron_short": "战队简称",
+      "player_username": "玩家用户名",
+      "choice_dark": "深色",
+      "choice_light": "浅色"
+    },
+    "comp": {
+      "description": "查找某队最近已知阵容",
+      "squadron_short": "敌方队伍简称"
+    },
+    "quick_log": {
+      "description": "在此频道为该战队设置提醒",
+      "squadron_name": "要监控的战队简称",
+      "type": "选择 日志、积分、成员加入/退出、排行榜、每周 BR 或 两者",
+      "choice_logs": "日志",
+      "choice_points": "分数",
+      "choice_player_leave": "成员加入/退出",
+      "choice_leaderboard": "排行榜",
+      "choice_both": "两者（日志 + 分数）",
+      "choice_weekly_br": "周BR"
+    },
+    "sq_info": {
+      "description": "获取战队信息"
+    },
+    "sq_info_graph": {
+      "description": "按当前赛季的活跃度与胜率显示战队阵容构成图表"
+    },
+    "sq_card": {
+      "description": "为战队生成赛季总结卡",
+      "squadron": "战队简称"
+    },
+    "sq_stats": {
+      "description": "显示战队分数随时间变化"
+    },
+    "loss_calculator": {
+      "description": "计算玩家离队后的战队分数损失",
+      "player1": "离队玩家",
+      "player_optional": "离队玩家（可选）"
+    },
+    "gain_calculator": {
+      "description": "估算达到目标分数所需的 SRE 胜场",
+      "current_points": "当前积分（已用 /set-player 绑定时可留空）",
+      "target_points": "目标 SRE 积分"
+    },
+    "website": {
+      "description": "获取 SRE Bot 网站链接"
+    },
+    "card": {
+      "description": "为玩家生成赛季总结卡"
+    },
+    "player_stats": {
+      "description": "查看玩家的详细载具统计",
+      "username": "用于查询统计的 WT 用户名",
+      "uid": "用于查询统计的 WT UID"
+    },
+    "view_player_games": {
+      "description": "查看玩家最近 20 场比赛"
+    },
+    "view_match": {
+      "description": "按 ID 或玩家查看比赛记分板",
+      "match_id": "比赛的十六进制会话 ID",
+      "player_name": "用于浏览近期比赛的玩家名"
+    },
+    "compare": {
+      "description": "比较玩家的 SQB 汇总统计",
+      "player1": "第一个玩家用户名",
+      "player2": "第二个玩家用户名",
+      "player_optional": "其他玩家用户名（可选）"
+    },
+    "leaderboard": {
+      "description": "获取 SRE Bot 全球排行榜"
+    },
+    "set_squadron": {
+      "description": "设置此服务器的战队标签",
+      "abbreviated_name": "要设置的战队简称"
+    },
+    "setup": {
+      "description": "为此服务器设置机器人"
+    },
+    "meta": {
+      "description": "按载具名称搜索战队 meta 名单",
+      "vehicle": "要搜索的载具名称"
+    },
+    "top": {
+      "description": "查看排名前 20 的战队及详细统计"
+    },
+    "language": {
+      "description": "更改机器人语言。"
+    },
+    "translate_message": {
+      "name": "翻译消息"
+    },
+    "squadron": {
+      "description": "追踪战队并与上次检查对比",
+      "squadron": "要追踪的战队简称"
+    },
+    "analytics": {
+      "description": "查看战队的高级 SQB 分析",
+      "view": "要显示的分析视图",
+      "choice_maps": "地图胜率",
+      "choice_comps": "队伍阵容",
+      "choice_consistency": "玩家稳定性",
+      "choice_time": "时段表现",
+      "choice_matchups": "交手历史"
+    },
+    "recent": {
+      "description": "显示战队近期比赛",
+      "length": "要显示的比赛数量"
+    },
+    "vs": {
+      "description": "两个战队的交手记录",
+      "squadron_a": "第一个战队",
+      "squadron_b": "第二个战队"
+    },
+    "autolog_management": {
+      "description": "管理自动日志通知"
+    },
+    "diagnose_perms": {
+      "description": "诊断此频道的自动日志权限"
+    },
+    "credits": {
+      "description": "查看本项目制作团队"
+    },
+    "schedule": {
+      "description": "查看当前赛季 BR 日程"
+    },
+    "news": {
+      "description": "查看最新 SRE Bot 新闻和公告"
+    },
+    "help": {
+      "description": "查看指南、服务条款和支持链接"
+    },
+    "donate": {
+      "description": "支持 SRE Bot 开发"
+    },
+    "stack_create": {
+      "description": "创建玩家组队",
+      "vehicle": "你要用什么载具开局？"
+    },
+    "bot_status": {
+      "description": "查看机器人状态：最近接收的对局与平均 TTL"
+    },
+    "set_player": {
+      "description": "将你的 Discord 账号关联到一名 War Thunder 玩家",
+      "username": "要关联的 WT 用户名",
+      "uid": "要关联的 WT UID"
+    },
+    "session": {
+      "description": "显示中队在某个 SQB 时段的表现",
+      "session": "要显示哪个时段"
+    },
+    "report": {
+      "description": "按 Discord ID 和 War Thunder ID 举报玩家",
+      "reason": "举报原因（最多 1000 个字符）",
+      "discord_id": "玩家的 Discord 用户 ID（或提及）",
+      "wt_ids": "一个或多个 War Thunder 玩家 ID，用空格或逗号分隔"
+    },
+    "report_search": {
+      "description": "按 Discord ID 或 War Thunder ID 查找举报",
+      "query": "Discord 用户 ID（或提及）或 War Thunder 玩家 ID"
+    }
+  },
+  "permission": {
+    "blacklisted_title": "❌ 已加入黑名单",
+    "blacklisted_desc": "你已被禁止使用此命令。",
+    "reason_line": "**原因：** {reason}",
+    "access_denied_title": "⛔ 访问被拒绝",
+    "no_permission_desc": "你没有权限使用此命令。",
+    "unexpected_error_title": "❗ 出错了，请上报...."
+  },
+  "weekly_br": {
+    "title_wildcard": "周BR报告 — {br} BR",
+    "title_squadron": "周BR报告 — [{tag}] {long}  •  {br} BR",
+    "window_label": "时段:{start} → {end}",
+    "wildcard_desc_first": "按Score排序前 {count} 中队 • 排名 {low}–{high}",
+    "wildcard_desc_second": "按Score排序前 {count} 中队 • 排名 {low}–{high}",
+    "squadron_stats_line": "- {games} 场  •  K/D {kdr}  •  胜率 {wr}%",
+    "squadron_header_line": "中队 Score:{score}  •  {games} 场  •  胜率 {wr}%  •  K/D {kdr}",
+    "squadron_header_no_aggregate": "中队 Score:本周团队活动不足,无法评分。",
+    "no_data": "本次BR轮换中 [{tag}] 没有比赛记录。"
+  },
+  "session": {
+    "footer": "场次 {session}",
+    "ongoing": "进行中",
+    "no_matches_desc": "本场次内 **{squadron}** 没有战斗记录。",
+    "unknown_session": "未知场次 `{session}`。",
+    "players_field": "玩家",
+    "matches_field": "场数",
+    "kd_field": "K/D",
+    "kps_field": "KPS",
+    "kills_deaths_field": "击杀 / 阵亡",
+    "wr_field": "胜率",
+    "headline": "{wins}胜 - {losses}负 · 积分 {points}",
+    "player_line": "{matches} 场 · K/D {kd} · KPS {kps}",
+    "vehicle_header": "载具",
+    "matches_short": "场",
+    "kd_short": "K/D",
+    "kps_short": "KPS",
+    "more_vehicles": "+{count} 更多",
+    "latest_option": "最新 / 进行中",
+    "select_placeholder": "选择场次",
+    "no_squadron_title": "未设置中队",
+    "no_squadron_desc": "本服务器尚未设置中队。请先使用 `/set-squadron`，或在 `squadron` 选项中指定一个。",
+    "comps_field": "出现的阵容",
+    "comp_header": "阵容",
+    "points_short": "Δ",
+    "wl_short": "胜-负",
+    "more_comps": "+{count} 更多"
+  },
+  "reports": {
+    "need_target": "请至少提供一个 War Thunder ID。",
+    "bad_discord_id": "`{value}` 不是 Discord 用户 ID。",
+    "bad_wt_id": "`{value}` 不是 War Thunder ID。请使用数字玩家 ID。",
+    "bad_query": "请提供 Discord 用户 ID 或 War Thunder 玩家 ID。",
+    "save_failed": "保存举报失败，请稍后再试。",
+    "search_failed": "搜索举报失败，请稍后再试。",
+    "none_found": "未找到 `{query}` 的举报。",
+    "shown_limit": "显示 {count} 条中最新的 {shown} 条。",
+    "title": "举报 #{id}",
+    "field_discord": "Discord 用户",
+    "field_wt": "War Thunder ID",
+    "field_reason": "原因",
+    "field_from": "举报来源联队"
+  },
+  "seasonCard": {
+    "imgRecapSuffix": "回顾",
+    "imgHeroFinalRating": "Final 评分",
+    "imgHeroMatches": "比赛es",
+    "imgHeroWinRate": "胜率",
+    "imgHeroKD": "K/D",
+    "imgAxisRating": "评分",
+    "imgAxisWinRate": "胜率 (%)",
+    "imgStatPeakRating": "最高评分",
+    "imgStatTotalKills": "总kills",
+    "imgStatTotalDeaths": "总deaths",
+    "imgStatAssistsCaptures": "助攻 / captures",
+    "imgStatMostPlayedVehicle": "最常用载具",
+    "imgStatMVP": "MVP",
+    "imgStatMostActive": "最活跃",
+    "imgStatLongestWinStreak": "最长连胜",
+    "imgStatMostCommonOpponent": "最常见对手",
+    "imgUnitKills": "击杀",
+    "imgUnitAssists": "助攻",
+    "imgUnitCaptures": "占点",
+    "imgUnitGames": "场",
+    "imgUnitMatches": "比赛",
+    "imgUnitWins": "胜场",
+    "imgUnitLosses": "负场",
+    "imgGroundShort": "G",
+    "imgAirShort": "A",
+    "imgFooterGenerated": "已生成",
+    "imgPlaceholderNoData": "{short} 在 {season} 没有数据",
+    "imgHeroBattles": "战斗",
+    "imgHeroTotalKills": "总击杀",
+    "imgAxisBattles": "战斗s (7d)",
+    "imgAxisKD": "K/D",
+    "imgStatBestMatch": "最佳比赛",
+    "imgStatSquadronsRepresented": "中队s represented",
+    "imgStatFrequentTeammate": "最常见队友",
+    "imgStatLongestSession": "最长场次",
+    "imgStatMostActiveDay": "最活跃日期（UTC）",
+    "imgStatPeakSquadronRating": "最高中队评分",
+    "imgUnitNoSquadron": "no sq",
+    "imgUnitTogether": "共同比赛",
+    "imgStatKDAC": "K / D / A / C",
+    "imgPlaceholderNoDataPlayer": "{nick} 在 {season} 没有数据",
+    "imgUIDLabel": "UID",
+    "imgBestMatchLine": "{vehicle} · 地杀 {gk} / 空杀 {ak} / 助攻 {assists} / 占点 {cap} / 死亡 {deaths} · {date}"
+  },
+  "setup": {
+    "guide_title": "设置机器人",
+    "guide_squadron": "**1. 联队：** {status}\n使用 `/set-squadron <tag>` 设置或更改。",
+    "guide_logs": "**2. 战绩表：** 在需要接收的频道中运行 `/quick-log <tag> Logs`。积分更新用 `Points`，或用 `Both`。",
+    "guide_manage": "**3. 更改或暂停** 推送请用 `/autolog-management`。本服务器的有效推送：**{count}**。",
+    "guide_diagnose": "**4. 没有收到推送？** 运行 `/diagnose-perms` 检查机器人的频道权限。"
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "common": {
+    "error_title": "Ошибка",
+    "access_denied_desc": "Этот сервер заблокирован.",
+    "no_players_selected": "Игроки не выбраны. Выберите хотя бы одного игрока.",
+    "could_not_resolve_channel": "Не удалось определить выбранный канал.",
+    "configuration_not_found": "Конфигурация не найдена.",
+    "no_selection_received": "Выбор не получен.",
+    "database_error": "❌ Ошибка базы данных: {error}",
+    "game_api_unavailable": "Данные War Thunder в реальном времени недоступны в этом экземпляре бота.",
+    "enabled": "Включено",
+    "disabled": "Отключено",
+    "not_configured": "Не настроено",
+    "unknown": "Неизвестно",
+    "rating_field": "Рейтинг",
+    "battles_field": "Бои",
+    "wins_field": "Победы",
+    "losses_field": "Поражения",
+    "win_rate_field": "Процент побед",
+    "kills_field": "Уничтожения",
+    "deaths_field": "Гибели",
+    "kd_field": "K/D",
+    "members_field": "Участники",
+    "placement_field": "Место",
+    "points_field": "Очки",
+    "ground_kills_field": "Наземные уничтожения",
+    "air_kills_field": "Воздушные уничтожения",
+    "total_kills_field": "Всего уничтожений",
+    "none_option": "Нет",
+    "footer_page": "Страница {page}/{total}"
+  },
+  "buttons": {
+    "previous": "Назад",
+    "next": "Далее",
+    "prev": "Назад",
+    "prev_arrow": "◀ Назад",
+    "next_arrow": "Далее ▶",
+    "prev_arrow_only": "◀",
+    "next_arrow_only": "▶",
+    "generate_chart": "📊 Построить график",
+    "show_graph": "Показать график",
+    "view_player_stats": "📊 Статистика игроков",
+    "compare_nearby": "📈 Сравнить соседние полки",
+    "confirm_swap": "Да, заменить",
+    "cancel_swap": "Нет, оставить прежний",
+    "enable": "Включить",
+    "disable": "Отключить",
+    "view_replay": "Просмотреть реплей",
+    "view_website": "Открыть на сайте",
+    "view_log": "Просмотреть лог",
+    "view_chat": "Просмотреть чат",
+    "yes_disband": "Да, распустить",
+    "cancel": "Отмена",
+    "ping_members": "Пинг участников",
+    "disband_stack": "Распустить стак",
+    "join_stack": "Вступить",
+    "leave_stack": "Выйти"
+  },
+  "events": {
+    "guild_join_title": "Спасибо, что добавили меня!",
+    "guild_join_desc": "Запустите `/setup`, чтобы настроить бота для этого сервера."
+  },
+  "comp": {
+    "not_found_title": "Составы не найдены",
+    "not_found_desc": "Нет данных для **{squadron}**, попробуйте позже.",
+    "error_loading_title": "Ошибка загрузки составов",
+    "error_loading_desc": "Не удалось загрузить данные составов: {error}",
+    "title": "Составы полка {squadron}",
+    "desc": "Составы, замеченные за последние {minutes} минут",
+    "no_recent_title": "Нет недавних составов",
+    "no_recent_desc": "Нет составов за последние {minutes} минут.",
+    "last_seen_label": "**Последний раз замечен** : {timestamp}{warning}",
+    "comp_label": "**Состав**: {notation}",
+    "no_players_recorded": "Нет зафиксированных игроков.",
+    "stats_wl": "Эта сессия: **{wins}В - {losses}П**",
+    "stats_top": "**Лучший игрок** : {nick} ({points} - {place})"
+  },
+  "quick_log": {
+    "invalid_type": "Тип может быть только: Логи, Очки, Вступление/выход, Лидерборд, Недельный БР или Оба.",
+    "squadron_required": "Укажите название полка для оповещений Логи, Очки, Вступление/выход или Оба.",
+    "wildcard_logs_only": "Только тип Логи поддерживает универсальный полк.",
+    "squadron_not_resolved": "Не удалось определить полк `{squadron}`.",
+    "save_failed": "Не удалось сохранить настройки. Попробуйте позже.",
+    "leaderboard_set": "Оповещение глобального рейтинга установлено для этого канала.",
+    "both_set": "Оповещения о логах и очках для {squadron} установлены для этого канала.",
+    "alarm_set": "Оповещение {alarm_type} для {squadron} установлено для этого канала.",
+    "weekly_br_wildcard_set": "Еженедельный отчёт BR (топ-20 полков) настроен на этот канал. Отправляется в конце каждой ротации BR.",
+    "weekly_br_squadron_set": "Еженедельный отчёт BR для {squadron} (топ-15 игроков) настроен на этот канал. Отправляется в конце каждой ротации BR."
+  },
+  "diagnostics": {
+    "title": "Диагностика автологирования",
+    "channel_permissions_header": "**Права канала** (<#{channel_id}>)",
+    "perms_needed": "  ^ Автологирование требует всех указанных прав для отправки таблиц результатов.",
+    "server_squadron_header": "**Полк сервера** (`/set-squadron`)",
+    "server_squadron_short": "  Короткое: `{short}`",
+    "server_squadron_long": "  Длинное: `{long}`",
+    "server_squadron_not_set": "  Не задано (цвет полосы таблицы результатов будет 'not_set')",
+    "autolog_prefs_header": "**Настройки автологирования** (`/quick-log`)",
+    "autolog_none_configured": "  ❌ Ничего НЕ настроено — автологирование НЕ будет отправлять ничего на этот сервер.",
+    "autolog_setup_hint": "  Используйте `/quick-log <squadron_short> Logs` в нужном канале для настройки.",
+    "autolog_no_logs_channels": "  ❌ Каналы для логов не настроены. Найдены только каналы для Очков/Рейтинга.",
+    "autolog_enable_hint": "  Используйте `/quick-log <squadron_short> Logs` для включения автологирования.",
+    "selected_channel_tag": " **(выбранный канал)**",
+    "channel_not_found": " (канал не найден)",
+    "invalid_channel_id": " (некорректный ID канала)"
+  },
+  "sq_info": {
+    "title": "Информация о полке: {squadron}",
+    "placement_field": "Место",
+    "total_points_field": "Всего очков",
+    "total_members_field": "Всего участников",
+    "members_field": "Участники",
+    "fetch_failed": "Не удалось получить информацию о полке."
+  },
+  "sq_info_graph": {
+    "title": "{squadron} — SQ-INFO (Сезон {season})",
+    "embed_title": "{squadron} — Состав полка",
+    "embed_desc": "Сезон **{season}** · Медиана боёв: **{median}** · Костяк: **{core}** · Активные: **{active}** · Слабые: **{weak}**\nСтолбцы по убыванию боёв; высота = винрейт. Костяк = ≥ медианы и WR ≥ 1,5× WR полка. Слабые = меньше медианы или WR < WR полка ÷ 2. Активные = все остальные.",
+    "core_threshold_line": "КОСТЯК ≥ {wr} %",
+    "weak_threshold_line": "СЛАБЫЕ < {wr} %",
+    "y_label": "Винрейт",
+    "core_header": "КОСТЯК — {count} · WR {avg}%",
+    "active_header": "АКТИВНЫЕ — {count} · WR {avg}%",
+    "weak_header": "СЛАБЫЕ — {count} · WR {avg}%",
+    "no_active_season": "Активный сезон не найден. Попробуйте позже, когда начнётся следующий.",
+    "no_members": "Текущие участники для {squadron} не найдены."
+  },
+  "recap_card": {
+    "unknown_season": "Неизвестный сезон: `{season}`.",
+    "no_clan_id": "Не удалось определить ID полка `{squadron}`.",
+    "render_failed": "Не удалось сгенерировать сезонную карточку. Попробуйте позже."
+  },
+  "sq_stats": {
+    "no_data_title": "Нет данных",
+    "no_data_desc": "Исторические данные для полка {squadron} не найдены",
+    "title": "{squadron} // ПОЛК",
+    "desc": "Тренд общего счёта (последние {count} точек данных)",
+    "previous_score_field": "Предыдущий счёт",
+    "current_score_field": "Текущий счёт",
+    "change_field": "Изменение",
+    "player_title": "{squadron} // ИГРОКИ",
+    "player_desc": "Тренды очков отдельных игроков",
+    "comparison_title": "{squadron} // СРАВНЕНИЕ РЕЙТИНГА",
+    "comparison_desc": "Сравнение с полками на позициях {range}",
+    "current_position_field": "Текущая позиция",
+    "squadrons_shown_field": "Полков отображено",
+    "squadron_not_found_error": "Полк не найден в рейтинге",
+    "no_nearby_error": "Соседние полки не найдены",
+    "no_historical_error": "Исторические данные для соседних полков не найдены",
+    "comparison_chart_failed": "Не удалось построить сравнительный график",
+    "select_players_placeholder": "Выберите игроков (Стр. {page})"
+  },
+  "loss_calc": {
+    "title": "Потеря очков — {squadron}",
+    "players_leaving_field": "Уходящие игроки",
+    "share_of_total_field": "% от общего",
+    "points_lost_real_field": "Потеряно очков (реальных)",
+    "points_lost_raw_field": "Потеряно очков (сырых)",
+    "squadron_rating_field": "Рейтинг полка",
+    "squadron_position_field": "Позиция полка",
+    "positions_lost_field": "Потеряно позиций",
+    "not_found_footer": "Не найдено в полке: {players}",
+    "fetch_failed": "Не удалось получить данные полка: {error}",
+    "no_point_data": "Данные об очках для этого полка недоступны.",
+    "no_matching_players": "В полке **{squadron}** не найдено подходящих игроков."
+  },
+  "points_calc": {
+    "route": "{current} → {target}",
+    "win_rate_value": ">{target_rate}",
+    "title": "Калькулятор прироста очков SRE",
+    "wins_field": "Победы подряд",
+    "wins_value": "~{wins} побед",
+    "wins_value_one": "1 победа",
+    "win_gain_field": "Очки за победу",
+    "loss_field": "Очки за поражение",
+    "win_rate_field": "Доля побед для роста очков при {target}",
+    "invalid_range": "Укажите от 0 до 2200 очков.",
+    "no_linked_player": "Укажите current_points или привяжите аккаунт через /set-player.",
+    "no_live_rating": "Не удалось получить текущие очки SRE привязанного игрока. Укажите current_points вручную.",
+    "target_below_current": "Цель должна быть выше ваших текущих {current} очков.",
+    "already_at_target": "У вас уже {current} очков.",
+    "estimate_note": "Это приблизительные значения"
+  },
+  "player": {
+    "select_player_placeholder": "Выберите игрока",
+    "no_stats_found": "❌ Статистика не найдена для UID: {uid}",
+    "no_vehicle_stats": "❌ Статистика техники для этого игрока не найдена.",
+    "vehicle_select_placeholder": "Выберите технику (Стр. {page}/{total})",
+    "combat_stats_header": "**__БОЕВАЯ СТАТИСТИКА__**",
+    "ground_kills_label": "**Наземные уничтожения:** {value}",
+    "air_kills_label": "**Воздушные уничтожения:** {value}",
+    "total_kills_label": "**Всего уничтожений:** {value}",
+    "assists_label": "**Помощь:** {value}",
+    "deaths_label": "**Гибели:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "captures_label": "**Захваты:** {value}",
+    "battle_record_header": "**__БОЕВОЙ СЧЁТ__**",
+    "total_battles_label": "**Всего боёв:** {value}",
+    "wins_label": "**Победы:** {value}",
+    "losses_label": "**Поражения:** {value}",
+    "win_rate_label": "**Процент побед:** {value}%",
+    "overview_title": "Обзор",
+    "overview_squadron_history": "История полков",
+    "overview_highest_points": "Максимум очков",
+    "overview_points_value": "**{points}** в {season} ({date})",
+    "overview_active_timeslot": "Самый активный слот",
+    "overview_timeslot_value": "**{region}** ({pct}% игр)",
+    "overview_battles": "Бои",
+    "overview_win_rate": "Процент побед",
+    "overview_kd": "K/D",
+    "overview_days": "{count} дн.",
+    "overview_no_data": "Нет данных",
+    "overview_data_start": "Данные с 01.01.2026",
+    "stats_desc": "Статистика **{nick}** (**{squadron}**)\nUID: `{uid}`",
+    "not_found_title": "Игрок не найден",
+    "not_found_desc": "История игр для `{player}` не найдена.",
+    "no_players_found": "Игроки, соответствующие **{username}**, не найдены\nПопробуйте использовать `/website` для поиска на сайте.",
+    "multiple_matches": "Найдено несколько совпадений, выберите нужное ниже:",
+    "must_provide_input": "Необходимо указать хотя бы UID или никнейм.",
+    "must_provide_or_link": "Укажите UID или никнейм, либо сначала привяжите свой аккаунт с помощью `/set-player`.",
+    "link_select": "Найдено несколько игроков — выберите, какой аккаунт привязать к вашему Discord:",
+    "link_success": "✅ Ваш аккаунт Discord привязан к **{nick}** (UID `{uid}`).\nКоманды вроде `/player-stats` теперь будут использовать этот аккаунт по умолчанию."
+  },
+  "player_games": {
+    "no_recent_title": "Нет недавних игр",
+    "no_recent_desc": "Игры для **{player}** за последние 8 часов не найдены.",
+    "squadron_label": "**Полк:** {squadron}",
+    "record_label": "**П:** {wins}  **Пор:** {losses}  **ПП:** {wr}%",
+    "comps_played_header": "\n\n**Сыгранные составы**"
+  },
+  "match": {
+    "missing_input_title": "Отсутствуют данные",
+    "missing_input_desc": "Укажите `match_id` или `player_name`.",
+    "not_found_title": "Матч не найден",
+    "not_found_desc": "Не удалось найти матч с ID `{match_id}`.",
+    "invalid_data_title": "Некорректные данные матча",
+    "invalid_data_desc": "Не удалось обработать данные реплея.",
+    "scoreboard_error_title": "Ошибка таблицы результатов",
+    "scoreboard_error_desc": "Не удалось создать изображение таблицы результатов.",
+    "no_games_title": "Игры не найдены",
+    "no_games_desc": "История игр для **{player}** не найдена.",
+    "recent_matches_title": "Недавние матчи: {player}",
+    "recent_matches_desc": "Отображается до {count} недавних игр. Выберите одну для просмотра полной таблицы результатов.",
+    "select_match_placeholder": "Выберите матч для просмотра...",
+    "game_label": "Игра:",
+    "unknown_map": "Неизвестная карта",
+    "unknown_time": "Неизвестное время"
+  },
+  "compare": {
+    "no_players_found": "Игроки, соответствующие **{name}**, не найдены.",
+    "multiple_matches": "Найдено несколько совпадений для **{name}**: {matches}\nИспользуйте более точное имя (предложения автодополнения точны).",
+    "could_not_resolve": "Не удалось определить игроков.",
+    "could_not_fetch": "❌ Не удалось получить статистику для **{name}**.",
+    "no_graph_data": "Данные за последние 90 дней недоступны.",
+    "no_squadron_points_data": "Нет данных об очках полка для {names} (игрок не найден в истории отслеживаемых полков).",
+    "graph_title": "Очки игрока — последние 90 дней",
+    "battles_label": "Бои",
+    "wins_label": "Победы",
+    "losses_label": "Поражения",
+    "win_rate_label": "Процент побед",
+    "ground_kills_label": "Наземные уничтожения",
+    "air_kills_label": "Воздушные уничтожения",
+    "total_kills_label": "Всего уничтожений",
+    "assists_label": "Помощь",
+    "deaths_label": "Гибели",
+    "kd_label": "K/D",
+    "captures_label": "Захваты"
+  },
+  "squadron": {
+    "not_found_desc": "Полк `{squadron}` не найден.",
+    "not_set_desc": "Для этого сервера не установлен полк. Сначала используйте `/set-squadron`.",
+    "set_title": "✅ Полк установлен",
+    "set_desc": "Полк **{squadron}** установлен для этого сервера.",
+    "short_name_field": "Короткое название",
+    "long_name_field": "Длинное название",
+    "swap_title": "✅ Полк заменён",
+    "swap_desc": "Заменено **{old}** на **{new}** для этого сервера.",
+    "already_set_title": "⚠️ Полк уже установлен",
+    "already_set_desc": "На этом сервере сейчас установлено **{old}**.\nЗаменить на **{new}**?",
+    "swap_cancelled": "❌ Смена полка отменена.",
+    "change_needs_admin": "На этом сервере уже задан полк. Изменить его может только администратор."
+  },
+  "meta": {
+    "no_results": "❌ Ни один игрок в ростере вашего полка не имеет **{vehicle}**.",
+    "search_title": "🔍 Результаты поиска — {vehicle}",
+    "matches_found": "**Найдено совпадений:** {count} игрок(ов)",
+    "points_label": "Очки",
+    "kdr_label": "K/D",
+    "games_label": "Бои",
+    "no_points": "—"
+  },
+  "top": {
+    "title": "**Топ 20 полков**",
+    "rating_label": "**Рейтинг:** {value}",
+    "air_kills_label": "**Воздушные уничтожения:** {value}",
+    "ground_kills_label": "**Наземные уничтожения:** {value}",
+    "deaths_label": "**Гибели:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "win_rate_label": "**Процент побед:** {value}",
+    "playtime_label": "**Время в игре:** {value}",
+    "fetch_failed": "Не удалось получить данные о полках."
+  },
+  "analytics": {
+    "no_data_title": "Нет данных",
+    "no_matches_desc": "Матчи не найдены.",
+    "no_comp_desc": "Данные о составах не найдены.",
+    "no_consistency_desc": "Недостаточно данных об игроках (минимум 50 матчей).",
+    "no_time_desc": "Данные о времени не найдены.",
+    "unknown_view": "Неизвестный вид.",
+    "map_title": "Процент побед по картам: {squadron}",
+    "comp_title": "Составы команд: {squadron}",
+    "consistency_title": "Стабильность игроков: {squadron}",
+    "consistency_desc": "Отсортировано по K/D",
+    "time_title": "Результативность по времени суток: {squadron}",
+    "eu_timeslot": "\n**EU Timeslot**",
+    "na_timeslot": "\n**NA Timeslot**",
+    "off_peak": "\n**Off-Peak**",
+    "matchups_title": "📜 {squadron} — История Противостояний",
+    "matchups_won_field": "🏆 Чаще Всего Побеждали",
+    "matchups_lost_field": "💀 Чаще Всего Проигрывали",
+    "no_matchups_desc": "Нет записанных матчей против других полков.",
+    "footer_maps": "Страница {page}/{total} • карт: {count}",
+    "footer_players": "Страница {page}/{total} • игроков: {count}",
+    "footer_opponents": "уникальных соперников: {count}"
+  },
+  "recent": {
+    "title": "Недавние матчи: {squadron}",
+    "no_matches_desc": "Матчи для этого полка не найдены."
+  },
+  "h2h": {
+    "two_required_title": "Необходимо два полка",
+    "two_required_desc": "Укажите хотя бы один полк или используйте `/set-squadron` и укажите соперника.",
+    "provide_a_desc": "Укажите `squadron_a` или сначала используйте `/set-squadron`.",
+    "provide_b_desc": "Укажите `squadron_b` или сначала используйте `/set-squadron`.",
+    "squadron_not_found_title": "Полк не найден",
+    "same_squadron_title": "Одинаковый полк",
+    "same_squadron_desc": "Нельзя проверить статистику встреч против самих себя.",
+    "record_desc": "**Счёт:** {a_wins}П - {b_wins}Пор ({total} игр)",
+    "no_matches_desc": "Нет зафиксированных матчей между **{a}** и **{b}**."
+  },
+  "autolog": {
+    "select_notif_type": "Выберите тип уведомления для управления:",
+    "select_notif_placeholder": "Выберите тип уведомления",
+    "logs_option": "Логи",
+    "logs_option_desc": "Управление уведомлениями о логах",
+    "points_option": "Очки",
+    "points_option_desc": "Управление уведомлениями об очках",
+    "leaderboard_option": "Рейтинг",
+    "leaderboard_option_desc": "Управление уведомлениями о рейтинге",
+    "selected_type": "Выбрано **{type}**. Теперь выберите полк для управления:",
+    "select_squadron_placeholder": "Выберите полк",
+    "select_squadron_page_placeholder": "Выберите полк (Стр. {page})",
+    "no_squadrons_available": "Нет доступных полков для этого типа уведомлений.",
+    "managing_global": "Управление **{type}** (глобально) в канале **{channel}**.",
+    "managing_squadron": "Управление **{type}** для полка **{squadron}** в канале **{channel}**.",
+    "select_channel_placeholder": "Выберите канал",
+    "global_toggled": "{type} (глобально) теперь {state}.",
+    "squadron_toggled": "{type} для **{squadron}** теперь {state}.",
+    "channel_updated_global": "Обновлён {type} (глобально) — канал {channel}",
+    "channel_updated_squadron": "Обновлён {type} для **{squadron}** — канал {channel}",
+    "replay_not_found": "Данные реплея для сессии `{session_id}` не найдены на диске.",
+    "chat_log_title": "**Лог чата для игры [{session_id}]({url})**",
+    "chat_log_part_title": "**Лог чата для игры [{session_id}]({url}) (Часть {part}/{total})**",
+    "chat_log_part_only": "**Лог чата (Часть {part}/{total})**",
+    "no_chat_log": "Лог чата для сессии `{session_id}` не найден.",
+    "chat_log_error": "Неожиданная ошибка при загрузке лога чата: `{error}`",
+    "battle_log_title": "**Боевой лог для игры [{session_id}]({url})**",
+    "battle_log_part_title": "**Боевой лог для игры [{session_id}]({url}) (Часть {part}/{total})**",
+    "battle_log_part_only": "**Боевой лог (Часть {part}/{total})**",
+    "no_battle_log": "Боевые события для сессии `{session_id}` не найдены.",
+    "battle_log_error": "Неожиданная ошибка при загрузке боевого лога: `{error}`",
+    "points_update_title": "**{squadron} {region} Обновление очков**",
+    "points_update_desc": "# {old_total} -> {new_total} {chart}{wl_line}{placement_line}\n\n**Изменения игроков:**",
+    "wl_line": "\n**{squadron}** сыграл **{wins}П-{losses}Пор** за эту сессию",
+    "placement_rose": "\n**{squadron}** поднялся с **{old_place}** на **{new_place}** место",
+    "placement_fell": "\n**{squadron}** опустился с **{old_place}** на **{new_place}** место",
+    "leave_title": "⚠️ Игрок покинул {squadron}",
+    "leave_desc": "**{nick}** ({uid}) покинул полк.\n\nПоследние зафиксированные очки: **{points}**",
+    "no_squadrons_desc": "No squadrons configured",
+    "reports_option": "Отчёты",
+    "reports_option_desc": "Управление каналами рейтинга и еженедельного отчёта BR.",
+    "channel_parse_error": "⚠️ Не удалось прочитать сохранённый ID канала.",
+    "join_title": "✅ Игрок вступил в {squadron}",
+    "join_desc": "**{nick}** ({uid}) вступил в полк.",
+    "join_history_field": "Прежние полки (наибольшие замеченные очки)",
+    "join_no_history": "Прежних полков не найдено.",
+    "report_count_line": "\n\n⚠️ На этого игрока поступило жалоб: **{count}**, смотрите `/report-search {uid}`."
+  },
+  "track": {
+    "fetch_failed": "Не удалось получить информацию о полке."
+  },
+  "language": {
+    "prompt": "Пожалуйста, выберите язык сервера:",
+    "select_placeholder": "Выберите язык сервера",
+    "language_set": "Язык установлен: {language}.",
+    "translate_prompt": "Выберите целевой язык ниже 👇",
+    "translate_placeholder": "Выберите целевой язык…"
+  },
+  "misc": {
+    "credits_title": "Авторы",
+    "schedule_title": "РАСПИСАНИЕ СЕЗОНА",
+    "schedule_not_found_title": "Расписание не найдено",
+    "schedule_not_found_desc": "Данные расписания пока недоступны.",
+    "news_no_news_title": "Нет новостей",
+    "news_no_news_desc": "Объявлений пока нет. Загляните позже!",
+    "news_footer": "Спасибо за вашу поддержку! ᖙᘘᗢ",
+    "help_title": "Руководство по боту",
+    "donate_title": "Поддержать SRE Bot",
+    "donate_desc": "Если вам нравится SRE Bot и вы хотите поддержать его развитие, угостите меня кофе!\n\n**[Пожертвовать на Ko-fi](https://ko-fi.com/notsotoothless)**\n\nКаждый взнос помогает поддерживать работу бота и развивать новые функции. Спасибо!",
+    "status_title": "Статус бота",
+    "status_last_received": "Последняя полученная игра",
+    "status_avg_ttl": "Среднее TTL (последние 30)",
+    "status_no_data": "Пока нет данных",
+    "status_gaijin_slow": "⚠️ Серверы Gaijin медленные",
+    "help_links": "Подробности в документации [здесь]({docs}) или поддержка [здесь]({support}).",
+    "help_terms": "[Условия использования]({terms}) • [Политика конфиденциальности]({terms})",
+    "help_group_admin": "Начало работы и управление",
+    "help_group_squadron": "Информация о полке",
+    "help_group_rankings": "Рейтинги и инструменты",
+    "help_group_players": "Игроки",
+    "help_group_meta": "Мета",
+    "help_group_stacks": "Стаки",
+    "help_group_settings": "Настройки и информация",
+    "help_translate_hint": "ПКМ по сообщению → «Приложения», чтобы перевести",
+    "credits_section_dev": "Команда разработчиков",
+    "credits_section_translators": "Переводчики",
+    "credits_body_dev": "> **NotSoToothless**  - Ведущий разработчик, менеджер бота, менеджер сообщества\n> **Z3R0**            - инженер баз данных\n> **Clippii (Sophie)**          - Разработчик, веб-разработчик, менеджер сообщества\n> **LivingTheDagor**  - Разработчик, разработчик парсера, консультант\n> **Clxud**            - Deployment Engineer, Consultant\n> **llamaz (Amber)**  - Replay Viewer Developer, Optimization Engineer",
+    "credits_body_translators": "> **Žralok Tonda**    - Чешский переводчик\n> **Styevy**, **Lopais** - Немецкие переводчики\n> **Susogus**, **playforfun698** - Польские переводчики\n> **Bobr**            - Русский переводчик\n\n[Хотите присоединиться к нам?](https://discord.gg/BCvkK8JhPe)",
+    "credits_footnote": "Special thanks to WTApi/Spectra (**Lux_**)\n\n[Feel like joining us?](https://discord.gg/BCvkK8JhPe)"
+  },
+  "dev": {
+    "restricted_bot_owner": "❌ This command is restricted to the bot owner.",
+    "invalid_server_id": "❌ Invalid server ID. Must be a 17-19 digit Discord server ID.",
+    "query_failed": "Query failed: {error}",
+    "health_title": "Bot Health Dashboard",
+    "health_uptime": "Uptime",
+    "health_guilds": "Guilds",
+    "health_games_processed": "Games Processed",
+    "health_tasks": "Tasks",
+    "health_websocket": "WebSocket",
+    "health_never": "never",
+    "health_errors": "({count} errors)",
+    "health_last_msg": "last msg {ago} ({count} total)",
+    "health_avg_ttl": "Avg TTL (Last 30)",
+    "query_prefix": "Query: {name}"
+  },
+  "leaderboard_alarm": {
+    "title": "🏆 Рейтинг полков",
+    "top15_desc": "Топ 15 полков со статистикой, публикуется через 35 минут после закрытия таймслота.\nЭто сообщение отправлено <t:{timestamp}:R>.",
+    "top30_desc": "Полки 16-30 со статистикой."
+  },
+  "stacks": {
+    "stack_title": "Стак {leader}",
+    "no_members": "Пока нет участников.",
+    "members_field": "Участники ({count}/{max})",
+    "disbanded_title": "Стак [Распущен]",
+    "disbanded_desc": "Этот стак был распущен лидером.",
+    "expired_title": "Стак [Истёк]",
+    "expired_desc": "Этот стак истёк.",
+    "join_modal_title": "Вступить в стак",
+    "join_vehicle_label": "На чём будете играть?",
+    "join_vehicle_placeholder": "напр. F-16C, WZ305...",
+    "no_longer_exists": "❌ Этот стак больше не существует.",
+    "already_member": "❌ Вы уже участник этого стака.",
+    "stack_disbanded": "✅ Стак распущен.",
+    "cancelled": "Отменено.",
+    "stack_full": "❌ Стак уже заполнен ({max}/{max} участников).",
+    "no_one_to_ping": "❌ Некого пинговать.",
+    "ping_footer": "Пинг от {leader} для {stack}.",
+    "pinged": "✅ Пинг отправлен!",
+    "left_stack": "✅ Вы покинули стак.",
+    "leader_only_manage": "❌ Только лидер стака может им управлять.",
+    "leader_only_disband": "❌ Только лидер стака может его распустить.",
+    "confirm_disband": "Вы уверены, что хотите распустить этот стак? Это действие нельзя отменить.",
+    "joined": "✅ Вы вступили в стак.",
+    "not_member": "❌ Вы не участник этого стака.",
+    "leader_cannot_leave": "❌ Вы лидер этого стака. Используйте **Распустить стак** для завершения."
+  },
+  "commands": {
+    "common": {
+      "season": "Сезон для создания карточки",
+      "theme": "Цветовая тема карточки",
+      "squadron_short": "Короткое название полка",
+      "player_username": "Имя игрока",
+      "choice_dark": "Тёмная",
+      "choice_light": "Светлая"
+    },
+    "comp": {
+      "description": "Найти последние известные составы команды",
+      "squadron_short": "Короткое название команды противника"
+    },
+    "quick_log": {
+      "description": "Настроить уведомление для этого полка в этом канале",
+      "squadron_name": "КОРОТКОЕ название полка для отслеживания",
+      "type": "Выберите Логи, Очки, Вступление/выход, Лидерборд, Недельный БР или Оба",
+      "choice_logs": "Logs",
+      "choice_points": "Очки",
+      "choice_player_leave": "Вступление/выход игрока",
+      "choice_leaderboard": "Рейтинг",
+      "choice_both": "Оба (Logs + Очки)",
+      "choice_weekly_br": "Еженедельный BR"
+    },
+    "sq_info": {
+      "description": "Получить информацию о полке"
+    },
+    "sq_info_graph": {
+      "description": "Показать график состава полка по активности и винрейту (текущий сезон)"
+    },
+    "sq_card": {
+      "description": "Создать сезонную карточку полка",
+      "squadron": "Короткое название полка"
+    },
+    "sq_stats": {
+      "description": "Показать очки полка во времени"
+    },
+    "loss_calculator": {
+      "description": "Рассчитать потерю очков, если игроки уйдут из полка",
+      "player1": "Уходящий игрок",
+      "player_optional": "Уходящий игрок (необязательно)"
+    },
+    "gain_calculator": {
+      "description": "Оценить число побед SRE до цели",
+      "current_points": "Текущие очки (необязательно после /set-player)",
+      "target_points": "Целевые очки SRE"
+    },
+    "website": {
+      "description": "Получить ссылку на сайт SRE Bot"
+    },
+    "card": {
+      "description": "Создать сезонную карточку игрока"
+    },
+    "player_stats": {
+      "description": "Показать подробную статистику техники игрока",
+      "username": "Имя WT для запроса статистики",
+      "uid": "UID WT для запроса статистики"
+    },
+    "view_player_games": {
+      "description": "Показать последние 20 игр игрока"
+    },
+    "view_match": {
+      "description": "Показать таблицу матча по ID или игроку",
+      "match_id": "Hex ID сессии матча",
+      "player_name": "Игрок для просмотра недавних матчей"
+    },
+    "compare": {
+      "description": "Сравнить суммарную SQB-статистику игроков",
+      "player1": "Первый игрок",
+      "player2": "Второй игрок",
+      "player_optional": "Дополнительный игрок (необязательно)"
+    },
+    "leaderboard": {
+      "description": "Открыть глобальный рейтинг SRE Bot"
+    },
+    "set_squadron": {
+      "description": "Задать тег полка для этого сервера",
+      "abbreviated_name": "Короткое название полка"
+    },
+    "setup": {
+      "description": "Настроить бота для этого сервера"
+    },
+    "meta": {
+      "description": "Искать мета-ростер по названию техники",
+      "vehicle": "Название техники для поиска"
+    },
+    "top": {
+      "description": "Показать топ-20 полков с подробной статистикой"
+    },
+    "language": {
+      "description": "Изменить язык бота."
+    },
+    "translate_message": {
+      "name": "Перевести сообщение"
+    },
+    "squadron": {
+      "description": "Отслеживать полк и сравнить с прошлой проверкой",
+      "squadron": "Короткое название полка"
+    },
+    "analytics": {
+      "description": "Показать расширенную SQB-аналитику полка",
+      "view": "Какой вид аналитики показать",
+      "choice_maps": "Винрейт по картам",
+      "choice_comps": "Составы команд",
+      "choice_consistency": "Стабильность игроков",
+      "choice_time": "Время суток",
+      "choice_matchups": "История встреч"
+    },
+    "recent": {
+      "description": "Показать недавние бои полка",
+      "length": "Количество матчей"
+    },
+    "vs": {
+      "description": "Личная статистика двух полков",
+      "squadron_a": "Первый полк",
+      "squadron_b": "Второй полк"
+    },
+    "autolog_management": {
+      "description": "Управлять autolog-уведомлениями"
+    },
+    "diagnose_perms": {
+      "description": "Проверить права autolog в этом канале"
+    },
+    "credits": {
+      "description": "Показать команду, создавшую проект"
+    },
+    "schedule": {
+      "description": "Показать текущий сезонный BR-график"
+    },
+    "news": {
+      "description": "Показать последние новости и объявления SRE Bot"
+    },
+    "help": {
+      "description": "Показать руководство, ToS и ссылки поддержки"
+    },
+    "donate": {
+      "description": "Поддержать разработку SRE Bot"
+    },
+    "stack_create": {
+      "description": "Создать стак игроков",
+      "vehicle": "На какой технике начнёте?"
+    },
+    "bot_status": {
+      "description": "Статус бота: последняя полученная игра и среднее TTL"
+    },
+    "set_player": {
+      "description": "Привяжите аккаунт Discord к игроку War Thunder",
+      "username": "Имя WT для привязки",
+      "uid": "WT UID для привязки"
+    },
+    "session": {
+      "description": "Показывает результаты полка за один таймслот ПБ",
+      "session": "Какой таймслот показать"
+    },
+    "report": {
+      "description": "Пожаловаться на игрока по Discord ID и War Thunder ID",
+      "reason": "Причина жалобы (до 1000 символов)",
+      "discord_id": "Discord ID пользователя (или упоминание)",
+      "wt_ids": "Один или несколько War Thunder ID через пробел или запятую"
+    },
+    "report_search": {
+      "description": "Найти жалобы по Discord ID или War Thunder ID",
+      "query": "Discord ID пользователя (или упоминание) или War Thunder ID игрока"
+    }
+  },
+  "permission": {
+    "blacklisted_title": "❌ В чёрном списке",
+    "blacklisted_desc": "Вы не можете использовать эту команду.",
+    "reason_line": "**Причина:** {reason}",
+    "access_denied_title": "⛔ Доступ запрещён",
+    "no_permission_desc": "У вас нет прав для использования этой команды.",
+    "unexpected_error_title": "❗ Ошибка, сообщите о ней...."
+  },
+  "weekly_br": {
+    "title_wildcard": "Еженедельный отчёт BR — {br} BR",
+    "title_squadron": "Еженедельный отчёт BR — [{tag}] {long}  •  {br} BR",
+    "window_label": "Период: {start} → {end}",
+    "wildcard_desc_first": "Топ-{count} полков по Score • Места {low}–{high}",
+    "wildcard_desc_second": "Топ-{count} полков по Score • Места {low}–{high}",
+    "squadron_stats_line": "- {games} боёв  •  K/D {kdr}  •  Побед {wr}%",
+    "squadron_header_line": "Score полка: {score}  •  {games} боёв  •  Побед {wr}%  •  K/D {kdr}",
+    "squadron_header_no_aggregate": "Score полка: недостаточно активности команды на этой неделе.",
+    "no_data": "Нет матчей для [{tag}] в этой ротации BR."
+  },
+  "session": {
+    "footer": "Сессия {session}",
+    "ongoing": "идёт",
+    "no_matches_desc": "Нет боёв у **{squadron}** в этой сессии.",
+    "unknown_session": "Неизвестная сессия `{session}`.",
+    "players_field": "Игроки",
+    "matches_field": "Бои",
+    "kd_field": "К/С",
+    "kps_field": "У/Б",
+    "kills_deaths_field": "Убийства / Смерти",
+    "wr_field": "Побед",
+    "headline": "{wins}В - {losses}П · {points} очков",
+    "player_line": "{matches} боёв · К/С {kd} · У/Б {kps}",
+    "vehicle_header": "Техника",
+    "matches_short": "Б",
+    "kd_short": "К/С",
+    "kps_short": "У/Б",
+    "more_vehicles": "+{count} ещё",
+    "latest_option": "Последняя / текущая",
+    "select_placeholder": "Выберите сессию",
+    "no_squadron_title": "Полк не задан",
+    "no_squadron_desc": "На этом сервере ещё нет полка. Сначала выполните `/set-squadron` или укажите его в параметре `squadron`.",
+    "comps_field": "Встреченные составы",
+    "comp_header": "Состав",
+    "points_short": "Δ",
+    "wl_short": "В-П",
+    "more_comps": "+{count} ещё"
+  },
+  "reports": {
+    "need_target": "Укажите хотя бы один War Thunder ID.",
+    "bad_discord_id": "`{value}` не является Discord ID пользователя.",
+    "bad_wt_id": "`{value}` не является War Thunder ID. Укажите числовой ID игрока.",
+    "bad_query": "Укажите Discord ID пользователя или War Thunder ID игрока.",
+    "save_failed": "Не удалось сохранить жалобу. Попробуйте позже.",
+    "search_failed": "Не удалось выполнить поиск жалоб. Попробуйте позже.",
+    "none_found": "Жалоб на `{query}` не найдено.",
+    "shown_limit": "Показаны последние {shown} из {count}.",
+    "title": "Жалоба #{id}",
+    "field_discord": "Пользователь Discord",
+    "field_wt": "War Thunder ID",
+    "field_reason": "Причина",
+    "field_from": "Отправлено от полка"
+  },
+  "seasonCard": {
+    "imgRecapSuffix": "ИТОГИ",
+    "imgHeroFinalRating": "Итоговый рейтинг",
+    "imgHeroMatches": "Матчей",
+    "imgHeroWinRate": "% побед",
+    "imgHeroKD": "K/D",
+    "imgAxisRating": "Рейтинг",
+    "imgAxisWinRate": "% побед",
+    "imgStatPeakRating": "Пик рейтинга",
+    "imgStatTotalKills": "Всего убийств",
+    "imgStatTotalDeaths": "Всего смертей",
+    "imgStatAssistsCaptures": "Помощь / захваты",
+    "imgStatMostPlayedVehicle": "Чаще всего",
+    "imgStatMVP": "MVP",
+    "imgStatMostActive": "Активнейший",
+    "imgStatLongestWinStreak": "Серия побед",
+    "imgStatMostCommonOpponent": "Частый соперник",
+    "imgUnitKills": "убийств",
+    "imgUnitAssists": "помощи",
+    "imgUnitCaptures": "захватов",
+    "imgUnitGames": "игр",
+    "imgUnitMatches": "матчей",
+    "imgUnitWins": "П",
+    "imgUnitLosses": "Пр",
+    "imgGroundShort": "З",
+    "imgAirShort": "В",
+    "imgFooterGenerated": "сгенерировано",
+    "imgPlaceholderNoData": "Нет данных для {short} в {season}",
+    "imgHeroBattles": "Боёв",
+    "imgHeroTotalKills": "Всего убийств",
+    "imgAxisBattles": "Боёв (7 дн)",
+    "imgAxisKD": "K/D",
+    "imgStatBestMatch": "Лучший матч",
+    "imgStatSquadronsRepresented": "Полки",
+    "imgStatFrequentTeammate": "Частый союзник",
+    "imgStatLongestSession": "Длиннейшая сессия",
+    "imgStatMostActiveDay": "Активнейший день (UTC)",
+    "imgStatPeakSquadronRating": "Пик рейтинга полка",
+    "imgUnitNoSquadron": "без полка",
+    "imgUnitTogether": "совместных матчей",
+    "imgStatKDAC": "Уб / См / Пом / Зах",
+    "imgPlaceholderNoDataPlayer": "Нет данных для {nick} в {season}",
+    "imgUIDLabel": "UID",
+    "imgBestMatchLine": "{vehicle} · Нз {gk} / Вз {ak} / Пом {assists} / Зх {cap} / См {deaths} · {date}"
+  },
+  "setup": {
+    "guide_title": "Настройка бота",
+    "guide_squadron": "**1. Полк:** {status}\nУстановите или смените его через `/set-squadron <tag>`.",
+    "guide_logs": "**2. Таблицы боёв:** в канале, куда они должны приходить, выполните `/quick-log <tag> Logs`. Для обновлений очков используйте `Points` или `Both`.",
+    "guide_manage": "**3. Изменить или приостановить** маршрут можно через `/autolog-management`. Активных маршрутов на сервере: **{count}**.",
+    "guide_diagnose": "**4. Ничего не приходит?** Выполните `/diagnose-perms`, чтобы проверить права бота в каналах."
+  }
+}

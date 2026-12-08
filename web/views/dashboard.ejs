@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title><%= t('dashboard.title') %> | <%= botName %></title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/images/transparent_toothlessssss.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <style>
+        body { background: #1b1b1b; min-height: 100vh; }
+        .text-accent { color: #F5F5DC; }
+        .text-muted { color: #90EE90; }
+        .btn-primary {
+            background: linear-gradient(135deg, #F5F5DC 0%, #E8E8D0 100%);
+            box-shadow: 0 4px 20px rgba(245, 245, 220, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            color: #1E1E1E;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover { box-shadow: 0 8px 25px rgba(245, 245, 220, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4); transform: translateY(-2px); }
+
+        @font-face { font-family: 'skyquakesymbols'; src: url('/Fonts/symbols_skyquake.ttf') format('truetype'); font-display: swap; }
+        .db-glyph { font-family: 'skyquakesymbols', 'Inter', sans-serif; }
+        /* ── Dashboard ── page-scoped, every class starts with db- */
+        .db-wrap { max-width: 1760px; margin: 0 auto; padding: 5.5rem 1.25rem 3rem; }
+        .db-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+        .db-eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(144,238,144,.75); font-weight: 600; }
+        .db-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(245,245,220,.08); }
+        .db-nick { font-size: 2rem; font-weight: 800; color: #F5F5DC; line-height: 1.1; margin-top: .25rem; word-break: break-word; }
+        .db-meta { font-size: 12px; color: rgba(255,255,255,.45); margin-top: .35rem; }
+        .db-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: 12px; font-weight: 600; padding: .2rem .55rem; border-radius: 6px; background: rgba(144,238,144,.08); color: #90EE90; border: 1px solid rgba(144,238,144,.18); text-decoration: none; }
+        .db-chip:hover { background: rgba(144,238,144,.14); }
+        .db-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: rgba(245,245,220,.08); border: 1px solid rgba(245,245,220,.08); border-radius: 12px; overflow: hidden; }
+        .db-kpi { background: #1f1f1f; padding: .85rem 1rem; }
+        .db-kpi-label { font-size: 11px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .08em; }
+        .db-kpi-value { font-size: 1.5rem; font-weight: 700; color: #F5F5DC; margin-top: .15rem; }
+        .db-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .db-card { background: #1f1f1f; border: 1px solid rgba(245,245,220,.08); border-radius: 12px; padding: 1.1rem 1.2rem; min-width: 0; }
+        .db-span-12 { grid-column: span 12; } .db-span-8 { grid-column: span 8; } .db-span-7 { grid-column: span 7; }
+        .db-span-6 { grid-column: span 6; } .db-span-5 { grid-column: span 5; } .db-span-4 { grid-column: span 4; }
+        .db-card-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .85rem; }
+        .db-card-title h2 { font-size: 13px; font-weight: 700; color: #F5F5DC; letter-spacing: .04em; text-transform: uppercase; }
+        .db-hint { font-size: 11px; color: rgba(255,255,255,.38); }
+        .db-pos { color: #90EE90; } .db-neg { color: #ff8a80; } .db-dim { color: rgba(255,255,255,.45); }
+        .db-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: .75rem; }
+        .db-stat-label { font-size: 11px; color: rgba(255,255,255,.45); }
+        .db-stat-value { font-size: 1.15rem; font-weight: 700; color: #fff; }
+        .db-pips { display: flex; flex-wrap: wrap; gap: 3px; margin: .9rem 0; }
+        .db-pip { width: 10px; height: 18px; border-radius: 2px; background: rgba(255,138,128,.55); }
+        .db-pip.w { background: #90EE90; }
+        .db-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .db-tag { font-size: 12px; padding: .2rem .5rem; border-radius: 6px; background: rgba(255,255,255,.05); color: rgba(255,255,255,.8); }
+        .db-tag b { color: #F5F5DC; font-weight: 600; margin-left: .3rem; }
+        .db-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+        .db-seg button { font-size: 12px; font-weight: 600; padding: .3rem .65rem; border-radius: 6px; color: rgba(255,255,255,.55); transition: background-color .15s, color .15s; }
+        .db-seg button:hover { color: #fff; }
+        .db-seg button[aria-pressed="true"] { background: #F5F5DC; color: #1E1E1E; }
+        .db-chart-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; margin-bottom: .75rem; }
+        .db-chart { position: relative; height: 230px; }
+        .db-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .db-chart .axis { fill: rgba(255,255,255,.38); font-size: 10px; }
+        .db-chart .grid { stroke: rgba(255,255,255,.06); }
+        .db-tip { position: absolute; pointer-events: none; background: #2a2a2a; border: 1px solid rgba(245,245,220,.15); border-radius: 6px; padding: .3rem .5rem; font-size: 12px; color: #fff; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+        .db-chart-total { font-size: 12px; color: rgba(255,255,255,.5); margin-top: .4rem; }
+        .db-stacks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .db-stack { border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: .9rem 1rem; background: rgba(255,255,255,.015); }
+        .db-stack-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+        .db-stack-name { font-weight: 700; color: #F5F5DC; }
+        .db-stack-wr { font-size: 1.35rem; font-weight: 800; }
+        .db-stack-sub { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: 12px; color: rgba(255,255,255,.45); margin: .2rem 0 .8rem; }
+        .db-stack-sub span { white-space: nowrap; }
+        .db-member { display: grid; grid-template-columns: minmax(0,1fr) 64px 40px 40px 40px; align-items: center; gap: .6rem; padding: .28rem 0; font-size: 13px; }
+        .db-member a { color: rgba(255,255,255,.85); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .db-member a:hover { color: #90EE90; }
+        .db-member > span:nth-child(n+3) { text-align: right; }
+        .db-member-head { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.35); padding: 0 0 .1rem; }
+        .db-maps { display: grid; border-radius: 10px; overflow: hidden; border: 1px solid rgba(144,238,144,.14); }
+        .db-maprow { position: relative; overflow: hidden; padding: .6rem .9rem .65rem; border-top: 1px solid rgba(144,238,144,.1); background: rgba(30,30,30,.6); isolation: isolate; }
+        .db-maprow::before { content: ''; position: absolute; inset: 0; z-index: -2; background-image: var(--bg); background-size: cover; background-position: center; opacity: 0; transition: opacity .5s; }
+        .db-maprow.has-art::before { opacity: .5; }
+        .db-maprow::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(24,24,24,.9), rgba(24,24,24,.45)); backdrop-filter: blur(1.5px); }
+        .db-map-top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+        .db-maprow:first-child { border-top: 0; }
+        .db-map-name { font-weight: 700; color: #F5F5DC; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .db-map-top .db-num { font-size: 16px; font-weight: 700; }
+        .db-wrlabel { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.6); margin-left: .25rem; }
+        .db-map-sub { display: flex; gap: 1rem; font-size: 12px; color: rgba(255,255,255,.75); margin: .1rem 0 .45rem; }
+        .db-maprow .db-meter { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }
+        .db-maprow .db-meter > span { border-radius: 3px; }
+        .db-me { background: rgba(144,238,144,.06); border-radius: 6px; padding-left: .4rem; padding-right: .4rem; margin: 0 -.4rem; }
+        .db-you { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #90EE90; margin-left: .35rem; font-family: inherit; }
+        .db-meter { height: 4px; border-radius: 2px; background: rgba(255,255,255,.07); overflow: hidden; }
+        .db-meter > span { display: block; height: 100%; background: #90EE90; border-radius: 2px; }
+        .db-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .db-table th { text-align: right; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .06em; padding: 0 .5rem .5rem; }
+        .db-table th:first-child, .db-table td:first-child { text-align: left; padding-left: 0; }
+        .db-table td { text-align: right; padding: .45rem .5rem; border-top: 1px solid rgba(255,255,255,.05); color: rgba(255,255,255,.85); }
+        .db-table td:first-child { color: #fff; max-width: 0; width: 40%; }
+        .db-vname { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .db-vbar { height: 4px; margin-top: 4px; border-radius: 2px; background: rgba(245,245,220,.35); }
+        .db-list { display: grid; gap: .45rem; }
+        .db-list-row { display: flex; justify-content: space-between; gap: .75rem; font-size: 13px; }
+        .db-list-row span:first-child { color: rgba(255,255,255,.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .db-l30 { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .35rem 1.5rem; font-size: 13px; color: rgba(255,255,255,.8); align-items: baseline; }
+        .db-l30 > span:nth-child(3n+2), .db-l30 > span:nth-child(3n) { text-align: right; }
+        .db-l30-h { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.4); }
+        .db-sub-title { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); margin: .2rem 0 .45rem; }
+        .db-hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 90px; }
+        .db-hours span { display: block; background: rgba(144,238,144,.6); border-radius: 2px 2px 0 0; min-height: 2px; }
+        .db-hours-axis { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 10px; color: rgba(255,255,255,.35); margin-top: 4px; }
+        .db-best { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem 1rem; }
+        .db-best a { color: inherit; text-decoration: none; }
+        .db-best a:hover .db-stat-value { color: #90EE90; }
+        .db-state { text-align: center; padding: 5rem 1rem; color: rgba(255,255,255,.6); }
+        .db-skel { background: linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.07), rgba(255,255,255,.03)); background-size: 200% 100%; animation: db-shimmer 1.4s ease-in-out infinite; border-radius: 12px; }
+        @keyframes db-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @media (prefers-reduced-motion: reduce) { .db-skel { animation: none; } }
+        .db-gate { max-width: 460px; margin: 4rem auto; text-align: center; padding: 2.25rem 2rem; }
+        .db-gate-icon { width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 1.1rem; display: grid; place-items: center; background: rgba(144,238,144,.08); color: #90EE90; border: 1px solid rgba(144,238,144,.2); font-size: 20px; }
+        .db-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        .db-left > .db-grid { margin-top: 1rem; }
+        .db-top > .db-card { grid-column: auto; }
+        @media (min-width: 1280px) {
+            .db-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+            .db-top > #dbTrends { display: flex; flex-direction: column; margin-top: 0; }
+            .db-top > #dbTrends .db-chart { flex: 1; min-height: 230px; height: auto; }
+        }
+        @media (max-width: 1023px) {
+            .db-span-8, .db-span-7, .db-span-6, .db-span-5, .db-span-4 { grid-column: span 12; }
+            .db-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) { .db-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .db-nick { font-size: 1.6rem; } }
+    </style>
+</head>
+<body class="text-white antialiased" data-auth-return="/dashboard">
+    <%- include('partials/nav', { activePage: 'dashboard' }) %>
+
+    <main class="db-wrap">
+    <% if (!signedIn) { %>
+        <section class="db-card db-gate">
+            <div class="db-gate-icon"><i class="fas fa-lock"></i></div>
+            <h1 class="text-xl font-bold text-accent"><%= t('dashboard.signInTitle') %></h1>
+            <p class="text-sm text-white/60 mt-3 leading-relaxed"><%= t('dashboard.signInDesc') %></p>
+            <button type="button" data-auth-login class="btn-primary mt-6 px-4 py-2.5 rounded-lg text-sm inline-flex items-center gap-2">
+                <i class="fas fa-right-to-bracket"></i><%= t('dashboard.signIn') %>
+            </button>
+        </section>
+    <% } else { %>
+        <div id="dashboardRoot" aria-busy="true">
+            <div class="db-head">
+                <div>
+                    <div class="db-skel" style="height: 36px; width: 240px; margin-top: 8px;"></div>
+                </div>
+            </div>
+            <div class="db-skel" style="height: 78px;"></div>
+            <div class="db-grid">
+                <div class="db-skel db-span-7" style="height: 260px;"></div>
+                <div class="db-skel db-span-5" style="height: 260px;"></div>
+                <div class="db-skel db-span-12" style="height: 320px;"></div>
+            </div>
+            <p class="db-dim text-sm" style="margin-top:1rem;text-align:center"><%= t('dashboard.loading') %></p>
+        </div>
+    <% } %>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        window.__lang = '<%= lang %>';
+        window.__i18n = <%- localeJson %>;
+        window.__t = function(key) {
+            var parts = key.split('.'), obj = window.__i18n;
+            for (var i = 0; i < parts.length; i++) { obj = obj && obj[parts[i]]; }
+            return obj !== undefined ? obj : key;
+        };
+        window.switchLanguage = function(lang) {
+            var next = lang || (document.documentElement.lang === 'en' ? 'ru' : 'en');
+            if (next === document.documentElement.lang) return;
+            document.cookie = 'lang=' + next + ';path=/;max-age=31536000;SameSite=Lax';
+            window.location.reload();
+        };
+    </script>
+    <script src="/js/main.js?v=4" defer></script>
+    <% if (signedIn) { %>
+    <script src="/js/chart-anim.js?v=1" defer></script>
+    <script src="/js/dashboard.js?v=22" defer></script>
+    <% } %>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+**/node_modules
+web/public/css/output.css*
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
+War-Thunder-Datamine
+gamedata
+.venv
+**/.venv
+docs/REORG_PLAN.md
+scripts

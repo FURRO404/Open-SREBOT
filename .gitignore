@@ -1,0 +1,44 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+.env
+.env.*
+!env.example
+
+*.db
+*.db-wal
+*.db-shm
+
+.pytest_cache/
+.ruff_cache/
+node_modules
+
+# Built by web/build-css.js
+web/public/css/output.css
+web/public/css/output.css.map
+
+# Game files: fetched or built locally; only the by-hand icons and level
+# files are tracked (see gamedata/README.md).
+*.vromfs.bin
+gamedata/*
+!gamedata/README.md
+!gamedata/ICONS/
+gamedata/ICONS/*
+!gamedata/ICONS/*.png
+!gamedata/ICONS/FALLBACKS/
+!gamedata/MAPS/
+gamedata/MAPS/*
+!gamedata/MAPS/FALLBACK.webp
+!gamedata/MAPS/LEVELS/
+War-Thunder-Datamine/
+
+# Admin data with real user ids; lives on the storage volume.
+BLACKLIST.json
+
+# Local notes and smoke scripts, kept out of the public tree.
+docs/REORG_PLAN.md
+scripts/smoke_recap.py
+scripts/smoke_player_recap.py

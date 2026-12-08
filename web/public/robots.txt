@@ -1,0 +1,10 @@
+# Robots.txt for Toothless SQB Bot Website
+# The home page and the general pages may be indexed; player, game and API
+# pages may not (they are many, heavy and change all the time).
+
+User-agent: *
+Disallow: /players/
+Disallow: /games/
+Disallow: /api/
+Disallow: /auth/
+Allow: /

@@ -1,0 +1,42 @@
+{
+  "name": "srebot-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SREBOT website (Express + EJS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "cross-env NODE_ENV=production node server.js",
+    "dev": "npm run build:css && concurrently \"npm run watch:css\" \"cross-env NODE_ENV=development nodemon server.js\"",
+    "build": "npm run build:css",
+    "build:css": "node build-css.js",
+    "watch:css": "nodemon --watch public/css/tailwind.css --watch tailwind.config.js --exec \"node build-css.js\"",
+    "test": "node --test test/ && node scripts/check-data-export.js",
+    "build:exports": "node scripts/build-sqb-exports.js"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "sharp": "^0.35.5",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "cssnano": "^7.1.2",
+    "nodemon": "^3.0.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.18"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  }
+}

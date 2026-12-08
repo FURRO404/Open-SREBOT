@@ -1,0 +1,758 @@
+{
+  "common": {
+    "error_title": "Chyba",
+    "access_denied_desc": "Tento server byl zablokován.",
+    "no_players_selected": "Žádní hráči nevybráni. Vyberte prosím alespoň jednoho hráče.",
+    "could_not_resolve_channel": "Nelze najít vybraný kanál.",
+    "configuration_not_found": "Konfigurace nenalezena.",
+    "no_selection_received": "Nebyla přijata žádná volba.",
+    "database_error": "❌ Chyba databáze: {error}",
+    "game_api_unavailable": "Živá data z War Thunderu nejsou v této instanci bota k dispozici.",
+    "enabled": "Zapnuto",
+    "disabled": "Vypnuto",
+    "not_configured": "Nenastaveno",
+    "unknown": "Neznámý",
+    "rating_field": "Hodnocení",
+    "battles_field": "Bitvy",
+    "wins_field": "Výhry",
+    "losses_field": "Prohry",
+    "win_rate_field": "Úspěšnost",
+    "kills_field": "Zabití",
+    "deaths_field": "Úmrtí",
+    "kd_field": "K/D",
+    "members_field": "Členové",
+    "placement_field": "Umístění",
+    "points_field": "Body",
+    "ground_kills_field": "Pozemní zabití",
+    "air_kills_field": "Vzdušná zabití",
+    "total_kills_field": "Celková zabití",
+    "none_option": "Žádný",
+    "footer_page": "Strana {page}/{total}"
+  },
+  "buttons": {
+    "previous": "Předchozí",
+    "next": "Další",
+    "prev": "Zpět",
+    "prev_arrow": "◀ Předchozí",
+    "next_arrow": "Další ▶",
+    "prev_arrow_only": "◀",
+    "next_arrow_only": "▶",
+    "generate_chart": "📊 Generovat graf",
+    "show_graph": "Zobrazit graf",
+    "view_player_stats": "📊 Zobrazit statistiky hráčů",
+    "compare_nearby": "📈 Porovnat okolní svazy",
+    "confirm_swap": "Ano, přepnout",
+    "cancel_swap": "Ne, ponechat stávající",
+    "enable": "Zapnout",
+    "disable": "Vypnout",
+    "view_replay": "Zobrazit záznam",
+    "view_website": "Zobrazit na webu",
+    "view_log": "Zobrazit log",
+    "view_chat": "Zobrazit chat",
+    "yes_disband": "Ano, rozpustit",
+    "cancel": "Zrušit",
+    "ping_members": "Pingnout členy",
+    "disband_stack": "Rozpustit stack",
+    "join_stack": "Připojit se",
+    "leave_stack": "Odejít"
+  },
+  "events": {
+    "guild_join_title": "Díky za přidání!",
+    "guild_join_desc": "Spusťte `/setup` pro nastavení bota na tomto serveru."
+  },
+  "comp": {
+    "not_found_title": "Sestavy nenalezeny",
+    "not_found_desc": "Žádná data pro **{squadron}**, zkuste to znovu později.",
+    "error_loading_title": "Chyba při načítání sestav",
+    "error_loading_desc": "Nepodařilo se načíst data sestav: {error}",
+    "title": "Sestavy pro {squadron}",
+    "desc": "Sestavy viděné za posledních {minutes} minut",
+    "no_recent_title": "Žádné nedávné sestavy",
+    "no_recent_desc": "Žádné sestavy za posledních {minutes} minut.",
+    "last_seen_label": "**Naposledy viděna** : {timestamp}{warning}",
+    "comp_label": "**Sestava**: {notation}",
+    "no_players_recorded": "Žádní hráči nezaznamenáni.",
+    "stats_wl": "Tato relace: **{wins}V - {losses}P**",
+    "stats_top": "**Nejlepší hráč** : {nick} ({points} - {place})"
+  },
+  "quick_log": {
+    "invalid_type": "Typ může být pouze Logy, Body, Příchod/odchod člena, Žebříček, Týdenní BR nebo Obojí.",
+    "squadron_required": "Pro upozornění Logy, Body, Příchod/odchod nebo Obojí musíte zadat název perutě.",
+    "wildcard_logs_only": "Pouze Logy lze nastavit na zástupný svaz.",
+    "squadron_not_resolved": "Svaz `{squadron}` se nepodařilo najít.",
+    "save_failed": "Nepodařilo se uložit předvolby. Zkuste to prosím znovu.",
+    "leaderboard_set": "Globální alarm žebříčku nastaven na tento kanál.",
+    "both_set": "Alarmy logů a bodů pro {squadron} nastaveny na tento kanál.",
+    "alarm_set": "Alarm {alarm_type} pro {squadron} nastaven na tento kanál.",
+    "weekly_br_wildcard_set": "Týdenní zpráva BR (top 20 letek) nastavena pro tento kanál. Odesílá se na konci každé rotace BR.",
+    "weekly_br_squadron_set": "Týdenní zpráva BR pro {squadron} (top 15 hráčů) nastavena pro tento kanál. Odesílá se na konci každé rotace BR."
+  },
+  "diagnostics": {
+    "title": "Diagnostika autologu",
+    "channel_permissions_header": "**Oprávnění kanálu** (<#{channel_id}>)",
+    "perms_needed": "  ^ Autologování potřebuje vše výše uvedené pro odesílání výsledkových tabulek.",
+    "server_squadron_header": "**Svaz serveru** (`/set-squadron`)",
+    "server_squadron_short": "  Zkratka: `{short}`",
+    "server_squadron_long": "  Celý název: `{long}`",
+    "server_squadron_not_set": "  Nenastaveno (barva pruhu výsledkové tabulky bude zobrazena jako 'not_set')",
+    "autolog_prefs_header": "**Předvolby autologu** (`/quick-log`)",
+    "autolog_none_configured": "  ❌ ŽÁDNÉ nenastaveno — autologování NEBUDE odesílat nic na tento server.",
+    "autolog_setup_hint": "  Použijte `/quick-log <squadron_short> Logs` v cílovém kanálu pro nastavení.",
+    "autolog_no_logs_channels": "  ❌ Žádné kanály pro Logy nenakonfigurovány. Nalezeny pouze Body/Žebříček.",
+    "autolog_enable_hint": "  Použijte `/quick-log <squadron_short> Logs` pro zapnutí autologování.",
+    "selected_channel_tag": " **(vybraný kanál)**",
+    "channel_not_found": " (kanál nenalezen)",
+    "invalid_channel_id": " (neplatné ID kanálu)"
+  },
+  "sq_info": {
+    "title": "Informace o svazu: {squadron}",
+    "placement_field": "Umístění",
+    "total_points_field": "Celkové body",
+    "total_members_field": "Celkem členů",
+    "members_field": "Členové",
+    "fetch_failed": "Nepodařilo se načíst informace o svazu."
+  },
+  "sq_info_graph": {
+    "title": "{squadron} — SQ-INFO (Sezóna {season})",
+    "embed_title": "{squadron} — Složení svazu",
+    "embed_desc": "Sezóna **{season}** · Medián zápasů: **{median}** · Jádro: **{core}** · Aktivní: **{active}** · Slabí: **{weak}**\nSloupce řazeny podle zápasů sestupně; výška = procento výher. Jádro = horních 30 % WR a zápasů ≥ medián. Aktivní = horních 30–45 % WR a zápasů ≈ medián. Slabí = všichni ostatní.",
+    "core_threshold_line": "JÁDRO ≥ {wr} %",
+    "weak_threshold_line": "SLABÍ < {wr} %",
+    "y_label": "Procento výher",
+    "core_header": "JÁDRO — {count} · WR {avg}%",
+    "active_header": "AKTIVNÍ — {count} · WR {avg}%",
+    "weak_header": "SLABÍ — {count} · WR {avg}%",
+    "no_active_season": "Nebyla nalezena žádná aktivní sezóna. Zkuste to znovu, až začne další.",
+    "no_members": "Nebyli nalezeni žádní aktuální členové pro {squadron}."
+  },
+  "recap_card": {
+    "unknown_season": "Neznámá sezóna: `{season}`.",
+    "no_clan_id": "Nepodařilo se určit ID svazu `{squadron}`.",
+    "render_failed": "Nepodařilo se vygenerovat kartu sezónního přehledu. Zkuste to znovu později."
+  },
+  "sq_stats": {
+    "no_data_title": "Žádná data",
+    "no_data_desc": "Pro svaz nenalezena žádná historická data: {squadron}",
+    "title": "{squadron} // SVAZ",
+    "desc": "Trend celkového skóre (posledních {count} datových bodů)",
+    "previous_score_field": "Předchozí skóre",
+    "current_score_field": "Aktuální skóre",
+    "change_field": "Změna",
+    "player_title": "{squadron} // HRÁČI",
+    "player_desc": "Trendy bodů jednotlivých hráčů",
+    "comparison_title": "{squadron} // POROVNÁNÍ ŽEBŘÍČKU",
+    "comparison_desc": "Porovnání se svazy na pozicích {range}",
+    "current_position_field": "Aktuální pozice",
+    "squadrons_shown_field": "Zobrazené svazy",
+    "squadron_not_found_error": "Svaz nenalezen v žebříčku",
+    "no_nearby_error": "Žádné okolní svazy nenalezeny",
+    "no_historical_error": "Nenalezena žádná historická data pro okolní svazy",
+    "comparison_chart_failed": "Nepodařilo se vygenerovat srovnávací graf",
+    "select_players_placeholder": "Vyberte hráče (strana {page})"
+  },
+  "loss_calc": {
+    "title": "Ztráta bodů — {squadron}",
+    "players_leaving_field": "Odcházející hráči",
+    "share_of_total_field": "% podíl z celku",
+    "points_lost_real_field": "Ztracené body (skutečné)",
+    "points_lost_raw_field": "Ztracené body (hrubé)",
+    "squadron_rating_field": "Hodnocení svazu",
+    "squadron_position_field": "Pozice svazu",
+    "positions_lost_field": "Ztracené pozice",
+    "not_found_footer": "Nenalezeno ve svazu: {players}",
+    "fetch_failed": "Nepodařilo se načíst data svazu: {error}",
+    "no_point_data": "Pro tento svaz nejsou dostupná žádná bodová data.",
+    "no_matching_players": "Ve **{squadron}** nebyli nalezeni žádní shodující se hráči."
+  },
+  "points_calc": {
+    "route": "{current} → {target}",
+    "win_rate_value": ">{target_rate}",
+    "title": "Kalkulačka zisku bodů SRE",
+    "wins_field": "Výhry v řadě",
+    "wins_value": "~{wins} výher",
+    "wins_value_one": "1 výhra",
+    "win_gain_field": "Body za výhru",
+    "loss_field": "Body za prohru",
+    "win_rate_field": "Úspěšnost pro zisk bodů při {target}",
+    "invalid_range": "Zadejte body od 0 do 2 200.",
+    "no_linked_player": "Zadejte current_points nebo propojte účet příkazem /set-player.",
+    "no_live_rating": "Aktuální body propojeného hráče se nepodařilo načíst. Zadejte current_points ručně.",
+    "target_below_current": "Cíl musí být vyšší než vašich současných {current} bodů.",
+    "already_at_target": "Už máte {current} bodů.",
+    "estimate_note": "Jde o odhady"
+  },
+  "player": {
+    "select_player_placeholder": "Vyberte hráče",
+    "no_stats_found": "❌ Nenalezeny žádné statistiky pro UID: {uid}",
+    "no_vehicle_stats": "❌ Pro tohoto hráče nebyla nalezena žádná statistika vozidel.",
+    "vehicle_select_placeholder": "Vyberte vozidlo (strana {page}/{total})",
+    "combat_stats_header": "**__BOJOVÉ STATISTIKY__**",
+    "ground_kills_label": "**Pozemní zabití:** {value}",
+    "air_kills_label": "**Vzdušná zabití:** {value}",
+    "total_kills_label": "**Celková zabití:** {value}",
+    "assists_label": "**Asistence:** {value}",
+    "deaths_label": "**Úmrtí:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "captures_label": "**Obsazení:** {value}",
+    "battle_record_header": "**__HERNÍ ZÁZNAM__**",
+    "total_battles_label": "**Celkové bitvy:** {value}",
+    "wins_label": "**Výhry:** {value}",
+    "losses_label": "**Prohry:** {value}",
+    "win_rate_label": "**Úspěšnost:** {value}%",
+    "overview_title": "Přehled",
+    "overview_squadron_history": "Historie letek",
+    "overview_highest_points": "Nejvyšší body",
+    "overview_points_value": "**{points}** v {season} ({date})",
+    "overview_active_timeslot": "Nejaktivnější časové okno",
+    "overview_timeslot_value": "**{region}** ({pct}% her)",
+    "overview_battles": "Bitvy",
+    "overview_win_rate": "Poměr výher",
+    "overview_kd": "K/D",
+    "overview_days": "{count} d",
+    "overview_no_data": "Žádná data",
+    "overview_data_start": "Data od 1. 1. 2026",
+    "stats_desc": "Statistiky pro **{nick}** (**{squadron}**)\nUID: `{uid}`",
+    "not_found_title": "Hráč nenalezen",
+    "not_found_desc": "Pro `{player}` nebyla nalezena žádná herní historie.",
+    "no_players_found": "Nebyli nalezeni žádní hráči odpovídající **{username}**\nZkuste použít `/website` pro vyhledávání na webu.",
+    "multiple_matches": "Nalezeno více shod, vyberte správnou níže:",
+    "must_provide_input": "Musíte zadat alespoň UID nebo uživatelské jméno.",
+    "must_provide_or_link": "Musíte zadat UID nebo uživatelské jméno, nebo si nejdřív propojte účet pomocí `/set-player`.",
+    "link_select": "Odpovídá více hráčů — vyber, který účet propojit s tvým Discordem:",
+    "link_success": "✅ Tvůj Discord účet byl propojen s **{nick}** (UID `{uid}`).\nPříkazy jako `/player-stats` teď budou výchozí pro tento účet."
+  },
+  "player_games": {
+    "no_recent_title": "Žádné nedávné hry",
+    "no_recent_desc": "Pro hráče **{player}** nebyly nalezeny žádné hry za posledních 8 hodin.",
+    "squadron_label": "**Svaz:** {squadron}",
+    "record_label": "**V:** {wins}  **P:** {losses}  **Ú:** {wr}%",
+    "comps_played_header": "\n\n**Odehrané sestavy**"
+  },
+  "match": {
+    "missing_input_title": "Chybějící vstup",
+    "missing_input_desc": "Zadejte `match_id` nebo `player_name`.",
+    "not_found_title": "Zápas nenalezen",
+    "not_found_desc": "Nebyl nalezen zápas s ID `{match_id}`.",
+    "invalid_data_title": "Neplatná data zápasu",
+    "invalid_data_desc": "Data záznamu nebylo možné zpracovat.",
+    "scoreboard_error_title": "Chyba výsledkové tabulky",
+    "scoreboard_error_desc": "Nepodařilo se vygenerovat obrázek výsledkové tabulky.",
+    "no_games_title": "Žádné hry nenalezeny",
+    "no_games_desc": "Pro hráče **{player}** nebyla nalezena žádná herní historie.",
+    "recent_matches_title": "Nedávné zápasy pro {player}",
+    "recent_matches_desc": "Zobrazeno až {count} nedávných her. Vyberte jednu pro zobrazení celé výsledkové tabulky.",
+    "select_match_placeholder": "Vyberte zápas k zobrazení...",
+    "game_label": "Hra:",
+    "unknown_map": "Neznámá mapa",
+    "unknown_time": "Neznámý čas"
+  },
+  "compare": {
+    "no_players_found": "Nebyli nalezeni žádní hráči odpovídající **{name}**.",
+    "multiple_matches": "Více shod pro **{name}**: {matches}\nPoužijte prosím přesnější jméno (návrhy automatického doplňování jsou přesné).",
+    "could_not_resolve": "Hráče nebylo možné najít.",
+    "could_not_fetch": "❌ Nelze načíst statistiky pro **{name}**.",
+    "no_graph_data": "Žádná data dostupná za posledních 90 dní.",
+    "no_squadron_points_data": "Žádná data bodů svazu pro {names} (hráč nenalezen v historii sledovaného svazu).",
+    "graph_title": "Body hráče — posledních 90 dní",
+    "battles_label": "Bitvy",
+    "wins_label": "Výhry",
+    "losses_label": "Prohry",
+    "win_rate_label": "Úspěšnost",
+    "ground_kills_label": "Pozemní zabití",
+    "air_kills_label": "Vzdušná zabití",
+    "total_kills_label": "Celková zabití",
+    "assists_label": "Asistence",
+    "deaths_label": "Úmrtí",
+    "kd_label": "K/D",
+    "captures_label": "Obsazení"
+  },
+  "squadron": {
+    "not_found_desc": "Svaz `{squadron}` nenalezen.",
+    "not_set_desc": "Pro tento server není nastaven žádný svaz. Nejprve použijte `/set-squadron`.",
+    "set_title": "✅ Svaz nastaven",
+    "set_desc": "Svaz **{squadron}** byl nastaven pro tento server.",
+    "short_name_field": "Zkratka",
+    "long_name_field": "Celý název",
+    "swap_title": "✅ Svaz přepnut",
+    "swap_desc": "Svaz **{old}** nahrazen svazem **{new}** na tomto serveru.",
+    "already_set_title": "⚠️ Svaz již nastaven",
+    "already_set_desc": "Tento server je momentálně nastaven na **{old}**.\nPřepnout na **{new}**?",
+    "swap_cancelled": "❌ Změna svazu zrušena.",
+    "change_needs_admin": "Tento server už má nastavenou letku. Změnit ji může jen administrátor."
+  },
+  "meta": {
+    "no_results": "❌ Žádný hráč ve vašem meta seznamu svazu nemá **{vehicle}**.",
+    "search_title": "🔍 Výsledky hledání — {vehicle}",
+    "matches_found": "**Nalezené shody:** {count} hráč(ů)",
+    "points_label": "Body",
+    "kdr_label": "KDR",
+    "games_label": "Hry",
+    "no_points": "—"
+  },
+  "top": {
+    "title": "**Top 20 svazů**",
+    "rating_label": "**Hodnocení:** {value}",
+    "air_kills_label": "**Vzdušná zabití:** {value}",
+    "ground_kills_label": "**Pozemní zabití:** {value}",
+    "deaths_label": "**Úmrtí:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "win_rate_label": "**Úspěšnost:** {value}",
+    "playtime_label": "**Herní čas:** {value}",
+    "fetch_failed": "Nepodařilo se načíst data svazu."
+  },
+  "analytics": {
+    "no_data_title": "Žádná data",
+    "no_matches_desc": "Žádné zápasy nenalezeny.",
+    "no_comp_desc": "Nenalezena žádná data o sestavách.",
+    "no_consistency_desc": "Nedostatek dat o hráčích (minimum 50 zápasů).",
+    "no_time_desc": "Nenalezena žádná časová data.",
+    "unknown_view": "Neznámý pohled.",
+    "map_title": "Úspěšnost na mapách: {squadron}",
+    "comp_title": "Týmové sestavy: {squadron}",
+    "consistency_title": "Konzistentnost hráčů: {squadron}",
+    "consistency_desc": "Seřazeno podle K/D",
+    "time_title": "Výkonnost podle denní doby: {squadron}",
+    "eu_timeslot": "\n**EU časový úsek**",
+    "na_timeslot": "\n**NA časový úsek**",
+    "off_peak": "\n**Mimo špičku**",
+    "matchups_title": "📜 {squadron} — Historie Soubojů",
+    "matchups_won_field": "🏆 Nejvíce Vítězství Proti",
+    "matchups_lost_field": "💀 Nejvíce Proher Od",
+    "no_matchups_desc": "Žádné zaznamenané zápasy proti jiným klanům.",
+    "footer_maps": "Strana {page}/{total} • {count} map",
+    "footer_players": "Strana {page}/{total} • {count} hráčů",
+    "footer_opponents": "{count} unikátních soupeřů"
+  },
+  "recent": {
+    "title": "Nedávné zápasy: {squadron}",
+    "no_matches_desc": "Pro tento svaz nebyly nalezeny žádné zápasy."
+  },
+  "h2h": {
+    "two_required_title": "Vyžadovány dva svazy",
+    "two_required_desc": "Zadejte alespoň jeden svaz nebo použijte `/set-squadron` a zadejte soupeře.",
+    "provide_a_desc": "Zadejte `squadron_a` nebo nejprve použijte `/set-squadron`.",
+    "provide_b_desc": "Zadejte `squadron_b` nebo nejprve použijte `/set-squadron`.",
+    "squadron_not_found_title": "Svaz nenalezen",
+    "same_squadron_title": "Stejný svaz",
+    "same_squadron_desc": "Nemůžete kontrolovat head-to-head sami proti sobě.",
+    "record_desc": "**Záznam:** {a_wins}V - {b_wins}P ({total} her)",
+    "no_matches_desc": "Žádné zaznamenané zápasy mezi **{a}** a **{b}**."
+  },
+  "autolog": {
+    "select_notif_type": "Vyberte typ oznámení ke správě:",
+    "select_notif_placeholder": "Vyberte typ oznámení",
+    "logs_option": "Logy",
+    "logs_option_desc": "Správa oznámení logů",
+    "points_option": "Body",
+    "points_option_desc": "Správa oznámení bodů",
+    "leaderboard_option": "Žebříček",
+    "leaderboard_option_desc": "Správa oznámení žebříčku",
+    "selected_type": "Vybráno **{type}**. Nyní zvolte svaz ke správě:",
+    "select_squadron_placeholder": "Vyberte svaz",
+    "select_squadron_page_placeholder": "Vyberte svaz (strana {page})",
+    "no_squadrons_available": "Pro tento typ oznámení není dostupná žádný svaz.",
+    "managing_global": "Spravuji **{type}** (globální) v kanálu **{channel}**.",
+    "managing_squadron": "Spravuji **{type}** pro svaz **{squadron}** v kanálu **{channel}**.",
+    "select_channel_placeholder": "Vyberte kanál",
+    "global_toggled": "{type} (globální) je nyní {state}.",
+    "squadron_toggled": "{type} pro **{squadron}** je nyní {state}.",
+    "channel_updated_global": "Aktualizováno {type} (globální) na {channel}",
+    "channel_updated_squadron": "Aktualizováno {type} pro **{squadron}** na {channel}",
+    "replay_not_found": "Data záznamu nebyla nalezena pro sezení `{session_id}` na disku.",
+    "chat_log_title": "**Chat log hry [{session_id}]({url})**",
+    "chat_log_part_title": "**Chat log hry [{session_id}]({url}) (část {part}/{total})**",
+    "chat_log_part_only": "**Chat log (část {part}/{total})**",
+    "no_chat_log": "Pro sezení `{session_id}` nebyl nalezen žádný chat log.",
+    "chat_log_error": "Neočekávaná chyba při načítání chat logu: `{error}`",
+    "battle_log_title": "**Bojový log hry [{session_id}]({url})**",
+    "battle_log_part_title": "**Bojový log hry [{session_id}]({url}) (část {part}/{total})**",
+    "battle_log_part_only": "**Bojový log (část {part}/{total})**",
+    "no_battle_log": "Pro sezení `{session_id}` nebyly nalezeny žádné bojové události.",
+    "battle_log_error": "Neočekávaná chyba při načítání bojového logu: `{error}`",
+    "points_update_title": "**{squadron} {region} aktualizace bodů**",
+    "points_update_desc": "# {old_total} -> {new_total} {chart}{wl_line}{placement_line}\n\n**Změny hráčů:**",
+    "wl_line": "\n**{squadron}** šla **{wins}V-{losses}P** v tomto sezení",
+    "placement_rose": "\n**{squadron}** stoupla na **{new_place}** z **{old_place}**",
+    "placement_fell": "\n**{squadron}** klesla na **{new_place}** z **{old_place}**",
+    "leave_title": "⚠️ Hráč opustil {squadron}",
+    "leave_desc": "**{nick}** ({uid}) opustil svaz.\n\nPosledních zaznamenaných bodů: **{points}**",
+    "no_squadrons_desc": "No squadrons configured",
+    "reports_option": "Reporty",
+    "reports_option_desc": "Spravovat cíle pro žebříček a týdenní BR report.",
+    "channel_parse_error": "⚠️ Uložené ID kanálu se nepodařilo přečíst.",
+    "join_title": "✅ Hráč se připojil k {squadron}",
+    "join_desc": "**{nick}** ({uid}) se připojil k peruti.",
+    "join_history_field": "Předchozí perutě (nejvyšší zaznamenané body)",
+    "join_no_history": "Žádné předchozí perutě nejsou zaznamenány.",
+    "report_count_line": "\n\n⚠️ Na tohoto hráče existuje **{count}** nahlášení, zkontrolujte pomocí `/report-search {uid}`."
+  },
+  "track": {
+    "fetch_failed": "Nepodařilo se načíst informace o svazu."
+  },
+  "language": {
+    "prompt": "Vyberte prosím jazyk serveru:",
+    "select_placeholder": "Zvolte jazyk serveru",
+    "language_set": "Jazyk nastaven na {language}.",
+    "translate_prompt": "Níže vyber cílový jazyk 👇",
+    "translate_placeholder": "Zvolte cílový jazyk…"
+  },
+  "misc": {
+    "credits_title": "Poděkování",
+    "schedule_title": "ROZVRH SEZÓNY",
+    "schedule_not_found_title": "Rozvrh nenalezen",
+    "schedule_not_found_desc": "Žádná data rozvrhu zatím nejsou k dispozici.",
+    "news_no_news_title": "Žádné novinky",
+    "news_no_news_desc": "Momentálně nejsou žádná oznámení. Sledujte nás!",
+    "news_footer": "Díky za vaši podporu! ᖙᘘᗢ",
+    "help_title": "Průvodce botem",
+    "donate_title": "Podpořte SRE Bot",
+    "donate_desc": "Pokud vám SRE Bot přináší radost a chcete podpořit jeho vývoj, zvažte koupi kávy!\n\n**[Přispějte na Ko-fi](https://ko-fi.com/notsotoothless)**\n\nKaždý příspěvek pomáhá udržovat bota v provozu a podporuje nové funkce. Díky!",
+    "status_title": "Stav bota",
+    "status_last_received": "Poslední přijatá hra",
+    "status_avg_ttl": "Průměrné TTL (posledních 30)",
+    "status_no_data": "Zatím žádná data",
+    "status_gaijin_slow": "⚠️ Gaijin servery jsou pomalé",
+    "help_links": "Podrobnosti najdeš v dokumentaci [zde]({docs}) nebo na podpoře [zde]({support}).",
+    "help_terms": "[Podmínky služby]({terms}) • [Zásady ochrany soukromí]({terms})",
+    "help_group_admin": "Začínáme a správa",
+    "help_group_squadron": "Informace o svazu",
+    "help_group_rankings": "Žebříčky a nástroje",
+    "help_group_players": "Hráči",
+    "help_group_meta": "Meta",
+    "help_group_stacks": "Stacky",
+    "help_group_settings": "Nastavení a informace",
+    "help_translate_hint": "Klikni pravým na zprávu → Aplikace pro překlad",
+    "credits_section_dev": "Vývojářský tým",
+    "credits_section_translators": "Překladatelé",
+    "credits_body_dev": "> **NotSoToothless**  - Vedoucí vývojář, správce bota, správce komunity\n> **Z3R0**            - databázový inženýr\n> **Clippii (Sophie)**          - Vývojář, webový vývojář, správce komunity\n> **LivingTheDagor**  - Vývojář, vývojář parseru, konzultant\n> **Clxud**            - Deployment Engineer, Consultant\n> **llamaz (Amber)**  - Replay Viewer Developer, Optimization Engineer",
+    "credits_body_translators": "> **Žralok Tonda**    - Český překladatel\n> **Styevy**, **Lopais** - Němečtí překladatelé\n> **Susogus**, **playforfun698** - Polští překladatelé\n> **Bobr**            - Ruský překladatel\n\n[Chcete se přidat?](https://discord.gg/BCvkK8JhPe)",
+    "credits_footnote": "Special thanks to WTApi/Spectra (**Lux_**)\n\n[Feel like joining us?](https://discord.gg/BCvkK8JhPe)"
+  },
+  "dev": {
+    "restricted_bot_owner": "❌ This command is restricted to the bot owner.",
+    "invalid_server_id": "❌ Invalid server ID. Must be a 17-19 digit Discord server ID.",
+    "query_failed": "Query failed: {error}",
+    "health_title": "Bot Health Dashboard",
+    "health_uptime": "Uptime",
+    "health_guilds": "Guilds",
+    "health_games_processed": "Games Processed",
+    "health_tasks": "Tasks",
+    "health_websocket": "WebSocket",
+    "health_never": "never",
+    "health_errors": "({count} errors)",
+    "health_last_msg": "last msg {ago} ({count} total)",
+    "health_avg_ttl": "Avg TTL (Last 30)",
+    "query_prefix": "Query: {name}"
+  },
+  "leaderboard_alarm": {
+    "title": "🏆 Žebříček svazu",
+    "top15_desc": "Top 15 svazů se statistikami, odesíláno 35 minut po zavření časového úseku.\nToto odesláno <t:{timestamp}:R>.",
+    "top30_desc": "Svazy 16–30 se statistikami."
+  },
+  "stacks": {
+    "stack_title": "Stack hráče {leader}",
+    "no_members": "Zatím žádní členové.",
+    "members_field": "Členové ({count}/{max})",
+    "disbanded_title": "Stack [Rozpuštěn]",
+    "disbanded_desc": "Tento stack byl rozpuštěn vedoucím.",
+    "expired_title": "Stack [Vypršel]",
+    "expired_desc": "Tento stack vypršel.",
+    "join_modal_title": "Připojit se ke stacku",
+    "join_vehicle_label": "S čím budeš hrát?",
+    "join_vehicle_placeholder": "např. F-16C, WZ305...",
+    "no_longer_exists": "❌ Tento stack již neexistuje.",
+    "already_member": "❌ Již jste členem tohoto stacku.",
+    "stack_disbanded": "✅ Stack rozpuštěn.",
+    "cancelled": "Zrušeno.",
+    "stack_full": "❌ Stack je již plný ({max}/{max} členů).",
+    "no_one_to_ping": "❌ Není koho pingnout.",
+    "ping_footer": "Pingnul {leader} pro {stack}.",
+    "pinged": "✅ Pingnuto!",
+    "left_stack": "✅ Opustili jste stack.",
+    "leader_only_manage": "❌ Pouze vedoucí stacku může spravovat tento stack.",
+    "leader_only_disband": "❌ Pouze vedoucí stacku může rozpustit tento stack.",
+    "confirm_disband": "Opravdu chcete rozpustit tento stack? Tuto akci nelze vrátit zpět.",
+    "joined": "✅ Připojili jste se ke stacku.",
+    "not_member": "❌ Nejste členem tohoto stacku.",
+    "leader_cannot_leave": "❌ Vedete tento stack. Použijte **Rozpustit stack** k ukončení."
+  },
+  "commands": {
+    "common": {
+      "season": "Sezóna pro vygenerování karty",
+      "theme": "Barevné téma karty",
+      "squadron_short": "Krátký název svazu",
+      "player_username": "Jméno hráče",
+      "choice_dark": "Tmavé",
+      "choice_light": "Světlé"
+    },
+    "comp": {
+      "description": "Najít poslední známé sestavy týmu",
+      "squadron_short": "Krátký název nepřátelského týmu"
+    },
+    "quick_log": {
+      "description": "Nastavit upozornění pro tento svaz v tomto kanálu",
+      "squadron_name": "KRÁTKÝ název svazu ke sledování",
+      "type": "Vyberte Logy, Body, Příchod/odchod člena, Žebříček, Týdenní BR nebo Obojí",
+      "choice_logs": "Logy",
+      "choice_points": "Body",
+      "choice_player_leave": "Příchod/odchod člena",
+      "choice_leaderboard": "Žebříček",
+      "choice_both": "Obojí (Logy + Body)",
+      "choice_weekly_br": "Týdenní BR"
+    },
+    "sq_info": {
+      "description": "Získat informace o svazu"
+    },
+    "sq_info_graph": {
+      "description": "Zobrazit graf složení svazu podle aktivity a procenta výher (aktuální sezóna)"
+    },
+    "sq_card": {
+      "description": "Vygenerovat sezónní kartu pro svaz",
+      "squadron": "Krátký název svazu"
+    },
+    "sq_stats": {
+      "description": "Zobrazit body svazu v čase"
+    },
+    "loss_calculator": {
+      "description": "Spočítat ztrátu bodů při odchodu hráčů ze svazu",
+      "player1": "Odcházející hráč",
+      "player_optional": "Odcházející hráč (volitelné)"
+    },
+    "gain_calculator": {
+      "description": "Odhad výher SRE potřebných k dosažení cíle",
+      "current_points": "Aktuální body (nepovinné při propojení přes /set-player)",
+      "target_points": "Cílové body SRE"
+    },
+    "website": {
+      "description": "Získat odkaz na web SRE Bot"
+    },
+    "card": {
+      "description": "Vygenerovat sezónní kartu pro hráče"
+    },
+    "player_stats": {
+      "description": "Zobrazit podrobné statistiky vozidel hráče",
+      "username": "WT jméno pro statistiky",
+      "uid": "WT UID pro statistiky"
+    },
+    "view_player_games": {
+      "description": "Zobrazit posledních 20 her hráče"
+    },
+    "view_match": {
+      "description": "Zobrazit skóre zápasu podle ID nebo hráče",
+      "match_id": "Hex ID session zápasu",
+      "player_name": "Hráč pro procházení posledních zápasů"
+    },
+    "compare": {
+      "description": "Porovnat souhrnné SQB statistiky hráčů",
+      "player1": "První hráč",
+      "player2": "Druhý hráč",
+      "player_optional": "Další hráč (volitelné)"
+    },
+    "leaderboard": {
+      "description": "Získat globální žebříček SRE Bot"
+    },
+    "set_squadron": {
+      "description": "Nastavit tag svazu pro tento server",
+      "abbreviated_name": "Krátký název svazu k nastavení"
+    },
+    "setup": {
+      "description": "Nastavit bota pro tento server"
+    },
+    "meta": {
+      "description": "Hledat v meta soupisce podle názvu vozidla",
+      "vehicle": "Název vozidla k hledání"
+    },
+    "top": {
+      "description": "Zobrazit top 20 svazů s detailními statistikami"
+    },
+    "language": {
+      "description": "Změnit jazyk bota."
+    },
+    "translate_message": {
+      "name": "Přeložit zprávu"
+    },
+    "squadron": {
+      "description": "Sledovat svaz a porovnat s poslední kontrolou",
+      "squadron": "Krátký název sledovaného svazu"
+    },
+    "analytics": {
+      "description": "Zobrazit pokročilé SQB analýzy svazu",
+      "view": "Který analytický pohled zobrazit",
+      "choice_maps": "Win rate map",
+      "choice_comps": "Týmové sestavy",
+      "choice_consistency": "Stálost hráčů",
+      "choice_time": "Denní doba",
+      "choice_matchups": "Historie soubojů"
+    },
+    "recent": {
+      "description": "Zobrazit nedávné svazové bitvy",
+      "length": "Počet zápasů k zobrazení"
+    },
+    "vs": {
+      "description": "Vzájemná bilance dvou svazů",
+      "squadron_a": "První svaz",
+      "squadron_b": "Druhý svaz"
+    },
+    "autolog_management": {
+      "description": "Spravovat autolog upozornění"
+    },
+    "diagnose_perms": {
+      "description": "Diagnostikovat autolog oprávnění v tomto kanálu"
+    },
+    "credits": {
+      "description": "Zobrazit tým stojící za tímto projektem"
+    },
+    "schedule": {
+      "description": "Zobrazit aktuální sezónní BR plán"
+    },
+    "news": {
+      "description": "Zobrazit nejnovější zprávy a oznámení SRE Bot"
+    },
+    "help": {
+      "description": "Zobrazit průvodce, ToS a odkazy podpory"
+    },
+    "donate": {
+      "description": "Podpořit vývoj SRE Bot"
+    },
+    "stack_create": {
+      "description": "Vytvořit hráčský stack",
+      "vehicle": "S jakým vozidlem začneš?"
+    },
+    "bot_status": {
+      "description": "Zobrazit stav bota: poslední přijatá hra a průměrné TTL"
+    },
+    "set_player": {
+      "description": "Propoj svůj Discord účet s hráčem War Thunder",
+      "username": "WT jméno k propojení",
+      "uid": "WT UID k propojení"
+    },
+    "session": {
+      "description": "Ukáže, jak si letka vedla v jednom časovém okně SQB",
+      "session": "Které časové okno zobrazit"
+    },
+    "report": {
+      "description": "Nahlásit hráče podle Discord ID a War Thunder ID",
+      "reason": "Důvod nahlášení (až 1000 znaků)",
+      "discord_id": "Discord ID uživatele (nebo zmínka) hráče",
+      "wt_ids": "Jedno nebo více War Thunder ID hráče, oddělených mezerami nebo čárkami"
+    },
+    "report_search": {
+      "description": "Najít nahlášení podle Discord ID nebo War Thunder ID",
+      "query": "Discord ID uživatele (nebo zmínka) nebo War Thunder ID hráče"
+    }
+  },
+  "permission": {
+    "blacklisted_title": "❌ Blokováno",
+    "blacklisted_desc": "Tento příkaz nemůžeš použít, protože jsi na blacklistu.",
+    "reason_line": "**Důvod:** {reason}",
+    "access_denied_title": "⛔ Přístup odepřen",
+    "no_permission_desc": "Nemáš oprávnění použít tento příkaz.",
+    "unexpected_error_title": "❗ Chyba, nahlas ji...."
+  },
+  "weekly_br": {
+    "title_wildcard": "Týdenní zpráva BR — {br} BR",
+    "title_squadron": "Týdenní zpráva BR — [{tag}] {long}  •  {br} BR",
+    "window_label": "Období: {start} → {end}",
+    "wildcard_desc_first": "Top {count} letek podle Score • Pozice {low}–{high}",
+    "wildcard_desc_second": "Top {count} letek podle Score • Pozice {low}–{high}",
+    "squadron_stats_line": "- {games} bitev  •  K/D {kdr}  •  Vítězství {wr}%",
+    "squadron_header_line": "Score letky: {score}  •  {games} bitev  •  Vítězství {wr}%  •  K/D {kdr}",
+    "squadron_header_no_aggregate": "Score letky: tento týden nedostatek týmové aktivity.",
+    "no_data": "Žádné zápasy pro [{tag}] v této rotaci BR."
+  },
+  "session": {
+    "footer": "Relace {session}",
+    "ongoing": "probíhá",
+    "no_matches_desc": "Žádné bitvy **{squadron}** v této relaci.",
+    "unknown_session": "Neznámá relace `{session}`.",
+    "players_field": "Hráči",
+    "matches_field": "Bitvy",
+    "kd_field": "K/D",
+    "kps_field": "KPS",
+    "kills_deaths_field": "Zničení / Smrti",
+    "wr_field": "Vítězství",
+    "headline": "{wins}V - {losses}P · {points} bodů",
+    "player_line": "{matches} bitev · K/D {kd} · KPS {kps}",
+    "vehicle_header": "Vozidlo",
+    "matches_short": "B",
+    "kd_short": "K/D",
+    "kps_short": "KPS",
+    "more_vehicles": "+{count} dalších",
+    "latest_option": "Poslední / probíhající",
+    "select_placeholder": "Vyberte relaci",
+    "no_squadron_title": "Není nastavena letka",
+    "no_squadron_desc": "Tento server zatím nemá letku. Nejprve použij `/set-squadron`, nebo ji zadej ve volbě `squadron`.",
+    "comps_field": "Viděné sestavy",
+    "comp_header": "Sestava",
+    "points_short": "Δ",
+    "wl_short": "V-P",
+    "more_comps": "+{count} dalších"
+  },
+  "reports": {
+    "need_target": "Zadejte alespoň jedno War Thunder ID.",
+    "bad_discord_id": "`{value}` není Discord ID uživatele.",
+    "bad_wt_id": "`{value}` není War Thunder ID. Použijte číselné ID hráče.",
+    "bad_query": "Zadejte Discord ID uživatele nebo War Thunder ID hráče.",
+    "save_failed": "Nahlášení se nepodařilo uložit. Zkuste to prosím později.",
+    "search_failed": "Nahlášení se nepodařilo vyhledat. Zkuste to prosím později.",
+    "none_found": "Pro `{query}` nebyla nalezena žádná nahlášení.",
+    "shown_limit": "Zobrazeno nejnovějších {shown} z {count}.",
+    "title": "Nahlášení #{id}",
+    "field_discord": "Uživatel Discordu",
+    "field_wt": "War Thunder ID",
+    "field_reason": "Důvod",
+    "field_from": "Nahlášeno z perutě"
+  },
+  "seasonCard": {
+    "imgRecapSuffix": "PŘEHLED",
+    "imgHeroFinalRating": "Konečné hodnocení",
+    "imgHeroMatches": "Zápasy",
+    "imgHeroWinRate": "Výhernost",
+    "imgHeroKD": "K/D",
+    "imgAxisRating": "Hodnocení",
+    "imgAxisWinRate": "Výhernost",
+    "imgStatPeakRating": "Vrcholné hodnocení",
+    "imgStatTotalKills": "Zabití celkem",
+    "imgStatTotalDeaths": "Úmrtí celkem",
+    "imgStatAssistsCaptures": "Asistence / zajetí",
+    "imgStatMostPlayedVehicle": "Nejhranější vozidlo",
+    "imgStatMVP": "MVP",
+    "imgStatMostActive": "Nejaktivnější",
+    "imgStatLongestWinStreak": "Nejdelší vítězná série",
+    "imgStatMostCommonOpponent": "Nejčastější soupeř",
+    "imgUnitKills": "zabití",
+    "imgUnitAssists": "asistence",
+    "imgUnitCaptures": "zajetí",
+    "imgUnitGames": "her",
+    "imgUnitMatches": "zápasů",
+    "imgUnitWins": "V",
+    "imgUnitLosses": "P",
+    "imgGroundShort": "G",
+    "imgAirShort": "A",
+    "imgFooterGenerated": "vytvořeno",
+    "imgPlaceholderNoData": "Pro {short} v {season} nejsou data",
+    "imgHeroBattles": "Bitvy",
+    "imgHeroTotalKills": "Zabití celkem",
+    "imgAxisBattles": "Bitvy (7 d)",
+    "imgAxisKD": "K/D",
+    "imgStatBestMatch": "Nejlepší zápas",
+    "imgStatSquadronsRepresented": "Zastoupené perutě",
+    "imgStatFrequentTeammate": "Nejčastější spoluhráč",
+    "imgStatLongestSession": "Nejdelší session",
+    "imgStatMostActiveDay": "Nejaktivnější den (UTC)",
+    "imgStatPeakSquadronRating": "Nejvyšší rating perutě",
+    "imgUnitNoSquadron": "bez perutě",
+    "imgUnitTogether": "zápasů společně",
+    "imgStatKDAC": "Z / S / A / O",
+    "imgPlaceholderNoDataPlayer": "Žádná data pro {nick} v {season}",
+    "imgUIDLabel": "UID",
+    "imgBestMatchLine": "{vehicle} · PZ {gk} / LZ {ak} / A {assists} / O {cap} / S {deaths} · {date}"
+  },
+  "setup": {
+    "guide_title": "Nastavení bota",
+    "guide_squadron": "**1. Squadrona:** {status}\nNastavte nebo změňte ji pomocí `/set-squadron <tag>`.",
+    "guide_logs": "**2. Výsledkové tabulky:** v kanálu, kam mají chodit, spusťte `/quick-log <tag> Logs`. Pro aktualizace bodů použijte `Points`, nebo `Both`.",
+    "guide_manage": "**3. Změnit nebo pozastavit** trasu můžete přes `/autolog-management`. Aktivní trasy na tomto serveru: **{count}**.",
+    "guide_diagnose": "**4. Nic nepřišlo?** Spusťte `/diagnose-perms` a zkontrolujte oprávnění bota v kanálech."
+  }
+}

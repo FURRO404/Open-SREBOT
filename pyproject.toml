@@ -1,0 +1,51 @@
+# Python dependencies of the bot (bot/), scripts/ and relay_gateway/, and
+# tooling config. Install with `pip install -e '.[dev]'`; the code runs from
+# the repo root (see README), so no packages are installed.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srebot"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "discord.py>=2.4.0,<3.0.0",
+    "aiofiles",
+    "aiohttp>=3.9,<3.14",
+    "aiosqlite",
+    "deepl>=1.16,<2",
+    "python-dotenv>=1.0.0",
+    "websockets>=13.0,<17",
+    "msgpack>=1.0.0,<2.0.0",
+    "zstandard",
+    "lz4==4.3.3",
+    "protobuf>=5.27,<8",
+    "numpy<2.5",
+    "matplotlib>=3.9,<3.11",
+    "Pillow>=10.0.0,<13",
+    "wcwidth",
+    # vromfs and BLK readers
+    "WtFileUtils==0.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["node_modules"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bot", "relay_gateway"]

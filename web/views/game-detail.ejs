@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Match Detail | <%= botName %></title>
+    <meta name="description" content="View detailed match scoreboard and battle logs.">
+    <link rel="icon" type="image/png" href="/images/transparent_toothlessssss.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preload" href="/Fonts/symbols_skyquake.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        @font-face {
+            font-family: 'skyquakesymbols';
+            src: url('/Fonts/symbols_skyquake.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        body { background: #1b1b1b; min-height: 100vh; }
+        .text-accent { color: #F5F5DC; }
+        .text-muted { color: #90EE90; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #F5F5DC 0%, #E8E8D0 100%);
+            box-shadow: 0 4px 20px rgba(245, 245, 220, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            color: #1E1E1E; font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px rgba(245, 245, 220, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .game-detail-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 1rem 2rem 1rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Map Hero */
+        .map-hero {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            min-height: 200px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(144, 238, 144, 0.15);
+        }
+        .map-hero-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+        }
+        .map-hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(27,27,27,0.4), rgba(27,27,27,0.95));
+        }
+        .map-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .match-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(144, 238, 144, 0.15);
+            color: #90EE90;
+            border: 1px solid rgba(144, 238, 144, 0.3);
+            margin-bottom: 1rem;
+        }
+        .match-map-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #F5F5DC 0%, #E8E8D0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+        .match-squadrons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .sq-winner { color: #90EE90; text-shadow: 0 0 10px rgba(144, 238, 144, 0.3); font-family: 'skyquakesymbols', 'Inter', sans-serif; text-decoration: none; }
+        .sq-loser { color: rgb(255, 100, 100); text-shadow: 0 0 10px rgba(255, 100, 100, 0.25); font-family: 'skyquakesymbols', 'Inter', sans-serif; text-decoration: none; }
+        .sq-winner:hover, .sq-loser:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+        .sq-vs { color: rgba(255, 255, 255, 0.4); font-size: 1rem; font-weight: 400; }
+        .match-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            flex-wrap: wrap;
+        }
+        .match-meta-item i { margin-right: 0.4rem; color: #90EE90; }
+
+        /* Replay Video */
+        .video-container {
+            display: inline-block;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid rgba(144, 238, 144, 0.15);
+            background: rgba(30, 30, 30, 0.6);
+            position: relative;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+        .video-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            color: rgba(255, 255, 255, 0.5);
+            gap: 0.75rem;
+            flex-direction: column;
+        }
+        .video-loading .spinner {
+            width: 24px; height: 24px;
+            border: 2px solid rgba(144, 238, 144, 0.2);
+            border-top-color: #90EE90;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .video-loading .subtext {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+        .video-fallback {
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        /* Ground / Air toggle */
+        .rc-mode-toggle {
+            display: none; /* shown via JS when air data available */
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 2px;
+            gap: 2px;
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+        .rc-mode-toggle.visible { display: inline-flex; }
+        .rc-mode-btn {
+            padding: 4px 14px;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.03em;
+        }
+        .rc-mode-btn:hover { color: rgba(255, 255, 255, 0.75); }
+        .rc-mode-btn.active {
+            background: rgba(144, 238, 144, 0.15);
+            color: #90EE90;
+            box-shadow: 0 0 8px rgba(144, 238, 144, 0.1);
+        }
+
+        .rc-view3d-btn {
+            margin-left: auto;
+            margin-right: 1rem;
+            padding: 4px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            transition: all 0.2s ease;
+        }
+        .rc-view3d-btn:hover {
+            background: rgba(144, 238, 144, 0.15);
+            color: #90EE90;
+        }
+
+        /* Native 3D control panel — the iframe embeds replay-viewer's bare
+           canvas only (?embed=1&controls=0); everything here is themed to
+           match this page and drives it via postMessage. */
+        .rc-3d-modal {
+            position: fixed;
+            inset: 0;
+            /* Higher than partials/nav.ejs's fixed header (z-index: 1000) —
+               an exact tie there let the nav's DOM position win and clip
+               into this modal's close button. */
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(8, 8, 10, 0.82);
+            padding: 2vh 2vw;
+        }
+        /* Rosters flank the stage rather than sitting under it, so the 3D
+           view keeps the full height of the modal. Side columns are fixed
+           width; the stage takes what is left (minmax(0,1fr), not 1fr, or a
+           long player name would push the grid wider than the viewport). */
+        .rc-3d-modal-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 190px);
+            width: 98vw;
+            height: 94vh;
+            max-width: 1900px;
+            gap: 0.8rem;
+            border-radius: 10px;
+            background: #14140f;
+            padding: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        .rc-3d-main {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .rc-3d-modal-close {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            color: #F5F5DC;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+        .rc-3d-modal-close:hover { background: rgba(255, 255, 255, 0.12); }
+        .rc-3d-stage {
+            position: relative;
+            min-height: 0;
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #090b0e;
+        }
+        .rc-3d-iframe { width: 100%; height: 100%; border: 0; }
+        .rc-3d-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            font-weight: 600;
+            pointer-events: none;
+        }
+        .rc-3d-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: #F5F5DC; }
+        .rc-3d-controls .rc-3d-scrub { flex: 1; min-width: 140px; }
+        .rc-3d-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; color: rgba(255, 255, 255, 0.86); font-size: 0.78rem; }
+        .rc-3d-check { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+        /* display:flex above is an author rule and beats the UA stylesheet's
+           [hidden] { display: none }, so hiding the FullMap Props row needs
+           this explicit rule - without it setting .hidden does nothing. */
+        .rc-3d-check[hidden] { display: none; }
+        .rc-3d-lod { display: flex; align-items: center; gap: 0.5rem; }
+        .rc-3d-note { color: rgba(255, 200, 100, 0.9); font-size: 0.72rem; }
+        /* Below this width three columns leave the stage unusably narrow, so
+           the rosters drop underneath it as a two-up row. */
+        @media (max-width: 900px) {
+            .rc-3d-modal-inner {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: minmax(0, 1fr) minmax(0, 18vh);
+            }
+            /* Explicit placement, not auto-flow: the winners roster comes
+               first in the DOM and would otherwise claim row 1. */
+            .rc-3d-main { grid-column: 1 / -1; grid-row: 1; }
+            .rc-3d-roster { grid-row: 2; }
+        }
+        .rc-3d-roster { display: flex; min-width: 0; min-height: 0; flex-direction: column; gap: 0.2rem; overflow-y: auto; }
+        .rc-3d-roster-label {
+            min-height: 1.1rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .rc-3d-roster-label-win { color: #90EE90; }
+        .rc-3d-roster-label-lose { color: rgba(255, 100, 100, 0.9); }
+        .rc-3d-roster-btn {
+            border: 0;
+            border-left: 2px solid transparent;
+            border-radius: 4px;
+            background: transparent;
+            font-size: 0.76rem;
+            text-align: left;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+        }
+        .rc-3d-roster-btn-win { color: #90EE90; }
+        .rc-3d-roster-btn-lose { color: rgba(255, 130, 130, 0.9); }
+        .rc-3d-roster-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+        .rc-3d-roster-btn.active { border-left-color: #90EE90; background: rgba(255, 255, 255, 0.08); }
+        .rc-3d-roster-btn:disabled { cursor: not-allowed; opacity: 0.4; }
+
+        /* Scoreboard */
+        .scoreboard-section { margin-bottom: 2rem; }
+        .teams-detailed {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .teams-detailed { grid-template-columns: 1fr; }
+            .match-squadrons { font-size: 1.1rem; gap: 0.75rem; }
+            .match-map-name { font-size: 1.8rem; }
+        }
+        .team-detailed {
+            background: linear-gradient(135deg, rgba(62, 78, 62, 0.15) 0%, rgba(44, 44, 44, 0.15) 100%);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(144, 238, 144, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .team-detailed h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-family: 'skyquakesymbols', 'Inter', sans-serif;
+        }
+        .team-detailed.winning-team h4 { color: #90EE90; text-shadow: 0 0 10px rgba(144, 238, 144, 0.3); }
+        .team-detailed.losing-team h4 { color: rgba(255, 255, 255, 0.6); }
+
+        .players-table {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .player-header {
+            display: grid;
+            grid-template-columns: 1fr 50px 50px 50px 50px 50px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(144, 238, 144, 0.6);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .player-row {
+            display: grid;
+            grid-template-columns: 1fr 50px 50px 50px 50px 50px;
+            padding: 0.45rem 0.75rem;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: background 0.15s ease;
+        }
+        .player-row:hover { background: rgba(255, 255, 255, 0.04); }
+        .player-identity { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+        .player-info { display: flex; flex-direction: column; min-width: 0; }
+        .player-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgb(250, 227, 200);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .player-name a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .player-name a:hover { color: #90EE90; text-decoration: underline; }
+        .player-squadron-live {
+            font-family: 'skyquakesymbols', monospace;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            margin-right: 0.25rem;
+        }
+        .player-vehicle {
+            font-family: 'skyquakesymbols', 'Inter', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.35);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .player-vehicle.dead { color: rgba(255, 60, 60, 0.4); }
+        .vehicle-icon {
+            width: 28px; height: 28px;
+            object-fit: contain;
+            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px;
+            filter: brightness(1.1) contrast(1.2);
+            flex-shrink: 0;
+        }
+        .stat-col {
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .stat-col.stat-kill { color: rgb(60, 255, 60); }
+        .stat-col.stat-death { color: rgb(255, 60, 60); }
+        .stat-col.stat-cap { color: rgb(255, 255, 0); }
+        .stat-col.stat-assist { color: rgb(230, 150, 90); }
+        .stat-col.stat-zero { color: rgba(255, 255, 255, 0.2); }
+
+        /* Logs */
+        .logs-section { margin-bottom: 2rem; }
+        .log-card {
+            background: linear-gradient(135deg, rgba(62, 78, 62, 0.15) 0%, rgba(44, 44, 44, 0.15) 100%);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(144, 238, 144, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .log-header {
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #F5F5DC;
+            transition: background 0.15s;
+        }
+        .log-header:hover { background: rgba(255, 255, 255, 0.03); }
+        .log-header > i { color: #90EE90; transition: transform 0.3s; }
+        .log-header.expanded > i { transform: rotate(180deg); }
+        .log-body {
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0 1.25rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        .log-body.show { display: block; }
+        .log-entry { padding: 0.15rem 0; color: rgba(255,255,255,0.4); }
+        .log-entry .bl-win { color: rgb(100, 255, 100); }
+        .log-entry .bl-lose { color: rgb(255, 100, 100); }
+        .log-entry .bl-time { color: rgba(255,255,255,0.25); }
+        .log-entry .bl-action { color: rgba(255,255,255,0.4); }
+        .log-entry.chat-team { color: rgba(255, 255, 255, 0.7); }
+        .log-entry.chat-all { color: rgba(255, 200, 100, 0.9); }
+        .log-entry.chat-team.chat-win { color: rgb(100, 255, 100); }
+        .log-entry.chat-team.chat-lose { color: rgb(255, 100, 100); }
+
+        /* Loading state */
+        .loading-state {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .loading-state .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(144, 238, 144, 0.2);
+            border-top-color: #90EE90;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Error state */
+        .error-state {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: rgba(255, 255, 255, 0.5);
+            display: none;
+        }
+        .error-state i { font-size: 3rem; margin-bottom: 1rem; color: rgba(255, 60, 60, 0.5); }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #90EE90;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .back-link:hover { opacity: 0.8; }
+
+        /* ── Replay Canvas Viewer ── */
+        #replayViewerContainer {
+            width: 100%;
+        }
+        .rc-layout {
+            display: grid;
+            grid-template-columns: minmax(190px, 230px) minmax(560px, 720px) minmax(190px, 230px);
+            width: min(100%, 1210px);
+            gap: 0.5rem;
+            align-items: start;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        @media (max-width: 1120px) {
+            .rc-layout { grid-template-columns: 1fr; }
+            .rc-panel { max-height: 200px; }
+        }
+        .rc-panel {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 0.4rem;
+            overflow-y: auto;
+            font-size: 0.78rem;
+        }
+        .rc-panel-head {
+            padding: 0.5rem 0.6rem 0.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top: 0;
+            background: rgba(27,27,27,0.95);
+            backdrop-filter: blur(4px);
+            z-index: 1;
+            text-align: center;
+        }
+        .rc-panel-label {
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .rc-clan-tag {
+            font-family: 'skyquakesymbols', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        .rc-panel-list { padding: 0.25rem 0; }
+        .rc-row {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.6rem;
+            cursor: pointer;
+            transition: background 0.12s, opacity 0.3s;
+            border-left: 2px solid transparent;
+        }
+        .rc-row:hover, .rc-row.rc-hl {
+            background: rgba(255,255,255,0.06);
+        }
+        .rc-panel-win .rc-row.rc-hl { border-left-color: rgba(0,200,0,0.5); }
+        .rc-panel-lose .rc-row.rc-hl { border-left-color: rgba(220,30,30,0.5); }
+        .rc-row.rc-dead { opacity: 0.4; }
+        .rc-row.rc-gone { opacity: 0.2; cursor: default; }
+        .rc-row.rc-dead:hover, .rc-row.rc-gone:hover { background: transparent; }
+        .rc-type-icon {
+            width: 28px;
+            height: 22px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: brightness(0) invert(1);
+            opacity: 0.55;
+        }
+        .rc-panel-win .rc-type-icon { filter: brightness(0) invert(1) sepia(1) saturate(3) hue-rotate(80deg); opacity: 0.6; }
+        .rc-panel-lose .rc-type-icon { filter: brightness(0) invert(1) sepia(1) saturate(3) hue-rotate(-10deg); opacity: 0.6; }
+        .rc-row-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+        .rc-row-name {
+            color: rgba(255,255,255,0.82);
+            font-size: 0.76rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rc-row-veh {
+            color: rgba(255,255,255,0.32);
+            font-size: 0.65rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rc-row-status {
+            flex-shrink: 0;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.3);
+            width: 16px;
+            text-align: center;
+        }
+        .rc-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+        .rc-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+        }
+        .rc-stage .rc-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .rc-canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 0.4rem;
+            background: #111;
+            cursor: crosshair;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .rc-mode-btn-disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .rc-tickets {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-bottom: 0.5rem;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .rc-tk-val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 2.6rem; }
+        .rc-tk-val-win { color: #5cdf5c; text-align: right; }
+        .rc-tk-val-lose { color: #e85555; text-align: left; }
+        .rc-tk-track { flex: 1 1 auto; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: rgba(255,255,255,0.08); }
+        .rc-tk-fill { height: 100%; transition: width 0.1s linear; }
+        .rc-tk-fill-win { background: #2a8f2a; }
+        .rc-tk-fill-lose { background: #b22020; }
+        /* Game over (loser bled out): softly glow the winning side — bar,
+           ticket number, and the winning team name in the side panel. */
+        .rc-game-over .rc-tk-track { animation: rcTkGlow 1.4s ease-in-out infinite; }
+        .rc-game-over .rc-tk-val-win,
+        .rc-game-over .rc-panel-win .rc-panel-label { animation: rcTkTextGlow 1.4s ease-in-out infinite; }
+        @keyframes rcTkGlow {
+            0%, 100% { box-shadow: 0 0 2px 0 rgba(92,223,92,0.25); }
+            50% { box-shadow: 0 0 7px 1px rgba(92,223,92,0.55); }
+        }
+        @keyframes rcTkTextGlow {
+            0%, 100% { text-shadow: 0 0 3px rgba(92,223,92,0.35); }
+            50% { text-shadow: 0 0 9px rgba(92,223,92,0.85); }
+        }
+        .rc-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            width: 100%;
+            padding: 0.45rem 0;
+        }
+        .rc-btn {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.6);
+            padding: 0.25rem 0.45rem;
+            border-radius: 0.2rem;
+            cursor: pointer;
+            font-size: 0.72rem;
+            transition: all 0.12s;
+            font-family: inherit;
+        }
+        .rc-btn:hover { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+        .rc-play { font-size: 0.8rem; padding: 0.25rem 0.55rem; }
+        .rc-speeds { display: flex; gap: 1px; }
+        .rc-sp.active {
+            background: rgba(245,245,220,0.15);
+            color: #F5F5DC;
+            border-color: rgba(245,245,220,0.2);
+        }
+        .rc-scrub {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, #2a6e2a var(--rc-progress, 0%), rgba(255,255,255,0.12) var(--rc-progress, 0%));
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+            padding: 6px 0;
+            box-sizing: content-box;
+            background-clip: content-box;
+        }
+        .rc-scrub::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: #90ee90;
+            cursor: pointer;
+            box-shadow: 0 0 3px rgba(0,0,0,0.5);
+        }
+        .rc-scrub::-moz-range-thumb {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: #90ee90;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 3px rgba(0,0,0,0.5);
+        }
+        .rc-time {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.4);
+            white-space: nowrap;
+            min-width: 65px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        /* ── Battle Log (glass morphism) ── */
+        .rc-log-wrap {
+            width: 100%;
+            margin-top: 0.4rem;
+        }
+        .rc-log {
+            max-height: 130px;
+            overflow-y: auto;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+        .rc-log::-webkit-scrollbar { width: 4px; }
+        .rc-log::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+        .rc-log:empty::after {
+            content: 'Waiting for events...';
+            color: rgba(255,255,255,0.15);
+            font-size: 0.7rem;
+            font-style: italic;
+        }
+        .rc-ev {
+            font-size: 0.72rem;
+            padding: 0.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            animation: rcFadeIn 0.3s ease-out;
+        }
+        .rc-ev:last-child { border-bottom: none; }
+        .rc-ev-kill { }
+        .rc-ev-damage { opacity: 0.55; }
+        .rc-ev-time {
+            display: inline-block;
+            width: 32px;
+            color: rgba(255,255,255,0.25);
+            font-size: 0.65rem;
+            font-variant-numeric: tabular-nums;
+            margin-right: 0.4rem;
+        }
+        .rc-ev-win { color: #5cdf5c; font-weight: 500; }
+        .rc-ev-lose { color: #e85555; font-weight: 500; }
+        .rc-ev-action { color: rgba(255,255,255,0.35); font-size: 0.68rem; }
+        .rc-ev-weapon {
+            color: rgba(255,255,255,0.2);
+            font-size: 0.62rem;
+            margin-left: 0.3rem;
+        }
+        @keyframes rcFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+    <%- include('partials/nav', { activePage: 'games' }) %>
+
+    <div class="game-detail-container">
+        <a href="/games" class="back-link"><i class="fas fa-arrow-left"></i> <%= t('nav.games') %></a>
+
+        <!-- Loading -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p><%= t('games.loadingMatch') %></p>
+        </div>
+
+        <!-- Error -->
+        <div id="errorState" class="error-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3 id="errorMessage"><%= t('games.matchNotFound') %></h3>
+        </div>
+
+        <!-- Content (hidden until loaded) -->
+        <div id="matchContent" style="display: none;">
+            <!-- Map Hero -->
+            <div class="map-hero" id="mapHero">
+                <div class="map-hero-bg" id="mapHeroBg"></div>
+                <div class="map-hero-overlay"></div>
+                <div class="map-hero-content">
+                    <div class="match-type-badge" id="matchTypeBadge"></div>
+                    <div class="match-map-name" id="matchMapName"></div>
+                    <div class="match-squadrons">
+                        <a class="sq-winner" id="sqWinner"></a>
+                        <span class="sq-vs">VS</span>
+                        <a class="sq-loser" id="sqLoser"></a>
+                    </div>
+                    <div class="match-meta" id="matchMeta"></div>
+                </div>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="scoreboard-section">
+                <div class="teams-detailed" id="scoreboardContainer"></div>
+            </div>
+
+            <!-- Replay Canvas Viewer (collapsible) -->
+            <div class="logs-section">
+                <div class="log-card">
+                    <div class="log-header" onclick="toggleReplayViewer()">
+                        <span><i class="fas fa-play-circle" style="margin-right: 0.5rem;"></i><%= t('games.replayVideo') %></span>
+                        <div class="rc-mode-toggle" id="rcModeToggle" onclick="event.stopPropagation()">
+                            <button class="rc-mode-btn active" data-mode="ground" onclick="switchReplayMode('ground')"><i class="fas fa-crosshairs" style="margin-right: 4px;"></i><%= t('games.modeGround') %></button>
+                            <button class="rc-mode-btn" data-mode="air" onclick="switchReplayMode('air')"><i class="fas fa-plane" style="margin-right: 4px;"></i><%= t('games.modeAir') %></button>
+                        </div>
+                        <button class="rc-view3d-btn" id="rcView3dBtn" style="display:none;" onclick="event.stopPropagation(); openReplay3dModal();">View in 3D</button>
+                        <i class="fas fa-chevron-down" id="replayViewerToggleIcon"></i>
+                    </div>
+                    <div class="log-body" id="replayViewerBody" style="max-height: none; padding: 1rem; font-family: inherit;">
+                        <div class="video-loading" id="replayLoading">
+                            <div class="spinner"></div>
+                            <span><%= t('games.loadingReplay') %></span>
+                        </div>
+                        <div id="replayViewerContainer" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs -->
+            <div class="logs-section" id="logsSection" style="display: none;">
+                <div class="log-card">
+                    <div class="log-header" onclick="toggleLog('chatLog')">
+                        <span><i class="fas fa-comment-dots" style="margin-right: 0.5rem;"></i><%= t('games.chatLog') %></span>
+                        <i class="fas fa-chevron-down" id="chatLogIcon"></i>
+                    </div>
+                    <div class="log-body" id="chatLogBody"></div>
+                </div>
+                <div class="log-card">
+                    <div class="log-header" onclick="toggleLog('battleLog')">
+                        <span><i class="fas fa-crosshairs" style="margin-right: 0.5rem;"></i><%= t('games.battleLog') %></span>
+                        <i class="fas fa-chevron-down" id="battleLogIcon"></i>
+                    </div>
+                    <div class="log-body" id="battleLogBody"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <%- include('partials/footer') %>
+
+    <script>
+        window.__lang = '<%= lang %>';
+        window.__i18n = <%- localeJson %>;
+        window.__t = function(key) {
+            var parts = key.split('.'), obj = window.__i18n;
+            for (var i = 0; i < parts.length; i++) { obj = obj && obj[parts[i]]; }
+            return obj !== undefined ? obj : key;
+        };
+        window.switchLanguage = function(lang) {
+            var next = lang || (document.documentElement.lang === 'en' ? 'ru' : 'en');
+            if (next === document.documentElement.lang) return;
+            document.cookie = 'lang=' + next + ';path=/;max-age=31536000;SameSite=Lax';
+            window.location.reload();
+        };
+    </script>
+    <script src="/js/main.js?v=4"></script>
+    <script src="/js/api-client.js?v=5"></script>
+    <script src="/js/vehicle-i18n.js?v=2"></script>
+    <script src="/js/replay-canvas.js?v=15"></script>
+    <script>
+        const sessionId = '<%= sessionId %>';
+        const replayViewerUrl = '<%= replayViewerUrl %>';
+        const __t = window.__t;
+        let vehicleIconMappings = null;
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function normalizeSquadronTag(tag) {
+            return String(tag || '').replace(/^\[|\]$/g, '').trim();
+        }
+
+        function sameSquadronTag(a, b) {
+            const left = normalizeSquadronTag(a).toLowerCase();
+            const right = normalizeSquadronTag(b).toLowerCase();
+            return Boolean(left && right && left === right);
+        }
+
+        function chatTeamClass(line, replay) {
+            if (!line.includes('[TEAM]')) return 'chat-all';
+            const m = line.match(/^\[[^\]]*\]\s+\[TEAM\]\s+\[([^\]]*)\]/);
+            const squadron = m ? m[1] : '';
+            if (sameSquadronTag(squadron, replay.winning_team_squadron)) return 'chat-team chat-win';
+            if (sameSquadronTag(squadron, replay.losing_team_squadron)) return 'chat-team chat-lose';
+            return 'chat-team';
+        }
+
+        function buildReplayPlayerSquadronMap(replay) {
+            const map = new Map();
+            for (const team of replay.teams || []) {
+                const squadron = normalizeSquadronTag(team.squadron || team.squadron_tagged);
+                if (!squadron) continue;
+                for (const player of team.players || []) {
+                    const nick = String(player.nick || '').trim();
+                    if (nick) map.set(nick, squadron);
+                }
+            }
+            return map;
+        }
+
+        function addVictimSquadron(victim, playerSquadrons) {
+            if (/^\[[^\]]+\]\s+/.test(victim)) return victim;
+            const nameMatch = victim.match(/^(.+?)\s+\(/);
+            const victimName = nameMatch ? nameMatch[1].trim() : victim.trim();
+            const squadron = playerSquadrons.get(victimName);
+            return squadron ? `[${squadron}] ${victim}` : victim;
+        }
+
+        function formatBattleLogLine(line, playerSquadrons = new Map()) {
+            // Format: +[TIME] [SQUAD] Player (Vehicle) ACTION [SQUAD] Player (Vehicle)
+            // or:     -[TIME] [SQUAD] Player (Vehicle) ACTION [SQUAD] Player (Vehicle)
+            // Parse: sign[TIME] rest
+            const m = line.match(/^([+-])(\[[^\]]*\])\s+(.+)$/);
+            if (!m) return escapeHtml(line);
+            const isWinnerAction = m[1] === '+';
+            const winCls = isWinnerAction ? 'bl-win' : 'bl-lose';
+            const loseCls = isWinnerAction ? 'bl-lose' : 'bl-win';
+            const time = m[2];
+            const rest = m[3];
+            // Split on action words
+            const actionMatch = rest.match(/^(.+?)\s+(destroyed|damaged|shot down|crashed|killed)\s+(?:\(([^)]*)\)\s+)?(.+)$/i);
+            if (!actionMatch) {
+                return `<span class="bl-time">${escapeHtml(m[1] + time)}</span> <span class="${winCls}">${escapeHtml(rest)}</span>`;
+            }
+            const attacker = actionMatch[1];
+            const action = actionMatch[2];
+            const actionExtra = actionMatch[3] || '';
+            const victim = addVictimSquadron(actionMatch[4], playerSquadrons);
+            const actionText = actionExtra ? `${action} (${actionExtra})` : action;
+            return `<span class="bl-time">${escapeHtml(m[1] + time)}</span> `
+                + `<span class="${winCls}">${escapeHtml(attacker)}</span> `
+                + `<span class="bl-action">${escapeHtml(actionText)}</span> `
+                + `<span class="${loseCls}">${escapeHtml(victim)}</span>`;
+        }
+
+        // Ace-pilot prefixes, kept in step with _ACE_PILOT_PREFIXES in
+        // data_parser.py. Both apostrophe forms, plain and curly.
+        const ACE_PILOT_PREFIX_RE = new RegExp(
+            '(?:' + [
+                'Bong', 'Brown', 'Challe', 'Dolgushin', 'Eremin', 'Flegel',
+                'Galer', 'Golovachev', 'Hagiri', 'Iacobi', 'Krasnolutsky',
+                'Marcolin', 'Pallier', 'Pokryshkin', 'Prendergast',
+                'Rasmussen', 'Tada', 'Thach', 'Tuck', 'Weizman', 'Zhukovsky'
+            ].join('|') + ')[\u2019\u0027]s\\s+|Plagis[\u2019\u0027]\\s+', 'g');
+
+        function normalizeVehicleName(name) {
+            if (!name) return name;
+            // Mirror bot/gamedata/data_parser.py: drop ace-pilot prefixes
+            // and the (TEL) tag, but keep visible decoration glyphs (▄ ◢ ◊
+            // etc.) — they're country / event indicators rendered through
+            // the skyquake font. Only the Private Use Area gets stripped
+            // (truly nothing renders that legibly).
+            name = name.replace(ACE_PILOT_PREFIX_RE, '');
+            name = name.replace(/\s*\(TEL\)/g, '');
+            name = name.replace(/[\uE000-\uF8FF]/g, '');
+            return name.trim();
+        }
+
+        function getVehicleIcon(vehicleInternal) {
+            if (!vehicleInternal || !vehicleIconMappings) return null;
+            const vehicleName = vehicleInternal.toString().toLowerCase();
+            if (vehicleIconMappings[vehicleName]) return vehicleIconMappings[vehicleName];
+            const variations = [
+                vehicleName, vehicleName.replace(/\s+/g, '_'), vehicleName.replace(/\s+/g, '-'),
+                vehicleName.replace(/_/g, '-'), vehicleName.replace(/-/g, '_'),
+                vehicleName.replace(/\./g, ''), vehicleName.replace(/\./g, '_'), vehicleName.replace(/[^\w\s-]/g, '')
+            ];
+            for (const v of variations) { if (vehicleIconMappings[v]) return vehicleIconMappings[v]; }
+            return null;
+        }
+
+        function getMapImage(mapName) {
+            if (!mapName) return null;
+            // The level picks the photograph, never the display name: War Thunder
+            // reuses a name across unrelated levels. The server resolves the name
+            // through the level catalog. See /api/match/background in routes/media.js.
+            return `/api/match/background/${encodeURIComponent(mapName)}`;
+        }
+
+        function squadronHref(team, fallbackName) {
+            if (team?.clan_id != null && team.clan_id !== '') return `/squadrons/${encodeURIComponent(String(team.clan_id))}`;
+            const name = fallbackName || team?.squadron || team?.squadron_tagged || '';
+            return name ? `/squadrons/${encodeURIComponent(name)}` : '/squadrons';
+        }
+
+        function renderTeamTable(players, isWinner) {
+            const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0));
+            return sorted.map(player => {
+                const icon = getVehicleIcon(player.vehicle_internal || player.vehicle_new || player.vehicle || player.vehicleInternal || player.vehicleName);
+                const iconHtml = icon ? `<img src="${icon}" alt="" class="vehicle-icon" loading="lazy" onerror="this.style.display='none'">` : '';
+                const sqTag = player.squadron_name ? `<span class="player-squadron-live">[${escapeHtml(player.squadron_name)}]</span>` : '';
+                const dead = (parseInt(player.deaths) || 0) > 0;
+                const veh = normalizeVehicleName(player.vehicle_new || player.vehicle) || 'Unknown';
+                const uid = player.uid || player.UID;
+                const nameHtml = uid ? `<a href="/players/${uid}">${sqTag}${escapeHtml(player.nick || 'Unknown')}</a>` : `${sqTag}${escapeHtml(player.nick || 'Unknown')}`;
+                const ak = player.air_kills || 0, gk = player.ground_kills || 0;
+                const ast = player.assists || 0, dth = player.deaths || 0, cap = player.captures || 0;
+
+                return `<div class="player-row">
+                    <div class="player-identity">
+                        ${iconHtml}
+                        <div class="player-info">
+                            <span class="player-name">${nameHtml}</span>
+                            <span class="player-vehicle${dead || veh === 'DISCONNECTED' ? ' dead' : ''}" data-vehicle-internal="${escapeHtml(player.vehicle_internal || player.vehicleInternal || '')}">${escapeHtml(veh)}</span>
+                        </div>
+                    </div>
+                    <span class="stat-col ${ak > 0 ? 'stat-kill' : 'stat-zero'}">${ak}</span>
+                    <span class="stat-col ${gk > 0 ? 'stat-kill' : 'stat-zero'}">${gk}</span>
+                    <span class="stat-col ${ast > 0 ? 'stat-assist' : 'stat-zero'}">${ast}</span>
+                    <span class="stat-col ${dth > 0 ? 'stat-death' : 'stat-zero'}">${dth}</span>
+                    <span class="stat-col ${cap > 0 ? 'stat-cap' : 'stat-zero'}">${cap}</span>
+                </div>`;
+            }).join('');
+        }
+
+        let replayViewerLoaded = false;
+        let replayViewer = null;
+        let replayData = null;
+        function toggleReplayViewer() {
+            const body = document.getElementById('replayViewerBody');
+            const icon = document.getElementById('replayViewerToggleIcon');
+            const header = icon.closest('.log-header');
+            body.classList.toggle('show');
+            header.classList.toggle('expanded');
+            if (body.classList.contains('show') && !replayViewerLoaded) {
+                replayViewerLoaded = true;
+                loadReplayViewer();
+            }
+        }
+
+        async function loadReplayViewer() {
+            const container = document.getElementById('replayViewerContainer');
+            const loading = document.getElementById('replayLoading');
+            try {
+                const resp = await fetch(`/api/match/${sessionId}/replay-canvas`);
+                if (!resp.ok) {
+                    if (resp.status === 404) throw new Error('No paths data found');
+                    let reason = '';
+                    try {
+                        const errJson = await resp.json();
+                        reason = errJson && (errJson.reason || errJson.error) ? (errJson.reason || errJson.error) : '';
+                    } catch (_) {}
+                    throw new Error(reason || `HTTP ${resp.status}`);
+                }
+                const data = await resp.json();
+                if (!data.entities || !data.players) throw new Error('Invalid replay data');
+                loading.style.display = 'none';
+                container.style.display = 'block';
+                if (typeof ReplayCanvas === 'undefined') {
+                    throw new Error('ReplayCanvas class not loaded');
+                }
+                replayData = data;
+                replayViewer = new ReplayCanvas(container, data);
+                await replayViewer.init();
+                // Show toggle if air mode is available
+                if (replayViewer.hasAirMode) {
+                    document.getElementById('rcModeToggle').classList.add('visible');
+                }
+                if (replayViewerUrl) {
+                    document.getElementById('rcView3dBtn').style.display = '';
+                }
+            } catch (err) {
+                loading.style.display = 'block';
+                loading.innerHTML = '<div class="video-fallback" style="color:#ff6666;">' + (err.message || 'Unknown error') + '</div>';
+            }
+        }
+
+        function switchReplayMode(mode) {
+            if (!replayViewer) return;
+            replayViewer.setMode(mode);
+            document.querySelectorAll('#rcModeToggle .rc-mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+        }
+
+        // Embeds replay-viewer's bare 3D canvas (?embed=1&controls=0) in an
+        // iframe and drives it entirely via postMessage — this panel owns all
+        // UI/theming, the iframe contributes only the rendered scene.
+        function openReplay3dModal() {
+            if (!replayViewerUrl || !replayData) return;
+            const viewerOrigin = new URL(replayViewerUrl).origin;
+            const src = `${replayViewerUrl}/?embed=1&controls=0&site=sre&replay=${encodeURIComponent(sessionId)}&parentOrigin=${encodeURIComponent(window.location.origin)}`;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'rc-3d-modal';
+            overlay.innerHTML = `
+                <div class="rc-3d-modal-inner">
+                    <div class="rc-3d-roster rc-3d-roster-win"><div class="rc-3d-roster-label rc-3d-roster-label-win">Winners</div></div>
+                    <div class="rc-3d-main">
+                        <div class="rc-3d-stage">
+                            <iframe title="3D Replay Viewer" class="rc-3d-iframe" src="${src}" allow="fullscreen"></iframe>
+                            <div class="rc-3d-loading">Loading 3D view…</div>
+                            <button class="rc-3d-modal-close" type="button">Close</button>
+                        </div>
+                        <div class="rc-3d-controls">
+                            <button type="button" class="rc-btn rc-3d-play" disabled>Play</button>
+                            <div class="rc-speeds">
+                                <button type="button" class="rc-btn rc-sp" data-speed="1" disabled>1x</button>
+                                <button type="button" class="rc-btn rc-sp" data-speed="2" disabled>2x</button>
+                                <button type="button" class="rc-btn rc-sp active" data-speed="4" disabled>4x</button>
+                                <button type="button" class="rc-btn rc-sp" data-speed="8" disabled>8x</button>
+                            </div>
+                            <input type="range" class="rc-scrub rc-3d-scrub" min="0" max="1" value="0" disabled aria-label="Replay timeline">
+                            <span class="rc-time rc-3d-time">0:00 / 0:00</span>
+                        </div>
+                        <div class="rc-3d-toggles">
+                            <label class="rc-3d-check"><input type="checkbox" class="rc-3d-tankprops" checked disabled> TankMap Props</label>
+                            <label class="rc-3d-check rc-3d-fullprops-row" hidden><input type="checkbox" class="rc-3d-fullprops" disabled> FullMap Props</label>
+                            <label class="rc-3d-check"><input type="checkbox" class="rc-3d-aim" checked disabled> Aim Indicator</label>
+                            <label class="rc-3d-check"><input type="checkbox" class="rc-3d-cam" checked disabled> Camera Indicator</label>
+                            <label class="rc-3d-check"><input type="checkbox" class="rc-3d-move" checked disabled> Movement Indicator</label>
+                            <div class="rc-3d-lod">
+                                <span>Camera Speed</span>
+                                <input type="range" class="rc-3d-camspeed" min="30" max="2200" step="10" value="550" disabled>
+                                <span class="rc-3d-camspeed-label">550</span>
+                            </div>
+                            <div class="rc-3d-note rc-3d-terrain-note" style="display:none;">Simplified terrain — full 3D terrain isn't available for this map yet.</div>
+                        </div>
+                    </div>
+                    <div class="rc-3d-roster rc-3d-roster-lose"><div class="rc-3d-roster-label rc-3d-roster-label-lose">Losers</div></div>
+                </div>`;
+            document.body.appendChild(overlay);
+
+            const iframe = overlay.querySelector('.rc-3d-iframe');
+            const loadingEl = overlay.querySelector('.rc-3d-loading');
+            const playBtn = overlay.querySelector('.rc-3d-play');
+            const speedBtns = [...overlay.querySelectorAll('.rc-sp')];
+            const scrub = overlay.querySelector('.rc-3d-scrub');
+            const timeEl = overlay.querySelector('.rc-3d-time');
+            const tankPropsChk = overlay.querySelector('.rc-3d-tankprops');
+            const fullPropsChk = overlay.querySelector('.rc-3d-fullprops');
+            const fullPropsRow = overlay.querySelector('.rc-3d-fullprops-row');
+            const aimChk = overlay.querySelector('.rc-3d-aim');
+            const camChk = overlay.querySelector('.rc-3d-cam');
+            const moveChk = overlay.querySelector('.rc-3d-move');
+            const camSpeedSlider = overlay.querySelector('.rc-3d-camspeed');
+            const camSpeedLabel = overlay.querySelector('.rc-3d-camspeed-label');
+            const terrainNote = overlay.querySelector('.rc-3d-terrain-note');
+            const winRoster = overlay.querySelector('.rc-3d-roster-win');
+            const loseRoster = overlay.querySelector('.rc-3d-roster-lose');
+
+            let ready = false;
+            let selectedUid = null;
+            // Sliders echo the viewer's own state back at ~10Hz. Writing
+            // .value while a drag is in flight snaps the thumb back to the
+            // last broadcast, so state sync skips whichever slider the user
+            // currently holds.
+            let draggingScrub = false;
+            let draggingCamSpeed = false;
+            const trackDrag = (el, set) => {
+                el.addEventListener('pointerdown', () => set(true));
+                const end = () => set(false);
+                el.addEventListener('pointerup', end);
+                el.addEventListener('pointercancel', end);
+                el.addEventListener('blur', end);
+            };
+            trackDrag(scrub, (v) => { draggingScrub = v; });
+            trackDrag(camSpeedSlider, (v) => { draggingCamSpeed = v; });
+
+            // .rc-scrub paints its filled portion from --rc-progress; without
+            // this the track stays flat grey behind the thumb.
+            const paintScrub = () => {
+                const span = Number(scrub.max) - Number(scrub.min);
+                const frac = span > 0 ? (Number(scrub.value) - Number(scrub.min)) / span : 0;
+                scrub.style.setProperty('--rc-progress', (frac * 100).toFixed(1) + '%');
+            };
+
+            const enableControls = () => {
+                [playBtn, scrub, tankPropsChk, fullPropsChk, aimChk, camChk, moveChk,
+                 camSpeedSlider, ...speedBtns].forEach((el) => { el.disabled = false; });
+            };
+            const fmt = (ms) => {
+                const s = Math.max(0, ms / 1000);
+                return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+            };
+
+            function sendCmd(action, extra) {
+                if (!iframe.contentWindow) return;
+                iframe.contentWindow.postMessage(Object.assign({ type: 'rv:cmd', action }, extra || {}), viewerOrigin);
+            }
+
+            function renderRoster(root, players, isWinner) {
+                for (const p of players) {
+                    const uid = String(p.id);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `rc-3d-roster-btn ${isWinner ? 'rc-3d-roster-btn-win' : 'rc-3d-roster-btn-lose'}`;
+                    btn.textContent = p.name;
+                    btn.disabled = true;
+                    btn.addEventListener('click', () => {
+                        const isSelected = selectedUid === uid;
+                        sendCmd(isSelected ? 'clearFocus' : 'focusEntity', isSelected ? {} : { uid });
+                    });
+                    root.appendChild(btn);
+                    btn._uid = uid;
+                }
+            }
+            renderRoster(winRoster, (replayData.players || []).filter((p) => p.team === replayData.teamWon), true);
+            renderRoster(loseRoster, (replayData.players || []).filter((p) => p.team !== replayData.teamWon), false);
+
+            function updateRosterButtons() {
+                overlay.querySelectorAll('.rc-3d-roster-btn').forEach((btn) => {
+                    btn.disabled = !ready;
+                    btn.classList.toggle('active', ready && btn._uid === selectedUid);
+                });
+            }
+
+            function handleMessage(event) {
+                if (event.origin !== viewerOrigin) return;
+                const data = event.data;
+                if (!data || typeof data.type !== 'string') return;
+                if (data.type === 'rv:ready') {
+                    ready = true;
+                    loadingEl.style.display = 'none';
+                    scrub.min = data.tStart;
+                    scrub.max = data.tEnd;
+                    paintScrub();
+                    enableControls();
+                    updateRosterButtons();
+                    if (!data.terrainAvailable) terrainNote.style.display = '';
+                    // Most level packs ship no generated props, and the viewer
+                    // hides its own FullMap Props row on those. Mirror that
+                    // rather than offer a toggle that draws nothing.
+                    fullPropsRow.hidden = !data.fullPropsAvailable;
+                } else if (data.type === 'rv:state') {
+                    playBtn.textContent = data.playing ? 'Pause' : 'Play';
+                    speedBtns.forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.speed) === data.speed));
+                    if (!draggingScrub) {
+                        scrub.value = data.currentTime;
+                        paintScrub();
+                    }
+                    timeEl.textContent = `${fmt(data.currentTime - data.tStart)} / ${fmt(data.tEnd - data.tStart)}`;
+                    tankPropsChk.checked = data.tankProps;
+                    fullPropsChk.checked = data.fullProps;
+                    fullPropsRow.hidden = !data.fullPropsAvailable;
+                    aimChk.checked = data.aimIndicator;
+                    camChk.checked = data.cameraIndicator;
+                    moveChk.checked = data.movementIndicator;
+                    if (!draggingCamSpeed) {
+                        camSpeedSlider.value = data.cameraSpeed;
+                        camSpeedLabel.textContent = String(data.cameraSpeed);
+                    }
+                    selectedUid = data.selectedUid != null ? String(data.selectedUid) : null;
+                    updateRosterButtons();
+                }
+            }
+            window.addEventListener('message', handleMessage);
+
+            playBtn.addEventListener('click', () => sendCmd(playBtn.textContent === 'Pause' ? 'pause' : 'play'));
+            speedBtns.forEach((btn) => btn.addEventListener('click', () => sendCmd('setSpeed', { speed: Number(btn.dataset.speed) })));
+            scrub.addEventListener('input', () => {
+                paintScrub();
+                sendCmd('seek', { t: Number(scrub.value) });
+            });
+            tankPropsChk.addEventListener('change', () => sendCmd('setTankProps', { on: tankPropsChk.checked }));
+            fullPropsChk.addEventListener('change', () => sendCmd('setFullProps', { on: fullPropsChk.checked }));
+            aimChk.addEventListener('change', () => sendCmd('setAimIndicator', { on: aimChk.checked }));
+            camChk.addEventListener('change', () => sendCmd('setCameraIndicator', { on: camChk.checked }));
+            moveChk.addEventListener('change', () => sendCmd('setMovementIndicator', { on: moveChk.checked }));
+            camSpeedSlider.addEventListener('input', () => {
+                camSpeedLabel.textContent = String(camSpeedSlider.value);
+                sendCmd('setCameraSpeed', { value: Number(camSpeedSlider.value) });
+            });
+
+            function closeModal() {
+                window.removeEventListener('message', handleMessage);
+                document.removeEventListener('keydown', onEsc);
+                overlay.remove();
+            }
+            function onEsc(e) { if (e.key === 'Escape') closeModal(); }
+            document.addEventListener('keydown', onEsc);
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+            overlay.querySelector('.rc-3d-modal-close').addEventListener('click', closeModal);
+        }
+
+        function toggleLog(logId) {
+            const body = document.getElementById(logId + 'Body');
+            const icon = document.getElementById(logId + 'Icon');
+            const header = icon.closest('.log-header');
+            body.classList.toggle('show');
+            header.classList.toggle('expanded');
+        }
+
+        async function loadMatchDetail() {
+            try {
+                const match = await window.apiClient.getMatch(sessionId);
+
+                // Hide loading, show content
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('matchContent').style.display = 'block';
+
+                // Map hero
+                const mapName = match.map_name || 'Unknown Map';
+                const cleanMapName = mapName.replace(/^\s*\[[^\]]+\]\s*/, '').trim() || 'Unknown Map';
+                const mapImg = getMapImage(mapName);
+                if (mapImg) document.getElementById('mapHeroBg').style.backgroundImage = `url('${mapImg}')`;
+
+                const TYPE_LABELS = { sqb: __t('live.squadronBattle'), rb: __t('live.randomBattle') };
+                document.getElementById('matchTypeBadge').textContent = TYPE_LABELS[match.game_type] || match.game_type || 'Match';
+                document.getElementById('matchMapName').textContent = cleanMapName;
+                const winnerEl = document.getElementById('sqWinner');
+                const loserEl = document.getElementById('sqLoser');
+                winnerEl.textContent = match.winning_tag || match.winning_squadron || 'Unknown';
+                winnerEl.href = squadronHref(match.winning_team, match.winning_squadron);
+                loserEl.textContent = match.losing_tag || match.losing_squadron || 'Unknown';
+                loserEl.href = squadronHref(match.losing_team, match.losing_squadron);
+
+                // Meta
+                const endTime = match.endtime_iso ? new Date(match.endtime_iso).toISOString().replace('T', ' ').substring(0, 16) + ' UTC' : 'Unknown';
+                document.getElementById('matchMeta').innerHTML = `
+                    <span class="match-meta-item"><i class="fas fa-clock"></i>${endTime}</span>
+                    <span class="match-meta-item"><i class="fas fa-fingerprint"></i>${escapeHtml(sessionId)}</span>
+                `;
+
+                // Scoreboard
+                const winPlayers = match.winning_team?.players || [];
+                const losePlayers = match.losing_team?.players || [];
+                const headerHtml = `<div class="player-header">
+                    <span>${__t('common.player')}</span>
+                    <span style="text-align:center">${__t('live.air')}</span>
+                    <span style="text-align:center">${__t('live.gnd')}</span>
+                    <span style="text-align:center">${__t('live.ast')}</span>
+                    <span style="text-align:center">${__t('live.dth')}</span>
+                    <span style="text-align:center">${__t('live.cap')}</span>
+                </div>`;
+
+                document.getElementById('scoreboardContainer').innerHTML = `
+                    <div class="team-detailed winning-team">
+                        <h4><i class="fas fa-trophy" style="margin-right: 0.5rem; font-size: 0.9rem;"></i>${escapeHtml(match.winning_tag || match.winning_squadron || 'Unknown')}</h4>
+                        <div class="players-table">${headerHtml}${renderTeamTable(winPlayers, true)}</div>
+                    </div>
+                    <div class="team-detailed losing-team">
+                        <h4>${escapeHtml(match.losing_tag || match.losing_squadron || 'Unknown')}</h4>
+                        <div class="players-table">${headerHtml}${renderTeamTable(losePlayers, false)}</div>
+                    </div>
+                `;
+
+                // Replay data (chat/battle logs)
+                if (match.replay_available) {
+                    loadReplayData();
+                }
+
+            } catch (error) {
+                console.error('Failed to load match:', error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+            }
+        }
+
+        async function loadReplayData() {
+            try {
+                const replay = await window.apiClient.getMatchReplay(sessionId);
+                if (!replay.available) return;
+
+                document.getElementById('logsSection').style.display = 'block';
+
+                // Add duration/mode to meta
+                const metaEl = document.getElementById('matchMeta');
+                if (replay.duration) {
+                    const durationSeconds = Math.max(0, Math.round(Number(replay.duration) || 0));
+                    const mins = Math.floor(durationSeconds / 60);
+                    const secs = durationSeconds % 60;
+                    metaEl.innerHTML += `<span class="match-meta-item"><i class="fas fa-hourglass-half"></i>${mins}m ${secs}s</span>`;
+                }
+                if (replay.mode) {
+                    metaEl.innerHTML += `<span class="match-meta-item"><i class="fas fa-gamepad"></i>${escapeHtml(replay.mode)}</span>`;
+                }
+
+                // Chat log
+                const chatBody = document.getElementById('chatLogBody');
+                if (replay.chat_log && replay.chat_log.length > 0) {
+                    chatBody.innerHTML = replay.chat_log.map(line => {
+                        const cls = chatTeamClass(line, replay);
+                        return `<div class="log-entry ${cls}">${escapeHtml(line)}</div>`;
+                    }).join('');
+                } else {
+                    chatBody.innerHTML = `<div class="log-entry" style="color: rgba(255,255,255,0.3);">${__t('games.noChatLog')}</div>`;
+                }
+
+                // Battle log
+                const battleBody = document.getElementById('battleLogBody');
+                if (replay.battle_log && replay.battle_log.length > 0) {
+                    const playerSquadrons = buildReplayPlayerSquadronMap(replay);
+                    battleBody.innerHTML = replay.battle_log.map(line => {
+                        return `<div class="log-entry">${formatBattleLogLine(line, playerSquadrons)}</div>`;
+                    }).join('');
+                } else {
+                    battleBody.innerHTML = `<div class="log-entry" style="color: rgba(255,255,255,0.3);">${__t('games.noBattleLog')}</div>`;
+                }
+            } catch (error) {
+                console.error('Failed to load replay data:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const iconsRes = await window.apiClient.getVehicleIcons();
+                vehicleIconMappings = iconsRes.mappings || {};
+            } catch (e) { vehicleIconMappings = {}; }
+            loadMatchDetail();
+        });
+    </script>
+</body>
+</html>

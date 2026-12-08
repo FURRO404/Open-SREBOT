@@ -1,0 +1,759 @@
+{
+  "common": {
+    "error_title": "Erro",
+    "access_denied_desc": "Este servidor foi bloqueado.",
+    "no_players_selected": "Nenhum jogador selecionado. Selecione pelo menos um jogador.",
+    "could_not_resolve_channel": "Não foi possível resolver o canal selecionado.",
+    "configuration_not_found": "Configuração não encontrada.",
+    "no_selection_received": "Nenhuma seleção recebida.",
+    "database_error": "❌ Erro no banco de dados: {error}",
+    "game_api_unavailable": "Os dados ao vivo do War Thunder não estão disponíveis nesta instância do bot.",
+    "enabled": "Ativado",
+    "disabled": "Desativado",
+    "not_configured": "Não configurado",
+    "unknown": "Desconhecido",
+    "rating_field": "Classificação",
+    "battles_field": "Batalhas",
+    "wins_field": "Vitórias",
+    "losses_field": "Derrotas",
+    "win_rate_field": "Taxa de Vitórias",
+    "kills_field": "Abates",
+    "deaths_field": "Mortes",
+    "kd_field": "K/D",
+    "members_field": "Membros",
+    "placement_field": "Colocação",
+    "points_field": "Pontos",
+    "ground_kills_field": "Abates terrestres",
+    "air_kills_field": "Abates aéreos",
+    "total_kills_field": "Total de Abates",
+    "none_option": "Nenhum",
+    "footer_page": "Página {page}/{total}"
+  },
+  "buttons": {
+    "previous": "Anterior",
+    "next": "Próximo",
+    "prev": "Ant.",
+    "prev_arrow": "◀ Anterior",
+    "next_arrow": "Próximo ▶",
+    "prev_arrow_only": "◀",
+    "next_arrow_only": "▶",
+    "generate_chart": "📊 Gerar Gráfico",
+    "show_graph": "Mostrar gráfico",
+    "view_player_stats": "📊 Ver Estatísticas dos Jogadores",
+    "compare_nearby": "📈 Comparar Esquadrões Próximos",
+    "confirm_swap": "Sim, trocar",
+    "cancel_swap": "Não, manter o anterior",
+    "enable": "Ativar",
+    "disable": "Desativar",
+    "view_replay": "Ver replay",
+    "view_website": "Ver no Site",
+    "view_log": "Ver log",
+    "view_chat": "Ver chat",
+    "yes_disband": "Sim, dissolver",
+    "cancel": "Cancelar",
+    "ping_members": "Notificar membros",
+    "disband_stack": "Dissolver stack",
+    "join_stack": "Entrar",
+    "leave_stack": "Sair"
+  },
+  "events": {
+    "guild_join_title": "Obrigado por me adicionar!",
+    "guild_join_desc": "Execute `/setup` para configurar o bot neste servidor."
+  },
+  "comp": {
+    "not_found_title": "Composições não encontradas",
+    "not_found_desc": "Sem dados para **{squadron}**, tente novamente mais tarde.",
+    "error_loading_title": "Erro ao carregar composições",
+    "error_loading_desc": "Falha ao carregar dados de composição: {error}",
+    "title": "Composições de {squadron}",
+    "desc": "Composições vistas nos últimos {minutes} minutos",
+    "no_recent_title": "Sem composições recentes",
+    "no_recent_desc": "Nenhuma composição nos últimos {minutes} minutos.",
+    "last_seen_label": "**Visto pela última vez**: {timestamp}{warning}",
+    "comp_label": "**Comp**: {notation}",
+    "no_players_recorded": "Nenhum jogador registrado.",
+    "stats_wl": "Esta sessão: **{wins}V - {losses}D**",
+    "stats_top": "**Melhor jogador** : {nick} ({points} - {place})"
+  },
+  "quick_log": {
+    "invalid_type": "O tipo só pode ser Logs, Pontos, Entrada/Saída de membros, Classificação, BR semanal ou Ambos.",
+    "squadron_required": "Você precisa informar o nome do esquadrão para alarmes de Logs, Pontos, Entrada/Saída ou Ambos.",
+    "wildcard_logs_only": "Apenas Logs podem ser configurados para esquadrão curinga.",
+    "squadron_not_resolved": "O esquadrão `{squadron}` não pôde ser resolvido.",
+    "save_failed": "Falha ao salvar preferências. Tente novamente mais tarde.",
+    "leaderboard_set": "Alarme do Placar Global definido para este canal.",
+    "both_set": "Alarmes de Logs e Pontos para {squadron} definidos para este canal.",
+    "alarm_set": "Alarme de {alarm_type} para {squadron} definido para este canal.",
+    "weekly_br_wildcard_set": "Relatório BR Semanal (top 20 esquadrões) configurado para este canal. Envia ao final de cada rotação de BR.",
+    "weekly_br_squadron_set": "Relatório BR Semanal para {squadron} (top 15 jogadores) configurado para este canal. Envia ao final de cada rotação de BR."
+  },
+  "diagnostics": {
+    "title": "Diagnóstico do Autolog",
+    "channel_permissions_header": "**Permissões do Canal** (<#{channel_id}>)",
+    "perms_needed": "  ^ O autolog precisa de todas as permissões acima para enviar placares.",
+    "server_squadron_header": "**Esquadrão do Servidor** (`/set-squadron`)",
+    "server_squadron_short": "  Curto: `{short}`",
+    "server_squadron_long": "  Longo: `{long}`",
+    "server_squadron_not_set": "  Não definido (a cor da barra do placar aparecerá como 'not_set')",
+    "autolog_prefs_header": "**Preferências do Autolog** (`/quick-log`)",
+    "autolog_none_configured": "  ❌ NENHUM configurado — o autolog NÃO enviará nada para este servidor.",
+    "autolog_setup_hint": "  Use `/quick-log <squadron_short> Logs` no canal desejado para configurar.",
+    "autolog_no_logs_channels": "  ❌ Nenhum canal de Logs configurado. Apenas Pontos/Placar encontrados.",
+    "autolog_enable_hint": "  Use `/quick-log <squadron_short> Logs` para ativar o autolog.",
+    "selected_channel_tag": " **(canal selecionado)**",
+    "channel_not_found": " (canal não encontrado)",
+    "invalid_channel_id": " (ID de canal inválido)"
+  },
+  "sq_info": {
+    "title": "Informações do Esquadrão: {squadron}",
+    "placement_field": "Colocação",
+    "total_points_field": "Total de Pontos",
+    "total_members_field": "Total de Membros",
+    "members_field": "Membros",
+    "fetch_failed": "Falha ao buscar informações do esquadrão."
+  },
+  "sq_info_graph": {
+    "title": "{squadron} — SQ-INFO (Temporada {season})",
+    "embed_title": "{squadron} — Composição do plantel",
+    "embed_desc": "Temporada **{season}** · Mediana de partidas: **{median}** · Núcleo: **{core}** · Ativos: **{active}** · Fracos: **{weak}**\nBarras ordenadas por partidas desc; altura = taxa de vitória. Núcleo = ≥ mediana e TV ≥ 1,5× TV do esquadrão. Fracos = abaixo da mediana ou TV < TV do esquadrão ÷ 2. Ativos = os demais.",
+    "core_threshold_line": "NÚCLEO ≥ {wr} %",
+    "weak_threshold_line": "FRACOS < {wr} %",
+    "y_label": "Taxa de vitória",
+    "core_header": "NÚCLEO — {count} · TV {avg}%",
+    "active_header": "ATIVOS — {count} · TV {avg}%",
+    "weak_header": "FRACOS — {count} · TV {avg}%",
+    "no_active_season": "Nenhuma temporada ativa encontrada. Tente novamente quando a próxima começar.",
+    "no_members": "Nenhum membro atual encontrado para {squadron}."
+  },
+  "recap_card": {
+    "unknown_season": "Temporada desconhecida: `{season}`.",
+    "no_clan_id": "Não foi possível resolver o ID do esquadrão `{squadron}`.",
+    "render_failed": "Falha ao gerar o card de resumo da temporada. Tente novamente mais tarde."
+  },
+  "sq_stats": {
+    "no_data_title": "Sem dados",
+    "no_data_desc": "Nenhum dado histórico encontrado para o esquadrão: {squadron}",
+    "title": "{squadron} // ESQUADRÃO",
+    "desc": "Tendência de Pontuação Total (Últimos {count} pontos de dados)",
+    "previous_score_field": "Pontuação anterior",
+    "current_score_field": "Pontuação atual",
+    "change_field": "Variação",
+    "player_title": "{squadron} // JOGADORES",
+    "player_desc": "Tendências individuais de pontos dos jogadores",
+    "comparison_title": "{squadron} // COMPARAÇÃO NO PLACAR",
+    "comparison_desc": "Comparando com esquadrões classificados {range}",
+    "current_position_field": "Posição atual",
+    "squadrons_shown_field": "Esquadrões exibidos",
+    "squadron_not_found_error": "Esquadrão não encontrado no placar",
+    "no_nearby_error": "Nenhum esquadrão próximo encontrado",
+    "no_historical_error": "Nenhum dado histórico encontrado para esquadrões próximos",
+    "comparison_chart_failed": "Falha ao gerar gráfico de comparação",
+    "select_players_placeholder": "Selecionar jogadores (Página {page})"
+  },
+  "loss_calc": {
+    "title": "Perda de Pontos — {squadron}",
+    "players_leaving_field": "Jogadores saindo",
+    "share_of_total_field": "% do Total",
+    "points_lost_real_field": "Pontos perdidos (real)",
+    "points_lost_raw_field": "Pontos perdidos (bruto)",
+    "squadron_rating_field": "Classificação do Esquadrão",
+    "squadron_position_field": "Posição do Esquadrão",
+    "positions_lost_field": "Posições perdidas",
+    "not_found_footer": "Não encontrado no esquadrão: {players}",
+    "fetch_failed": "Falha ao buscar dados do esquadrão: {error}",
+    "no_point_data": "Nenhum dado de pontos disponível para este esquadrão.",
+    "no_matching_players": "Nenhum jogador correspondente encontrado em **{squadron}**."
+  },
+  "points_calc": {
+    "route": "{current} → {target}",
+    "win_rate_value": ">{target_rate}",
+    "title": "Calculadora de ganhos SRE",
+    "wins_field": "Vitórias seguidas",
+    "wins_value": "~{wins} vitórias",
+    "wins_value_one": "1 vitória",
+    "win_gain_field": "Pontos por vitória",
+    "loss_field": "Pontos por derrota",
+    "win_rate_field": "Taxa de vitórias para ganhar pontos em {target}",
+    "invalid_range": "Insira pontos de 0 a 2.200.",
+    "no_linked_player": "Insira current_points ou vincule sua conta com /set-player.",
+    "no_live_rating": "Não foi possível obter os pontos SRE atuais do jogador vinculado. Insira current_points manualmente.",
+    "target_below_current": "A meta deve superar seus {current} pontos atuais.",
+    "already_at_target": "Você já tem {current} pontos.",
+    "estimate_note": "Estes são valores estimados"
+  },
+  "player": {
+    "select_player_placeholder": "Selecionar um jogador",
+    "no_stats_found": "❌ Nenhuma estatística encontrada para o UID: {uid}",
+    "no_vehicle_stats": "❌ Nenhuma estatística de veículo encontrada para este jogador.",
+    "vehicle_select_placeholder": "Selecionar um veículo (Página {page}/{total})",
+    "combat_stats_header": "**__ESTATÍSTICAS DE COMBATE__**",
+    "ground_kills_label": "**Abates Terrestres:** {value}",
+    "air_kills_label": "**Abates Aéreos:** {value}",
+    "total_kills_label": "**Total de Abates:** {value}",
+    "assists_label": "**Assistências:** {value}",
+    "deaths_label": "**Mortes:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "captures_label": "**Capturas:** {value}",
+    "battle_record_header": "**__HISTÓRICO DE BATALHAS__**",
+    "total_battles_label": "**Total de Batalhas:** {value}",
+    "wins_label": "**Vitórias:** {value}",
+    "losses_label": "**Derrotas:** {value}",
+    "win_rate_label": "**Taxa de Vitórias:** {value}%",
+    "overview_title": "Visão geral",
+    "overview_squadron_history": "Histórico de esquadrões",
+    "overview_highest_points": "Pontos máximos",
+    "overview_points_value": "**{points}** em {season} ({date})",
+    "overview_active_timeslot": "Horário mais ativo",
+    "overview_timeslot_value": "**{region}** ({pct}% das partidas)",
+    "overview_battles": "Batalhas",
+    "overview_win_rate": "Taxa de vitórias",
+    "overview_kd": "K/D",
+    "overview_days": "{count} d",
+    "overview_no_data": "Sem dados",
+    "overview_data_start": "Dados desde 01/01/2026",
+    "stats_desc": "Estatísticas de **{nick}** (**{squadron}**)\nUID: `{uid}`",
+    "not_found_title": "Jogador não encontrado",
+    "not_found_desc": "Nenhum histórico de partidas encontrado para `{player}`.",
+    "no_players_found": "Nenhum jogador encontrado correspondendo a **{username}**\nTente usar `/website` para pesquisar no site.",
+    "multiple_matches": "Múltiplas correspondências encontradas, escolha a correta abaixo:",
+    "must_provide_input": "Você deve fornecer pelo menos um UID ou nome de usuário.",
+    "must_provide_or_link": "Você deve fornecer um UID ou nome de usuário, ou vincular sua conta primeiro com `/set-player`.",
+    "link_select": "Vários jogadores correspondem — selecione qual conta vincular ao seu Discord:",
+    "link_success": "✅ Sua conta do Discord foi vinculada a **{nick}** (UID `{uid}`).\nComandos como `/player-stats` agora usarão esta conta por padrão."
+  },
+  "player_games": {
+    "no_recent_title": "Sem partidas recentes",
+    "no_recent_desc": "Nenhuma partida encontrada para **{player}** nas últimas 8 horas.",
+    "squadron_label": "**Esquadrão:** {squadron}",
+    "record_label": "**V:** {wins}  **D:** {losses}  **TV:** {wr}%",
+    "comps_played_header": "\n\n**Composições Jogadas**"
+  },
+  "match": {
+    "missing_input_title": "Entrada ausente",
+    "missing_input_desc": "Forneça um `match_id` ou um `player_name`.",
+    "not_found_title": "Partida não encontrada",
+    "not_found_desc": "Não foi possível encontrar uma partida com o ID `{match_id}`.",
+    "invalid_data_title": "Dados de Partida Inválidos",
+    "invalid_data_desc": "Os dados do replay não puderam ser processados.",
+    "scoreboard_error_title": "Erro no Placar",
+    "scoreboard_error_desc": "Falha ao gerar a imagem do placar.",
+    "no_games_title": "Nenhuma partida encontrada",
+    "no_games_desc": "Nenhum histórico de partidas encontrado para **{player}**.",
+    "recent_matches_title": "Partidas recentes de {player}",
+    "recent_matches_desc": "Exibindo até {count} partidas recentes. Selecione uma para ver o placar completo.",
+    "select_match_placeholder": "Selecione uma partida para visualizar...",
+    "game_label": "Partida:",
+    "unknown_map": "Mapa desconhecido",
+    "unknown_time": "Hora desconhecida"
+  },
+  "compare": {
+    "no_players_found": "Nenhum jogador encontrado correspondendo a **{name}**.",
+    "multiple_matches": "Múltiplas correspondências para **{name}**: {matches}\nPor favor, use um nome mais específico (as sugestões de autocompletar são exatas).",
+    "could_not_resolve": "Não foi possível resolver os jogadores.",
+    "could_not_fetch": "❌ Não foi possível buscar estatísticas de **{name}**.",
+    "no_graph_data": "Nenhum dado disponível para os últimos 90 dias.",
+    "no_squadron_points_data": "Nenhum dado de pontos do esquadrão para {names} (jogador não encontrado no histórico de esquadrão rastreado).",
+    "graph_title": "Pontos dos Jogadores — Últimos 90 Dias",
+    "battles_label": "Batalhas",
+    "wins_label": "Vitórias",
+    "losses_label": "Derrotas",
+    "win_rate_label": "Taxa de Vitórias",
+    "ground_kills_label": "Abates terrestres",
+    "air_kills_label": "Abates aéreos",
+    "total_kills_label": "Total de Abates",
+    "assists_label": "Assistências",
+    "deaths_label": "Mortes",
+    "kd_label": "K/D",
+    "captures_label": "Capturas"
+  },
+  "squadron": {
+    "not_found_desc": "Esquadrão `{squadron}` não encontrado.",
+    "not_set_desc": "Nenhum esquadrão definido para este servidor. Use `/set-squadron` primeiro.",
+    "set_title": "✅ Esquadrão definido",
+    "set_desc": "O esquadrão **{squadron}** foi definido para este servidor.",
+    "short_name_field": "Nome curto",
+    "long_name_field": "Nome completo",
+    "swap_title": "✅ Esquadrão trocado",
+    "swap_desc": "Substituído **{old}** por **{new}** neste servidor.",
+    "already_set_title": "⚠️ Esquadrão já definido",
+    "already_set_desc": "Este servidor está atualmente configurado para **{old}**.\nTrocar para **{new}**?",
+    "swap_cancelled": "❌ Alteração de esquadrão cancelada.",
+    "change_needs_admin": "Este servidor já tem um esquadrão. Apenas um administrador pode alterá-lo."
+  },
+  "meta": {
+    "no_results": "❌ Nenhum jogador na lista do seu esquadrão possui **{vehicle}**.",
+    "search_title": "🔍 Resultados da Busca - {vehicle}",
+    "matches_found": "**Correspondências Encontradas:** {count} jogador(es)",
+    "points_label": "Pontos",
+    "kdr_label": "KDR",
+    "games_label": "Partidas",
+    "no_points": "—"
+  },
+  "top": {
+    "title": "**Top 20 Esquadrões**",
+    "rating_label": "**Classificação:** {value}",
+    "air_kills_label": "**Abates Aéreos:** {value}",
+    "ground_kills_label": "**Abates Terrestres:** {value}",
+    "deaths_label": "**Mortes:** {value}",
+    "kd_label": "**K/D:** {value}",
+    "win_rate_label": "**Taxa de Vitórias:** {value}",
+    "playtime_label": "**Tempo de Jogo:** {value}",
+    "fetch_failed": "Falha ao recuperar dados do esquadrão."
+  },
+  "analytics": {
+    "no_data_title": "Sem dados",
+    "no_matches_desc": "Nenhuma partida encontrada.",
+    "no_comp_desc": "Nenhum dado de composição encontrado.",
+    "no_consistency_desc": "Dados de jogadores insuficientes (mínimo de 50 partidas).",
+    "no_time_desc": "Nenhum dado de tempo encontrado.",
+    "unknown_view": "Visualização desconhecida.",
+    "map_title": "Taxas de Vitória por Mapa: {squadron}",
+    "comp_title": "Composições de Time: {squadron}",
+    "consistency_title": "Consistência dos Jogadores: {squadron}",
+    "consistency_desc": "Ordenado por proporção K/D",
+    "time_title": "Desempenho por Hora do Dia: {squadron}",
+    "eu_timeslot": "\n**Horário EU**",
+    "na_timeslot": "\n**Horário NA**",
+    "off_peak": "\n**Fora do Pico**",
+    "matchups_title": "📜 {squadron} — Histórico de Confrontos",
+    "matchups_won_field": "🏆 Mais Vitórias Contra",
+    "matchups_lost_field": "💀 Mais Derrotas Contra",
+    "no_matchups_desc": "Sem partidas registadas contra outros esquadrões.",
+    "footer_maps": "Página {page}/{total} • {count} mapas",
+    "footer_players": "Página {page}/{total} • {count} jogadores",
+    "footer_opponents": "{count} oponentes únicos"
+  },
+  "recent": {
+    "title": "Partidas recentes: {squadron}",
+    "no_matches_desc": "Nenhuma partida encontrada para este esquadrão."
+  },
+  "h2h": {
+    "two_required_title": "Dois esquadrões necessários",
+    "two_required_desc": "Forneça pelo menos um esquadrão, ou use `/set-squadron` e forneça o adversário.",
+    "provide_a_desc": "Forneça `squadron_a` ou use `/set-squadron` primeiro.",
+    "provide_b_desc": "Forneça `squadron_b` ou use `/set-squadron` primeiro.",
+    "squadron_not_found_title": "Esquadrão não encontrado",
+    "same_squadron_title": "Mesmo esquadrão",
+    "same_squadron_desc": "Você não pode verificar o confronto direto contra si mesmo.",
+    "record_desc": "**Confronto:** {a_wins}V - {b_wins}D ({total} partidas)",
+    "no_matches_desc": "Nenhuma partida registrada entre **{a}** e **{b}**."
+  },
+  "autolog": {
+    "select_notif_type": "Selecione o tipo de notificação a gerenciar:",
+    "select_notif_placeholder": "Selecionar tipo de notificação",
+    "logs_option": "Logs",
+    "logs_option_desc": "Gerenciar notificações de Logs",
+    "points_option": "Pontos",
+    "points_option_desc": "Gerenciar notificações de Pontos",
+    "leaderboard_option": "Placar",
+    "leaderboard_option_desc": "Gerenciar notificações do Placar",
+    "selected_type": "Selecionado **{type}**. Agora escolha o esquadrão a gerenciar:",
+    "select_squadron_placeholder": "Selecionar um esquadrão",
+    "select_squadron_page_placeholder": "Selecionar um esquadrão (Página {page})",
+    "no_squadrons_available": "Nenhum esquadrão disponível para este tipo de notificação.",
+    "managing_global": "Gerenciando **{type}** (global) no canal **{channel}**.",
+    "managing_squadron": "Gerenciando **{type}** para o esquadrão **{squadron}** no canal **{channel}**.",
+    "select_channel_placeholder": "Selecionar um canal",
+    "global_toggled": "{type} (global) agora está {state}.",
+    "squadron_toggled": "{type} para **{squadron}** agora está {state}.",
+    "channel_updated_global": "{type} (global) atualizado para {channel}",
+    "channel_updated_squadron": "{type} para **{squadron}** atualizado para {channel}",
+    "replay_not_found": "Dados do replay não encontrados para a sessão `{session_id}` no disco.",
+    "chat_log_title": "**Log de Chat da Partida [{session_id}]({url})**",
+    "chat_log_part_title": "**Log de Chat da Partida [{session_id}]({url}) (Parte {part}/{total})**",
+    "chat_log_part_only": "**Log de Chat (Parte {part}/{total})**",
+    "no_chat_log": "Nenhum log de chat encontrado para a sessão `{session_id}`.",
+    "chat_log_error": "Erro inesperado ao carregar o log de chat: `{error}`",
+    "battle_log_title": "**Log de Batalha da Partida [{session_id}]({url})**",
+    "battle_log_part_title": "**Log de Batalha da Partida [{session_id}]({url}) (Parte {part}/{total})**",
+    "battle_log_part_only": "**Log de Batalha (Parte {part}/{total})**",
+    "no_battle_log": "Nenhum evento de combate encontrado para a sessão `{session_id}`.",
+    "battle_log_error": "Erro inesperado ao carregar o log de batalha: `{error}`",
+    "points_update_title": "**{squadron} {region} Atualização de Pontos**",
+    "points_update_desc": "# {old_total} -> {new_total} {chart}{wl_line}{placement_line}\n\n**Alterações dos Jogadores:**",
+    "wl_line": "\n**{squadron}** foi **{wins}V-{losses}D** nesta sessão",
+    "placement_rose": "\n**{squadron}** subiu para o **{new_place}** do **{old_place}**",
+    "placement_fell": "\n**{squadron}** caiu para o **{new_place}** do **{old_place}**",
+    "leave_title": "⚠️ Jogador Saiu de {squadron}",
+    "leave_desc": "**{nick}** ({uid}) saiu do esquadrão.\n\nÚltimos pontos registrados: **{points}**",
+    "no_squadrons_desc": "No squadrons configured",
+    "reports_option": "Relatórios",
+    "reports_option_desc": "Gerir os destinos da classificação e do relatório semanal de BR.",
+    "channel_parse_error": "⚠️ Não foi possível ler o ID de canal guardado.",
+    "join_title": "✅ Jogador entrou em {squadron}",
+    "join_desc": "**{nick}** ({uid}) entrou no esquadrão.",
+    "join_history_field": "Esquadrões anteriores (maior pontuação vista)",
+    "join_no_history": "Nenhum esquadrão anterior registrado.",
+    "report_count_line": "\n\n⚠️ Há **{count}** denúncia(s) deste jogador, consulte com `/report-search {uid}`."
+  },
+  "track": {
+    "fetch_failed": "Falha ao buscar informações do esquadrão."
+  },
+  "language": {
+    "prompt": "Por favor, selecione o idioma do seu servidor:",
+    "select_placeholder": "Escolha o idioma do seu servidor",
+    "language_set": "Idioma definido para {language}.",
+    "translate_prompt": "Selecione abaixo o idioma de destino 👇",
+    "translate_placeholder": "Escolha um idioma de destino…"
+  },
+  "misc": {
+    "credits_title": "Créditos",
+    "schedule_title": "CALENDÁRIO DA TEMPORADA",
+    "schedule_not_found_title": "Calendário não encontrado",
+    "schedule_not_found_desc": "Nenhum dado de calendário disponível ainda.",
+    "news_no_news_title": "Sem notícias",
+    "news_no_news_desc": "Não há anúncios no momento. Volte mais tarde!",
+    "news_footer": "Obrigado pelo seu apoio! ᕙᘘᗢ",
+    "help_title": "Guia do Bot",
+    "donate_title": "Apoie o SRE Bot",
+    "donate_desc": "Se você gosta de usar o SRE Bot e quer apoiar seu desenvolvimento, considere me pagar um café!\n\n**[Doar no Ko-fi](https://ko-fi.com/notsotoothless)**\n\nCada contribuição ajuda a manter o bot funcionando e apoia novos recursos. Obrigado!",
+    "status_title": "Status do bot",
+    "status_last_received": "Última partida recebida",
+    "status_avg_ttl": "TTL médio (últimas 30)",
+    "status_no_data": "Sem dados ainda",
+    "status_gaijin_slow": "⚠️ Servidores da Gaijin lentos",
+    "help_links": "Para detalhes, leia a documentação [aqui]({docs}) ou peça suporte [aqui]({support}).",
+    "help_terms": "[Termos de Serviço]({terms}) • [Política de Privacidade]({terms})",
+    "help_group_admin": "Primeiros passos e administração",
+    "help_group_squadron": "Informações do esquadrão",
+    "help_group_rankings": "Rankings e ferramentas",
+    "help_group_players": "Jogadores",
+    "help_group_meta": "Meta",
+    "help_group_stacks": "Stacks",
+    "help_group_settings": "Configurações e informações",
+    "help_translate_hint": "Clique com o botão direito numa mensagem → Apps para traduzir",
+    "credits_section_dev": "Equipe de Desenvolvimento",
+    "credits_section_translators": "Tradutores",
+    "credits_body_dev": "> **NotSoToothless**  - Desenvolvedor Principal, Gerente do Bot, Gerente da Comunidade\n> **Z3R0**            - Engenheiro de Banco de Dados\n> **Clippii (Sophie)**          - Desenvolvedor, Desenvolvedor do Site, Gerente da Comunidade\n> **LivingTheDagor**  - Desenvolvedor, Desenvolvedor de Parser, Consultor\n> **Clxud**            - Deployment Engineer, Consultant\n> **llamaz (Amber)**  - Replay Viewer Developer, Optimization Engineer",
+    "credits_body_translators": "> **Žralok Tonda**    - Tradutor Tcheco\n> **Styevy**, **Lopais** - Tradutores Alemães\n> **Susogus**, **playforfun698** - Tradutores Poloneses\n> **Bobr**            - Tradutor Russo\n\n[Quer se juntar a nós?](https://discord.gg/BCvkK8JhPe)",
+    "credits_footnote": "Special thanks to WTApi/Spectra (**Lux_**)\n\n[Feel like joining us?](https://discord.gg/BCvkK8JhPe)"
+  },
+  "dev": {
+    "restricted_bot_owner": "❌ This command is restricted to the bot owner.",
+    "invalid_server_id": "❌ Invalid server ID. Must be a 17-19 digit Discord server ID.",
+    "query_failed": "Query failed: {error}",
+    "health_title": "Bot Health Dashboard",
+    "health_uptime": "Uptime",
+    "health_guilds": "Guilds",
+    "health_games_processed": "Games Processed",
+    "health_tasks": "Tasks",
+    "health_websocket": "WebSocket",
+    "health_never": "never",
+    "health_errors": "({count} errors)",
+    "health_last_msg": "last msg {ago} ({count} total)",
+    "health_avg_ttl": "Avg TTL (Last 30)",
+    "query_prefix": "Query: {name}"
+  },
+  "leaderboard_alarm": {
+    "title": "🏆 Placar do Esquadrão",
+    "top15_desc": "Top 15 esquadrões com estatísticas, enviado 35 minutos após o fechamento do horário.\nEste foi enviado <t:{timestamp}:R>.",
+    "top30_desc": "Esquadrões 16-30 com estatísticas."
+  },
+  "stacks": {
+    "stack_title": "Stack de {leader}",
+    "no_members": "Sem membros ainda.",
+    "members_field": "Membros ({count}/{max})",
+    "disbanded_title": "Stack [Dissolvido]",
+    "disbanded_desc": "Este stack foi dissolvido pelo líder.",
+    "expired_title": "Stack [Expirado]",
+    "expired_desc": "Este stack expirou.",
+    "join_modal_title": "Entrar no stack",
+    "join_vehicle_label": "Com o que vai jogar?",
+    "join_vehicle_placeholder": "ex. F-16C, WZ305...",
+    "no_longer_exists": "❌ Este stack não existe mais.",
+    "already_member": "❌ Você já é membro deste stack.",
+    "stack_disbanded": "✅ Stack dissolvido.",
+    "cancelled": "Cancelado.",
+    "stack_full": "❌ O stack está cheio ({max}/{max} membros).",
+    "no_one_to_ping": "❌ Ninguém para notificar.",
+    "ping_footer": "Notificado por {leader} para {stack}.",
+    "pinged": "✅ Notificado!",
+    "left_stack": "✅ Você saiu do stack.",
+    "leader_only_manage": "❌ Apenas o líder do stack pode gerenciá-lo.",
+    "leader_only_disband": "❌ Apenas o líder do stack pode dissolvê-lo.",
+    "confirm_disband": "Tem certeza de que deseja dissolver este stack? Esta ação não pode ser desfeita.",
+    "joined": "✅ Você entrou no stack.",
+    "not_member": "❌ Você não é membro deste stack.",
+    "leader_cannot_leave": "❌ Você lidera este stack. Use **Dissolver stack** para encerrar."
+  },
+  "commands": {
+    "common": {
+      "season": "A temporada para gerar o cartão",
+      "theme": "Tema de cor do cartão",
+      "squadron_short": "Nome curto do esquadrão",
+      "player_username": "Nome do jogador",
+      "choice_dark": "Escuro",
+      "choice_light": "Claro"
+    },
+    "comp": {
+      "description": "Encontrar as últimas composições conhecidas de uma equipe",
+      "squadron_short": "Nome curto da equipe inimiga"
+    },
+    "quick_log": {
+      "description": "Configurar um alarme para este esquadrão neste canal",
+      "squadron_name": "Nome CURTO do esquadrão a monitorar",
+      "type": "Escolha Logs, Pontos, Entrada/Saída de membros, Classificação, BR semanal ou Ambos",
+      "choice_logs": "Logs",
+      "choice_points": "Pontos",
+      "choice_player_leave": "Entrada/Saída de membros",
+      "choice_leaderboard": "Ranking",
+      "choice_both": "Ambos (Logs + Pontos)",
+      "choice_weekly_br": "BR Semanal"
+    },
+    "sq_info": {
+      "description": "Buscar informações de um esquadrão"
+    },
+    "sq_info_graph": {
+      "description": "Mostrar um gráfico da composição do plantel por atividade e taxa de vitória (temporada atual)"
+    },
+    "sq_card": {
+      "description": "Gerar cartão de temporada para um esquadrão",
+      "squadron": "Nome curto do esquadrão"
+    },
+    "sq_stats": {
+      "description": "Mostrar pontos de um esquadrão ao longo do tempo"
+    },
+    "loss_calculator": {
+      "description": "Calcular perda de pontos se jogadores saírem do esquadrão",
+      "player1": "Jogador saindo",
+      "player_optional": "Jogador saindo (opcional)"
+    },
+    "gain_calculator": {
+      "description": "Estime vitórias SRE até a meta",
+      "current_points": "Pontos atuais (opcional se usou /set-player)",
+      "target_points": "Meta de pontos SRE"
+    },
+    "website": {
+      "description": "Obter link do site do SRE Bot"
+    },
+    "card": {
+      "description": "Gerar cartão de temporada para um jogador"
+    },
+    "player_stats": {
+      "description": "Ver estatísticas detalhadas de veículos de um jogador",
+      "username": "Nome WT para solicitar stats",
+      "uid": "UID WT para solicitar stats"
+    },
+    "view_player_games": {
+      "description": "Ver os últimos 20 jogos de um jogador"
+    },
+    "view_match": {
+      "description": "Ver placar de partida por ID ou jogador",
+      "match_id": "ID hex da sessão da partida",
+      "player_name": "Jogador para navegar partidas recentes"
+    },
+    "compare": {
+      "description": "Comparar stats SQB agregadas entre jogadores",
+      "player1": "Primeiro jogador",
+      "player2": "Segundo jogador",
+      "player_optional": "Jogador adicional (opcional)"
+    },
+    "leaderboard": {
+      "description": "Obter ranking global do SRE Bot"
+    },
+    "set_squadron": {
+      "description": "Definir tag de esquadrão deste servidor",
+      "abbreviated_name": "Nome curto do esquadrão a definir"
+    },
+    "setup": {
+      "description": "Configurar o bot para este servidor"
+    },
+    "meta": {
+      "description": "Pesquisar roster meta por nome de veículo",
+      "vehicle": "Nome do veículo a pesquisar"
+    },
+    "top": {
+      "description": "Ver top 20 esquadrões com stats detalhadas"
+    },
+    "language": {
+      "description": "Alterar o idioma do bot."
+    },
+    "translate_message": {
+      "name": "Traduzir mensagem"
+    },
+    "squadron": {
+      "description": "Acompanhar um esquadrão e comparar desde a última verificação",
+      "squadron": "Nome curto do esquadrão a acompanhar"
+    },
+    "analytics": {
+      "description": "Ver análises SQB avançadas de um esquadrão",
+      "view": "Qual análise mostrar",
+      "choice_maps": "Taxa de vitória por mapa",
+      "choice_comps": "Composições de equipe",
+      "choice_consistency": "Consistência dos jogadores",
+      "choice_time": "Hora do dia",
+      "choice_matchups": "Histórico de confrontos"
+    },
+    "recent": {
+      "description": "Mostrar batalhas recentes de um esquadrão",
+      "length": "Número de partidas a mostrar"
+    },
+    "vs": {
+      "description": "Histórico direto entre dois esquadrões",
+      "squadron_a": "Primeiro esquadrão",
+      "squadron_b": "Segundo esquadrão"
+    },
+    "autolog_management": {
+      "description": "Gerenciar notificações autolog"
+    },
+    "diagnose_perms": {
+      "description": "Diagnosticar permissões autolog deste canal"
+    },
+    "credits": {
+      "description": "Ver a equipe creditada por este projeto"
+    },
+    "schedule": {
+      "description": "Ver o calendário BR da temporada atual"
+    },
+    "news": {
+      "description": "Ver últimas notícias e anúncios do SRE Bot"
+    },
+    "help": {
+      "description": "Ver guia, ToS e links de suporte"
+    },
+    "donate": {
+      "description": "Apoiar o desenvolvimento do SRE Bot"
+    },
+    "stack_create": {
+      "description": "Criar um stack de jogadores",
+      "vehicle": "Com qual veículo você vai começar?"
+    },
+    "bot_status": {
+      "description": "Ver status do bot: última partida recebida e TTL médio"
+    },
+    "set_player": {
+      "description": "Vincule sua conta do Discord a um jogador de War Thunder",
+      "username": "Nome WT para vincular",
+      "uid": "UID WT para vincular"
+    },
+    "session": {
+      "description": "Mostra como um esquadrão se saiu em um horário SQB",
+      "session": "Qual horário mostrar"
+    },
+    "report": {
+      "description": "Denunciar um jogador por ID do Discord e IDs do War Thunder",
+      "reason": "Motivo da denúncia (até 1000 caracteres)",
+      "discord_id": "O ID de usuário do Discord (ou uma menção) do jogador",
+      "wt_ids": "Um ou mais IDs de jogador do War Thunder, separados por espaços ou vírgulas"
+    },
+    "report_search": {
+      "description": "Encontrar denúncias de um ID do Discord ou do War Thunder",
+      "query": "Um ID de usuário do Discord (ou uma menção) ou um ID de jogador do War Thunder"
+    }
+  },
+  "permission": {
+    "blacklisted_title": "❌ Bloqueado",
+    "blacklisted_desc": "Você está bloqueado de usar este comando.",
+    "reason_line": "**Motivo:** {reason}",
+    "access_denied_title": "⛔ Acesso negado",
+    "no_permission_desc": "Você não tem permissão para usar este comando.",
+    "unexpected_error_title": "❗ Erro, reporte isso...."
+  },
+  "weekly_br": {
+    "title_wildcard": "Relatório BR Semanal — {br} BR",
+    "title_squadron": "Relatório BR Semanal — [{tag}] {long}  •  {br} BR",
+    "window_label": "Período: {start} → {end}",
+    "wildcard_desc_first": "Top {count} esquadrões por Score • Posições {low}–{high}",
+    "wildcard_desc_second": "Top {count} esquadrões por Score • Posições {low}–{high}",
+    "squadron_stats_line": "- {games} partidas  •  K/D {kdr}  •  Vitórias {wr}%",
+    "squadron_header_line": "Score do esquadrão: {score}  •  {games} partidas  •  Vitórias {wr}%  •  K/D {kdr}",
+    "squadron_header_no_aggregate": "Score do esquadrão: pouca atividade da equipe esta semana.",
+    "no_data": "Nenhuma partida registrada para [{tag}] nesta rotação de BR."
+  },
+  "session": {
+    "footer": "Sessão {session}",
+    "ongoing": "em andamento",
+    "no_matches_desc": "Nenhuma batalha de **{squadron}** nesta sessão.",
+    "unknown_session": "Sessão desconhecida `{session}`.",
+    "players_field": "Jogadores",
+    "matches_field": "Batalhas",
+    "kd_field": "K/D",
+    "kps_field": "KPS",
+    "kills_deaths_field": "Abates / Mortes",
+    "wr_field": "Vitórias",
+    "headline": "{wins}V - {losses}D · {points} pontos",
+    "player_line": "{matches} batalhas · K/D {kd} · KPS {kps}",
+    "vehicle_header": "Veículo",
+    "matches_short": "B",
+    "kd_short": "K/D",
+    "kps_short": "KPS",
+    "more_vehicles": "+{count} mais",
+    "latest_option": "Última / em andamento",
+    "select_placeholder": "Escolha uma sessão",
+    "no_squadron_title": "Nenhum esquadrão definido",
+    "no_squadron_desc": "Este servidor ainda não tem esquadrão. Use `/set-squadron` primeiro, ou informe um na opção `squadron`.",
+    "comps_field": "Composições vistas",
+    "comp_header": "Comp",
+    "points_short": "Δ",
+    "wl_short": "V-D",
+    "more_comps": "+{count} mais"
+  },
+  "reports": {
+    "need_target": "Informe pelo menos um ID do War Thunder.",
+    "bad_discord_id": "`{value}` não é um ID de usuário do Discord.",
+    "bad_wt_id": "`{value}` não é um ID do War Thunder. Use o ID numérico do jogador.",
+    "bad_query": "Informe um ID de usuário do Discord ou um ID de jogador do War Thunder.",
+    "save_failed": "Falha ao salvar a denúncia. Tente novamente mais tarde.",
+    "search_failed": "Falha ao pesquisar as denúncias. Tente novamente mais tarde.",
+    "none_found": "Nenhuma denúncia encontrada para `{query}`.",
+    "shown_limit": "Mostrando as {shown} mais recentes de {count}.",
+    "title": "Denúncia #{id}",
+    "field_discord": "Usuário do Discord",
+    "field_wt": "ID(s) do War Thunder",
+    "field_reason": "Motivo",
+    "field_from": "Denunciado de"
+  },
+  "seasonCard": {
+    "imgRecapSuffix": "RESUMO",
+    "imgHeroFinalRating": "Classificação final",
+    "imgHeroMatches": "Batalhas",
+    "imgHeroWinRate": "Taxa de vitórias",
+    "imgHeroKD": "K/D",
+    "imgAxisRating": "Classificação",
+    "imgAxisWinRate": "Taxa de vitórias (%)",
+    "imgStatPeakRating": "Classificação máxima",
+    "imgStatPlaceFinished": "Posição final",
+    "imgStatTotalKills": "Abates totais",
+    "imgStatTotalDeaths": "Mortes totais",
+    "imgStatAssistsCaptures": "Assistências / capturas",
+    "imgStatMostPlayedVehicle": "Veículo mais usado",
+    "imgStatMVP": "MVP",
+    "imgStatMostActive": "Mais ativo",
+    "imgStatLongestWinStreak": "Maior série de vitórias",
+    "imgStatMostCommonOpponent": "Adversário mais frequente",
+    "imgUnitKills": "abates",
+    "imgUnitAssists": "assistências",
+    "imgUnitCaptures": "capturas",
+    "imgUnitGames": "batalhas",
+    "imgUnitMatches": "batalhas",
+    "imgUnitWins": "Vitórias",
+    "imgUnitLosses": "Derrotas",
+    "imgGroundShort": "T",
+    "imgAirShort": "A",
+    "imgFooterGenerated": "gerado",
+    "imgPlaceholderNoData": "Sem dados de {short} em {season}",
+    "imgHeroBattles": "Batalhas",
+    "imgHeroTotalKills": "Abates totais",
+    "imgAxisBattles": "Batalhas (7 d)",
+    "imgAxisKD": "K/D",
+    "imgStatBestMatch": "Melhor batalha",
+    "imgStatSquadronsRepresented": "Esquadrões representados",
+    "imgStatFrequentTeammate": "Companheiro mais frequente",
+    "imgStatLongestSession": "Sessão mais longa",
+    "imgStatMostActiveDay": "Dia mais ativo (UTC)",
+    "imgStatPeakSquadronRating": "Classificação máxima do esquadrão",
+    "imgUnitNoSquadron": "sem esq.",
+    "imgUnitTogether": "batalhas em conjunto",
+    "imgStatKDAC": "A / M / AS / C",
+    "imgPlaceholderNoDataPlayer": "Sem dados de {nick} em {season}",
+    "imgUIDLabel": "UID",
+    "imgBestMatchLine": "{vehicle} · AT {gk} / AA {ak} / AS {assists} / CAP {cap} / M {deaths} · {date}"
+  },
+  "setup": {
+    "guide_title": "Configurar o bot",
+    "guide_squadron": "**1. Esquadrão:** {status}\nDefina ou altere com `/set-squadron <tag>`.",
+    "guide_logs": "**2. Placares:** no canal que deve recebê-los, execute `/quick-log <tag> Logs`. Use `Points` para atualizações de pontos, ou `Both`.",
+    "guide_manage": "**3. Altere ou pause** uma rota com `/autolog-management`. Rotas ativas neste servidor: **{count}**.",
+    "guide_diagnose": "**4. Nada foi publicado?** Execute `/diagnose-perms` para verificar as permissões do bot nos canais."
+  }
+}

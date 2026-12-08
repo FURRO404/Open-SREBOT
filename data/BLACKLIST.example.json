@@ -1,0 +1,9 @@
+{
+    "discord_users": [
+        {"id": 0, "comment": "who this is", "reason": "shown to the user"}
+    ],
+    "squadrons": ["SQ_SHORT", "SQ_LONG"],
+    "guilds": [
+        {"id": 0, "comment": "which server", "reason": "shown in the server"}
+    ]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title><%= t('data.pageTitle') %> - <%= botName %></title>
+    <meta name="description" content="<%= t('data.metaDescription') %>">
+    <link rel="icon" type="image/png" href="/images/transparent_toothlessssss.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        body { background: #1b1b1b; min-height: 100vh; }
+        .text-accent { color: #F5F5DC; }
+        .text-muted { color: #90EE90; }
+        .btn-primary {
+            background: linear-gradient(135deg, #F5F5DC 0%, #E8E8D0 100%);
+            box-shadow: 0 4px 20px rgba(245, 245, 220, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            color: #1E1E1E;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px rgba(245, 245, 220, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .data-card {
+            background: linear-gradient(135deg, rgba(62, 78, 62, 0.2) 0%, rgba(44, 44, 44, 0.2) 100%);
+            border: 1px solid rgba(245, 245, 220, 0.08);
+            backdrop-filter: blur(12px);
+        }
+        .data-card h2 { color: #F5F5DC; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .data-card p, .data-card li { color: rgba(255, 255, 255, 0.8); line-height: 1.7; }
+        .data-select {
+            background: #222; color: #F5F5DC; border: 1px solid rgba(245, 245, 220, 0.15);
+            border-radius: 0.5rem; padding: 0.5rem 0.75rem; width: 100%;
+        }
+        .data-select:focus { outline: 2px solid rgba(144, 238, 144, 0.4); outline-offset: 1px; }
+        .data-label { display: block; font-size: 0.8rem; color: #90EE90; margin-bottom: 0.25rem; }
+        .data-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: #F5F5DC; }
+    </style>
+</head>
+<body class="text-white antialiased">
+    <%- include('partials/nav', { activePage: 'data' }) %>
+    <%
+        const fmtBytes = (n) => {
+            if (!Number.isFinite(n)) return '';
+            if (n < 1024) return n + ' B';
+            if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+            return (n / 1048576).toFixed(1) + ' MB';
+        };
+        const fmtDate = (ts) => ts ? new Date(ts * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '';
+        const groups = [
+            { kind: 'month', list: months, title: t('data.byMonth'), icon: 'fa-calendar-days' },
+            { kind: 'season', list: seasons, title: t('data.bySeason'), icon: 'fa-trophy' },
+        ];
+    %>
+
+    <section class="pt-32 pb-10 lg:pt-40 lg:pb-12">
+        <div class="max-w-[900px] mx-auto px-6 lg:px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4 text-accent"><%= t('data.pageTitle') %></h1>
+            <p class="text-lg text-muted"><%= t('data.intro') %></p>
+            <% if (updatedAt) { %>
+                <p class="text-sm text-white/50 mt-3"><%= t('data.updatedAt') %> <%= fmtDate(updatedAt) %></p>
+            <% } %>
+        </div>
+    </section>
+
+    <section class="pb-20">
+        <div class="max-w-[900px] mx-auto px-6 lg:px-8">
+            <% if (dataError) { %>
+                <div class="rounded-lg px-4 py-3 mb-6 text-sm" style="border: 1px solid rgba(248,113,113,0.3); background: rgba(239,68,68,0.1); color: #fecaca;" role="alert">
+                    <%= t('data.errors.' + dataError) %>
+                </div>
+            <% } %>
+
+            <% if (!months.length && !seasons.length) { %>
+                <div class="data-card rounded-xl p-8 mb-8 text-center">
+                    <p><%= t('data.noExports') %></p>
+                </div>
+            <% } %>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <% groups.forEach(group => { if (!group.list.length) return; const last = group.list[group.list.length - 1]; %>
+                <form class="data-card rounded-xl p-6" method="get" action="/api/data/download">
+                    <h2><i class="fas <%= group.icon %> mr-2"></i><%= group.title %></h2>
+                    <input type="hidden" name="kind" value="<%= group.kind %>">
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <label class="data-label" for="<%= group.kind %>From"><%= t('data.from') %></label>
+                            <select class="data-select" id="<%= group.kind %>From" name="from">
+                                <% group.list.forEach(p => { %>
+                                    <option value="<%= p.key %>" <%= p.key === last.key ? 'selected' : '' %>><%= p.key %></option>
+                                <% }); %>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="data-label" for="<%= group.kind %>To"><%= t('data.to') %></label>
+                            <select class="data-select" id="<%= group.kind %>To" name="to">
+                                <% group.list.forEach(p => { %>
+                                    <option value="<%= p.key %>" <%= p.key === last.key ? 'selected' : '' %>><%= p.key %></option>
+                                <% }); %>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full px-4 py-2.5 rounded-lg text-sm inline-flex items-center justify-center">
+                        <i class="fas fa-download mr-2"></i><%= t('data.download') %>
+                    </button>
+                    <details class="mt-4">
+                        <summary class="text-sm text-muted cursor-pointer"><%= t('data.periods') %></summary>
+                        <div class="overflow-x-auto mt-2">
+                            <table class="w-full text-xs text-white/70">
+                                <thead>
+                                    <tr class="text-left text-white/50">
+                                        <th class="py-1 pr-2"><%= t('data.period') %></th>
+                                        <th class="py-1 pr-2 text-right"><%= t('data.matches') %></th>
+                                        <th class="py-1 pr-2 text-right"><%= t('data.size') %></th>
+                                        <th class="py-1"><%= t('data.status') %></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% group.list.slice().reverse().forEach(p => { %>
+                                        <tr class="border-t border-white/5">
+                                            <td class="py-1 pr-2"><%= p.key %></td>
+                                            <td class="py-1 pr-2 text-right"><%= Number(p.matches || 0).toLocaleString('en-US') %></td>
+                                            <td class="py-1 pr-2 text-right"><%= fmtBytes(p.bytes) %></td>
+                                            <td class="py-1"><%= p.closed ? t('data.final') : t('data.inProgress') %></td>
+                                        </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </form>
+                <% }); %>
+            </div>
+
+            <div class="data-card rounded-xl p-6 mb-8">
+                <h2><i class="fas fa-circle-info mr-2"></i><%= t('data.formatTitle') %></h2>
+                <p class="mb-3"><%= t('data.formatDesc') %></p>
+                <ul class="list-disc pl-6 mb-3 text-sm">
+                    <li><span class="data-code">period</span> – <%= t('data.linePeriod') %></li>
+                    <li><span class="data-code">match</span> – <%= t('data.lineMatch') %></li>
+                    <li><span class="data-code">player</span> – <%= t('data.linePlayer') %></li>
+                </ul>
+                <p class="text-sm mb-3"><%= t('data.verify') %> <a href="/api/data/manifest" class="text-muted underline">manifest</a>.</p>
+                <p class="text-sm mb-3"><%= t('data.limits', { max: maxParts }) %></p>
+                <p class="text-sm"><%= t('data.refresh') %></p>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        window.__lang = '<%= lang %>';
+        window.__i18n = <%- localeJson %>;
+        window.__t = function(key) {
+            var parts = key.split('.'), obj = window.__i18n;
+            for (var i = 0; i < parts.length; i++) { obj = obj && obj[parts[i]]; }
+            return obj !== undefined ? obj : key;
+        };
+        window.switchLanguage = function(lang) {
+            var next = lang || (document.documentElement.lang === 'en' ? 'ru' : 'en');
+            if (next === document.documentElement.lang) return;
+            document.cookie = 'lang=' + next + ';path=/;max-age=31536000;SameSite=Lax';
+            window.location.reload();
+        };
+    </script>
+    <script src="/js/main.js?v=4"></script>
+    <script src="/js/api-client.js?v=5"></script>
+</body>
+</html>

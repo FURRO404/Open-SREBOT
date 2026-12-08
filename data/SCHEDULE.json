@@ -1,0 +1,65 @@
+[
+  {
+    "max_br": 14.7,
+    "start": 1793520000,
+    "end": 1794211200,
+    "start_discord": "<t:1793520000:D>",
+    "end_discord": "<t:1794211200:D>"
+  },
+  {
+    "max_br": 12.0,
+    "start": 1794211200,
+    "end": 1794816000,
+    "start_discord": "<t:1794211200:D>",
+    "end_discord": "<t:1794816000:D>"
+  },
+  {
+    "max_br": 10.7,
+    "start": 1794816000,
+    "end": 1795420800,
+    "start_discord": "<t:1794816000:D>",
+    "end_discord": "<t:1795420800:D>"
+  },
+  {
+    "max_br": 9.7,
+    "start": 1795420800,
+    "end": 1796025600,
+    "start_discord": "<t:1795420800:D>",
+    "end_discord": "<t:1796025600:D>"
+  },
+  {
+    "max_br": 8.7,
+    "start": 1796025600,
+    "end": 1796630400,
+    "start_discord": "<t:1796025600:D>",
+    "end_discord": "<t:1796630400:D>"
+  },
+  {
+    "max_br": 7.3,
+    "start": 1796630400,
+    "end": 1797235200,
+    "start_discord": "<t:1796630400:D>",
+    "end_discord": "<t:1797235200:D>"
+  },
+  {
+    "max_br": 6.3,
+    "start": 1797235200,
+    "end": 1797840000,
+    "start_discord": "<t:1797235200:D>",
+    "end_discord": "<t:1797840000:D>"
+  },
+  {
+    "max_br": 5.7,
+    "start": 1797840000,
+    "end": 1798444800,
+    "start_discord": "<t:1797840000:D>",
+    "end_discord": "<t:1798444800:D>"
+  },
+  {
+    "max_br": 4.7,
+    "start": 1798444800,
+    "end": 1798761599,
+    "start_discord": "<t:1798444800:D>",
+    "end_discord": "<t:1798761599:D>"
+  }
+]
